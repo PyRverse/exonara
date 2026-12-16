@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Adapted from PyRverse/saturna add09ff (GPL-3.0-or-later).
+# Adapted from https://github.com/PyRverse/saturna/pull/8 (GPL-3.0-or-later).
 # Run from the repository root after python -m build.
 set -euo pipefail
 python scripts/check_distributions.py

@@ -1,4 +1,4 @@
-# Adapted from PyRverse/saturna add09ff (GPL-3.0-or-later).
+# Adapted from https://github.com/PyRverse/saturna/pull/8 (GPL-3.0-or-later).
 """Run the quickstart in an isolated interpreter outside the checkout."""
 
 import runpy
