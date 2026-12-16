@@ -75,10 +75,26 @@ matched R within 3e-11 absolute. The last dispersion search differed.
 
 | Seed | Bin | Python iterations | R iterations | Python first step log objective gain |
 | --- | --- | ---: | ---: | ---: |
-| 86106 | e71 | 23 | 1 | -2.53e-12 |
-| 86112 | e67 | 1 | 4 | 5.47e-13 |
-| 86209 | e01 | 1 | 2 | 3.69e-13 |
-| 86209 | e26 | 3 | 1 | -1.24e-12 |
+| 86106 | e71 | 23 | 1 | -2.47e-12 |
+| 86112 | e67 | 1 | 4 | 6.54e-13 |
+| 86209 | e01 | 1 | 2 | 6.25e-13 |
+| 86209 | e26 | 4 | 1 | -5.54e-13 |
+
+The Python columns come from [iterations.csv](iterations.csv). It uses
+Fisher scoring for the alternating means and was produced on Linux x86-64
+with NumPy's OpenBLAS and `OPENBLAS_NUM_THREADS=1` from the generator
+output:
+
+```sh
+python reference/simulation/iterations.py "$work" \
+    reference/simulation/search.csv "$work/iterations.csv"
+```
+
+R iterations come from search.csv.
+The gains are at round-off scale and depend on the platform. An earlier
+unarchived run reported 3 iterations for 86209 e26 and gains of -2.53e-12,
+5.47e-13, 3.69e-13 and -1.24e-12. Treat these values as illustrative. They
+do not change the comparison results or the gates.
 
 For these estimates a one-iteration search invokes the grid. Tiny changes
 in objective evaluation can therefore move the estimate by a grid step.

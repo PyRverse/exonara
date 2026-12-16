@@ -1,3 +1,6 @@
+# Adapted from DESeq2 1.52.0 (LGPL >= 3; R/fitNbinomGLMs.R and the fitBeta
+# routine in src/DESeq2.cpp), conveyed under GPL-3.0-or-later. Original
+# authors and revisions are listed in NOTICE and PROVENANCE.md.
 """Experimental DESeq2 dispersion means for single-process simulations only."""
 
 from unittest.mock import patch
