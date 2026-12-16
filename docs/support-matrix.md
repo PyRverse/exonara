@@ -23,6 +23,12 @@
 | Other designs | No covariates, paired-subject effects, >2 conditions, continuous predictors, or observation weights |
 | Input preparation | No GTF flattening, BAM/CRAM counting, transcript quantification, or annotation download |
 
+The [sparse reference](validation.md#sparse-boundaries) exercises the 0.5
+fitted-mean floor after both fits. A nonconverged optimizer or nonfinite
+likelihood excludes that bin. Other valid bins from the same gene can remain
+in the BH family. The exclusions below the supported floor and for separation
+can change the set of discoveries relative to DEXSeq.
+
 Library-size effects are represented as offsets, while sample coefficients
 absorb gene-level changes. Counts of other exons are summed within each gene,
 excluding the tested exon. The same gene can therefore generate correlated tests;
@@ -33,9 +39,3 @@ The GLM fitter uses an unpenalized, damped Newton optimizer with an observed
 Hessian. DESeq2 uses a small coefficient ridge and Fisher scoring with fallback
 optimization. This implementation difference produces small numerical differences
 on the documented fixtures; it is not hidden by an exact-parity claim.
-
-The [sparse reference](validation.md#sparse-boundaries) exercises the 0.5
-fitted-mean floor after both fits. A nonconverged optimizer or nonfinite
-likelihood excludes that bin. Other valid bins from the same gene can remain
-in the BH family. The exclusions below the supported floor and for separation
-can change the set of discoveries relative to DEXSeq.
