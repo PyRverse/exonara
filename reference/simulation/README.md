@@ -13,6 +13,19 @@ calls at 0.05. Report replicate FDP and power with Monte Carlo SE
 (sample SD divided by square root of completed replicates). Zero calls
 give zero FDP. Target SE ≤0.1. Keep failures without replacement.
 
+`DEXSeq::estimateDispersions` has no argument for a supplied prior
+variance. For four samples the generator therefore calls DESeq2's
+`estimateDispersionsGeneEst`, `estimateDispersionsFit` and
+`estimateDispersionsMAP` directly on the DEXSeq object. That path skips
+the wrapper's recomputation of exon-only `baseMean` and `allZero` before
+the trend fit and its final `pmin(dispersion, ncol(object))` cap, which is
+8 here. DESeq2 MAP still caps at 10. Exonara caps at twice the sample
+count, which is also 8. With the mean trend `baseMean` does not change
+the fitted value. No simulated bin has zero exon or other counts, and the
+largest R final dispersion in the archived four-sample runs is 2.91, so
+these omissions did not affect the reported results. The six-sample arm
+uses the DEXSeq wrapper.
+
 Run from the repository root with the pinned packages and a new directory.
 
 ```sh
