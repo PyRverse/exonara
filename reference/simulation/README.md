@@ -12,3 +12,35 @@ Use 1e-6 absolute plus 1e-4 relative for final dispersion and exact BH
 calls at 0.05. Report replicate FDP and power with Monte Carlo SE
 (sample SD divided by square root of completed replicates). Zero calls
 give zero FDP. Target SE ≤0.1. Keep failures without replacement.
+
+Run from the repository root with the pinned packages and a new directory.
+
+```sh
+work=$(mktemp -d)
+Rscript --vanilla reference/simulation/generate.R "$work"
+python reference/simulation/compare.py "$work" "$work/results.csv"
+```
+
+Compare the output with [the archived runs](results.csv). The comparison
+exits 1 for a failed gate or rejected run. Use
+`python -m pytest -q tests/test_simulation.py` for the small CI check.
+
+## Results against DEXSeq 1.58.0 and DESeq2 1.52.0
+
+| Samples | Failed comparisons | Mean FDP ± MCSE | Power ± MCSE |
+| --- | ---: | ---: | ---: |
+| 4 | 3 of 12 | 0.0417 ± 0.0417 | 0.1667 ± 0.0624 |
+| 6 | 3 of 12 | 0.0104 ± 0.0104 | 0.4306 ± 0.0490 |
+
+All 1,728 bins had finite adjusted values and Python reported successful
+fits. R emitted warnings including conversion of design variables to
+factors. Finite results alone do not establish optimizer convergence.
+All outlier flags and BH decisions agreed and both precision targets
+passed. **424 final dispersions failed tolerance**. Maximum absolute
+raw and final differences reached 0.08043 and mean trend error reached
+0.00112. Size factor errors were below 6e-15. See #10 for investigation.
+
+The last null bin alternates 10 and 4,000 counts to stress outlier
+retention. It is a deterministic stressor outside the NB model. The
+library gradient is aligned with group. Limited replication, the prior
+choice and a single trend restrict interpretation of the observed rates.
