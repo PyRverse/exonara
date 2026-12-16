@@ -6,3 +6,4 @@ dist/
 *.egg-info/
 reference/upstream/
 .wheel-smoke/
+/reports/latest/

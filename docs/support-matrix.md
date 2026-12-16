@@ -29,7 +29,7 @@ excluding the tested exon. The same gene can therefore generate correlated tests
 the reported adjusted values follow the stated BH procedure, not a separate
 gene-level error-control guarantee.
 
-The GLM fitter uses an unpenalized, damped Newton optimizer with an observed
-Hessian. DESeq2 uses a small coefficient ridge and Fisher scoring with fallback
-optimization. This implementation difference produces small numerical differences
-on the documented fixtures; it is not hidden by an exact-parity claim.
+The GLM fitter uses unpenalized damped Newton with an observed Hessian.
+The [simulation study](../reference/simulation/README.md) evaluates ridge
+Fisher scoring in a separate benchmark. This experimental solver has no
+public API and is excluded from the wheel.

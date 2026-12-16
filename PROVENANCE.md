@@ -6,6 +6,10 @@ claim**. The normalization, dispersion initialization, Armijo search, two-stage
 grid fallback, mean trend, MAP shrinkage, and dispersion-outlier rules were
 adapted from upstream algorithms. The paired full/reduced model follows DEXSeq.
 
+The optional simulation in reference/simulation/fisher.py adapts ridge
+Fisher scoring from DESeq2 fitNbinomGLMs and fitBeta. It uses NumPy least
+squares and falls back to the package Newton solver.
+
 Official release sources reviewed:
 
 - DEXSeq 1.58.0, revision `847ca9b8fec10d109175501051311f6cca1453d7`,

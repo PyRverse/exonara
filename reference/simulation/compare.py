@@ -1,7 +1,9 @@
 """Score the pinned R simulations and preserve rejected replicates."""
 
-import sys
+import argparse
+from contextlib import nullcontext
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
@@ -20,7 +22,7 @@ def score(truth, bh, prefix):
 
 def compare(seed, ref):
     ref = ref.set_index("id")
-    n = 4 if seed < 86200 else 6
+    n = 4 if seed // 100 in (861, 863) else 6
     counts = ref.loc[:, "s1" : f"s{n}"]
     condition = pd.Series(np.repeat([0, 1], n // 2), index=counts.columns)
     fit = test_deu(counts, ref.gene, condition, prior_variance=0.25 if n == 4 else None)
@@ -54,17 +56,30 @@ def compare(seed, ref):
 
 
 if __name__ == "__main__":
-    source, destination = map(Path, sys.argv[1:])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("destination", type=Path)
+    parser.add_argument("--holdout", action="store_true", help="Use seeds 86301–12 and 86401–12")
+    parser.add_argument("--fisher", action="store_true", help="Try ridge Fisher scoring")
+    args = parser.parse_args()
+    solver = nullcontext()
+    if args.fisher:
+        from fisher import fisher_raw
+
+        solver = patch("exonara.model._raw_dispersion", fisher_raw)
+    shift = 200 if args.holdout else 0
     rows = []
-    for seed in [*range(86101, 86113), *range(86201, 86213)]:
-        ref = pd.read_csv(source / f"{seed}.csv")
+    for base in [*range(86101, 86113), *range(86201, 86213)]:
+        seed = base + shift
+        ref = pd.read_csv(args.source / f"{seed}.csv")
         try:
             if "error" in ref:
                 raise ValueError(ref.error.iloc[0])
-            rows.extend(compare(seed, ref))
+            with solver:
+                rows.extend(compare(seed, ref))
         except (ValueError, RuntimeError, ArithmeticError) as exc:
             rows.append(dict(seed=seed, failed=True, rejection=str(exc)))
     report = pd.DataFrame(rows)
-    report.to_csv(destination, index=False, mode="x")
+    report.to_csv(args.destination, index=False, mode="x")
     print(report.failed.value_counts())
     raise SystemExit(int(report.failed.any()))
