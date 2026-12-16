@@ -61,3 +61,45 @@ Use the synthetic test budgets, absolute plus relative to R.
 
 Report discovery totals even if zero, and separate numerical disagreements
 from unsupported cases. Do not expand these claims to gene-level FDR.
+
+### Supplied-prior arm in R
+
+`DEXSeq::estimateDispersions` has no argument for a supplied prior variance,
+so the estimated arm calls the DESeq2 steps directly on the DEXSeq object.
+This is the sequence used by the simulation study in #11:
+
+```r
+d <- DEXSeqDataSet(counts, samples, design = ~sample + exon + condition:exon,
+                   featureID = bins, groupID = genes)
+d <- estimateSizeFactors(d)
+x <- DEXSeq:::rmDepCols(model.matrix(design(d), as.data.frame(colData(d))))
+d <- DESeq2::estimateDispersionsGeneEst(d, modelMatrix = x, niter = 10, quiet = TRUE)
+d <- DESeq2::estimateDispersionsFit(d, fitType = "mean", quiet = TRUE)
+d <- DESeq2::estimateDispersionsMAP(d, modelMatrix = x, dispPriorVar = 0.25, quiet = TRUE)
+res <- results(testForDEU(d), independentFiltering = FALSE, cooksCutoff = FALSE)
+```
+
+In Python call `test_deu(counts, gene_ids, condition, prior_variance=0.25)`.
+
+This sequence skips these steps of the DEXSeq wrapper:
+
+- It does not recompute `baseMean` from exon counts only or `allZero` from
+  zero exon or zero other counts before the trend fit. With the mean trend
+  `baseMean` does not enter the fitted value. The input filter leaves no bin
+  with zero exon or other counts. Verify and report both conditions.
+- It does not apply the final `pmin(dispersion, ncol(object))` cap, which is 8
+  for four libraries. DESeq2 MAP caps at `max(10, ncol)`, which is 10. Exonara
+  caps final dispersions at twice the sample count, which is 8. Report any R
+  final dispersion above 8 as a cap difference. It still counts against the
+  dispersion gate.
+
+### Expected dispersion-gate failure
+
+The simulation study in #11 failed the estimated-arm dispersion budget in
+6 of 24 seeds (#10), so a failure here is expected. Keep the budget unchanged.
+If any bin is outside it, mark the estimated arm as failed and exit nonzero.
+Report the number of bins outside and the maximum absolute and relative raw,
+trend and final errors. Where the search path can be traced, identify bins
+whose raw search ended in the grid fallback. Report LRT, p-value and BH
+agreement and the rejection sets regardless, labelled as conditional on a
+failed dispersion gate. The fixed arm is judged separately.
