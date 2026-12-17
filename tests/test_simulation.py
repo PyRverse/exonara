@@ -21,3 +21,43 @@ def test_small_design_needs_an_explicit_prior():
     valid = result.table.status == "ok"
     assert valid.any() and np.isfinite(result.table.padj[valid]).all()
     assert result.table.padj[~valid].isna().all()
+
+
+def test_alternating_means_and_raw_dispersion_match_deseq2(monkeypatch):
+    import json
+
+    from exonara import model
+
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "reference/simulation"))
+    from fisher import fisher_raw
+
+    original = model._fit_glm
+
+    path = Path(__file__).parents[1] / "reference/simulation/trace.json"
+    for case in json.loads(path.read_text()):
+        n = len(case["counts"])
+        full, _ = model._design(np.repeat([0, 1], n // 2))
+        offset = np.tile(np.log(case["factors"]), 2)
+        y = np.array(case["counts"] + case["others"], dtype=float)
+        raw, fit = fisher_raw(y, full, offset)
+        assert model._fit_glm is original
+        assert fit.converged
+        np.testing.assert_allclose(fit.mu, case["mu"], rtol=1e-7)
+        np.testing.assert_allclose(raw, case["raw"], atol=1e-6, rtol=1e-4)
+
+
+def test_decimal_replay_of_first_step():
+    import csv
+    import runpy
+
+    folder = Path(__file__).parents[1] / "reference/simulation"
+    replay = runpy.run_path(str(folder / "replay.py"))["replay"]
+    with (folder / "search.csv").open(newline="") as stream:
+        rows = list(map(replay, csv.DictReader(stream)))
+    assert [(seed, feature) for seed, feature, *_ in rows] == [
+        ("86106", "g24:e71"),
+        ("86112", "g23:e67"),
+        ("86209", "g01:e01"),
+        ("86209", "g09:e26"),
+    ]
+    assert [gain >= required for *_, gain, required in rows] == [False, True, False, False]

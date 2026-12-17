@@ -39,3 +39,6 @@ The GLM fitter uses an unpenalized, damped Newton optimizer with an observed
 Hessian. DESeq2 uses a small coefficient ridge and Fisher scoring with fallback
 optimization. This implementation difference produces small numerical differences
 on the documented fixtures; it is not hidden by an exact-parity claim.
+The [simulation study](../reference/simulation/README.md) evaluates ridge
+Fisher scoring in a separate benchmark. This experimental solver has no
+public API and is excluded from the wheel.

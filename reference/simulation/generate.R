@@ -1,7 +1,6 @@
 suppressPackageStartupMessages(library(DEXSeq))
 stopifnot(getRversion()=="4.6.1", packageVersion("DEXSeq")=="1.58.0",
           packageVersion("DESeq2")=="1.52.0")
-out <- commandArgs(TRUE)[1]
 simulate <- function(seed,n) {
     set.seed(seed)
     group <- rep(0:1,each=n/2)
@@ -29,8 +28,15 @@ simulate <- function(seed,n) {
                final=dispersions(d),outlier=meta$dispOutlier,bh=res$padj,
                size_factor=rep(sizeFactors(d)[1:n],length.out=72))
 }
-for(n in c(4,6)) for(i in 1:12) {
-    seed <- if(n==4) 86100+i else 86200+i
-    result <- tryCatch(simulate(seed,n),error=function(e) data.frame(error=conditionMessage(e)))
-    write.csv(result,file.path(out,paste0(seed,".csv")),row.names=FALSE)
+if (sys.nframe() == 0L) {
+    args <- commandArgs(TRUE)
+    stopifnot(length(args)==1L || (length(args)==2L && args[2]=="--holdout"))
+    shift <- if(length(args)==2L) 200L else 0L
+    for(n in c(4,6)) for(i in 1:12) {
+        seed <- shift + (if(n==4) 86100+i else 86200+i)
+        path <- file.path(args[1],paste0(seed,".csv"))
+        stopifnot(!file.exists(path))
+        result <- tryCatch(simulate(seed,n),error=function(e) data.frame(error=conditionMessage(e)))
+        write.csv(result,path,row.names=FALSE)
+    }
 }

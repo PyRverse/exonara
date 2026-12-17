@@ -32,6 +32,7 @@ Run from the repository root with the pinned packages and a new directory.
 work=$(mktemp -d)
 Rscript --vanilla reference/simulation/generate.R "$work"
 python reference/simulation/compare.py "$work" "$work/results.csv"
+python reference/simulation/compare.py "$work" "$work/fisher.csv" --fisher
 ```
 
 Compare the output with [the archived runs](results.csv). The comparison
@@ -57,3 +58,103 @@ The last null bin alternates 10 and 4,000 counts to stress outlier
 retention. It is a deterministic stressor outside the NB model. The
 library gradient is aligned with group. Limited replication, the prior
 choice and a single trend restrict interpretation of the observed rates.
+
+## Follow-up on #10
+
+The default runtime and the original results above use Newton fits for alternating means. Using
+DESeq2-style ridge Fisher scoring in the same coefficient basis as DEXSeq
+reproduced the raw estimates for 86101 e71 and 86210 e72. To reconstruct
+[the regression cases](trace.json), use the generator's counts, sums of
+the other two bins, first n size factors and raw estimates. Extract the
+corresponding rows of `assays(d)[["mu"]]` after dispersion estimation.
+
+The repeat passed 21/24 seeds. The remaining 210 final dispersion
+differences spread through the shared trend from four raw fits. Outlier
+flags and BH calls agreed. The final alternating means for these four
+matched R within 3e-11 absolute. The last dispersion search differed.
+
+| Seed | Bin | Python iterations | R iterations | Python first step log objective gain |
+| --- | --- | ---: | ---: | ---: |
+| 86106 | e71 | 23 | 1 | -2.47e-12 |
+| 86112 | e67 | 1 | 4 | 6.54e-13 |
+| 86209 | e01 | 1 | 2 | 6.25e-13 |
+| 86209 | e26 | 4 | 1 | -5.54e-13 |
+
+The Python columns come from [iterations.csv](iterations.csv). It uses
+Fisher scoring for the alternating means and was produced on Linux x86-64
+with NumPy's OpenBLAS and `OPENBLAS_NUM_THREADS=1` from the generator
+output:
+
+```sh
+python reference/simulation/iterations.py "$work" \
+    reference/simulation/search.csv "$work/iterations.csv"
+```
+
+R iterations come from search.csv.
+The gains are at round-off scale and depend on the platform. An earlier
+unarchived run reported 3 iterations for 86209 e26 and gains of -2.53e-12,
+5.47e-13, 3.69e-13 and -1.24e-12. Treat these values as illustrative. They
+do not change the comparison results or the gates.
+
+For these estimates a one-iteration search invokes the grid. Tiny changes
+in objective evaluation can therefore move the estimate by a grid step.
+The precise source of the differences needs independent review. The
+original thresholds and grid policy remain in force.
+
+### Replay the same proposal in R, Python and decimal arithmetic
+
+Run from the repository root. The committed search.csv is sufficient for
+the Python replay. To regenerate it, choose a new output file.
+
+```sh
+work=$(mktemp -d)
+Rscript --vanilla reference/simulation/trace.R "$work/search.csv"
+python reference/simulation/replay.py "$work/search.csv"
+```
+
+The table below holds the R starting log dispersion, score, counts and
+means fixed across implementations. It differs from the end-to-end trace
+above, where each implementation fits its own means. The decimal check
+uses a rising factorial for the gamma ratio and eliminates sample effects
+from the information determinant. Both 40 and 70 digits give the same
+gains when rounded to binary64.
+
+| Seed and bin | R gain | Python gain | Decimal gain | Armijo minimum |
+| --- | ---: | ---: | ---: | ---: |
+| 86106 e71 | 1.82e-12 | -2.27e-12 | -7.04e-14 | 1.37e-16 |
+| 86112 e67 | -4.55e-13 | 2.06e-13 | 4.23e-15 | 9.38e-19 |
+| 86209 e01 | -1.82e-12 | 1.72e-12 | -3.26e-12 | 2.30e-14 |
+| 86209 e26 | 0 | 1.14e-13 | -3.30e-13 | 3.05e-16 |
+
+Only 86112 e67 meets the minimum at high precision. R accepted 86106 e71
+and 86209 e26, including a tie after rounding. Python accepted the last
+three proposals on these shared inputs. Reproducing the binary64 branch
+is sensitive to the arithmetic used. This diagnostic leaves the original
+acceptance criteria unchanged and does not establish which grid policy
+should be used for inference.
+
+### Independent seeds for the candidate solver
+
+Repeat the original generator with a seed offset of 200 (86301–86312
+and 86401–86412). The model, evaluation and tolerances are unchanged.
+These inputs were generated after the solver change. They are additional
+synthetic data from the same design.
+
+```sh
+work=$(mktemp -d)
+Rscript --vanilla reference/simulation/generate.R "$work" --holdout
+python reference/simulation/compare.py "$work" "$work/results.csv" --holdout
+python reference/simulation/compare.py "$work" "$work/fisher.csv" --holdout --fisher
+```
+
+| Seeds | Alternating solver | Failed seeds | Bins outside | Max final error |
+| --- | --- | ---: | ---: | ---: |
+| Original | [Newton](results.csv) | 6 | 424 | 0.08043 |
+| Original | [Ridge Fisher](fisher.csv) | 3 | 210 | 0.000106 |
+| Additional | [Newton](holdout-newton.csv) | 3 | 141 | 0.000304 |
+| Additional | [Ridge Fisher](holdout-fisher.csv) | 3 | 212 | 0.000856 |
+
+The additional Newton failures are 86305, 86403 and 86407. The candidate
+fixes 86407 but introduces 86303. Both report zero BH or outlier
+disagreements and zero invalid fits. The original reduction in discrepancies
+did not generalize. Keep this solver experimental pending independent review.
