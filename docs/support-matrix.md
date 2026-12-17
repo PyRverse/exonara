@@ -43,6 +43,24 @@ The [simulation study](../reference/simulation/README.md) evaluates ridge
 Fisher scoring in a separate benchmark. This experimental solver has no
 public API and is excluded from the wheel.
 
+## Outside the 0.1.0rc1 scope
+
+The release candidate covers only the rows above. These are not supported
+and are not claimed:
+
+- DEXSeq's default parametric or local dispersion trends and the low-df
+  Monte Carlo prior-variance estimator;
+- covariates, paired samples, more than two conditions, continuous
+  predictors, observation weights or arbitrary design formulas;
+- independent filtering, Cook's-distance filtering, gene-level q-values
+  (`perGeneQValue`) or any gene-level error control;
+- DEXSeq's `estimateExonFoldChanges` effect sizes;
+- inference for complete separation, zero gene counts or fitted means
+  below 0.5, which are reported as excluded statuses;
+- the experimental ridge Fisher solver in reference/simulation/fisher.py;
+- GTF flattening, read counting and annotation handling;
+- published PyPI distributions or tags.
+
 ## Known limitations
 
 ### Estimated dispersions near flat raw-dispersion objectives (#10)
@@ -84,6 +102,12 @@ no runtime change. The original gate and the failing reports
 retained unchanged. Do not assume that estimated dispersions agree with
 DEXSeq within the budget; the differences above come from synthetic data
 only. Supplied dispersions are not affected.
+
+The [residual-df boundary regression](../reference/simulation/README.md#residual-df-boundary-regression)
+shows the same mechanism. At residual df 3 (three versus two samples, seed
+86501) one raw grid decision moves 70 of 72 final dispersions outside the
+budget (maximum 9.25e-5) without changing BH calls or outlier flags. The
+test keeps it as a non-strict expected failure.
 
 ### Pasilla real data
 

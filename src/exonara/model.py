@@ -314,7 +314,7 @@ def test_deu(
             statuses[idx] = "single_exon_gene"
     statuses[(data.sum(axis=1) == 0) | (others.sum(axis=1) == 0)] = "zero_exon_or_others"
     statuses[np.any(data + others == 0, axis=1)] = "zero_gene_sample"
-    # Complete separation requires boundary inference not implemented in this alpha.
+    # Complete separation requires boundary inference not implemented in this release.
     boundary = np.zeros(n_exons, dtype=bool)
     for group in (0, 1):
         boundary |= data[:, conditions == group].sum(axis=1) == 0

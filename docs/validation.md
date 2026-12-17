@@ -46,10 +46,12 @@ tests for complementary bins, a gene-expression-only change with unchanged exon
 usage, missing/invalid inputs, insufficient replication, zero bins, and complete
 separation. Excluded sparse cases do not acquire fabricated p-values.
 
-Before wider research use, validate against real datasets, more library-size and
-dispersion regimes, known null simulations, rejection behavior, optimizer
-failures, and external reproducibility on supported platforms. The current
-synthetic fixture is deliberately limited and does not establish all-model parity.
+This synthetic fixture is deliberately limited and does not establish
+all-model parity. The [sparse boundaries](#sparse-boundaries), the
+[simulation study](../reference/simulation/README.md) and the
+[Pasilla benchmark](#pasilla-exon-bins) below extend it. The 0.1.0rc1
+evidence is summarized in [release-0.1.0rc1.md](release-0.1.0rc1.md).
+Reproduction has been checked on Linux x86-64 only.
 
 ## Sparse boundaries
 
