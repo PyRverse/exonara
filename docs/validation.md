@@ -128,6 +128,8 @@ largest final difference, FBgn0041171:005, carries the only LRT and
 p-value failures (1.1286 against 1.1301 and 0.2881 against 0.2878). Its raw
 search did not use the grid in either tool. The LRT, p-value and BH results
 of this arm are conditional on the failed dispersion gate.
+Both failures are recorded as a
+[known limitation](support-matrix.md#pasilla-real-data).
 
 Two independent runs from the archive gave identical R outputs and reports.
 These are exon-level BH results over correlated bins of the same genes.
