@@ -61,4 +61,6 @@ for (keep in list(1:6, 1:5)) {
     write.csv(result, file.path(args[1], name), row.names = FALSE, quote = FALSE)
 }
 session <- sub(" +$", "", capture.output(sessionInfo()))
+# Keep library file names but drop machine-specific directories.
+session <- gsub("/[^ ;]*/", "", session)
 writeLines(session, file.path(args[1], "boundary-session.txt"))
