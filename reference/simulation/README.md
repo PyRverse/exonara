@@ -53,6 +53,8 @@ All outlier flags and BH decisions agreed and both precision targets
 passed. **424 final dispersions failed tolerance**. Maximum absolute
 raw and final differences reached 0.08043 and mean trend error reached
 0.00112. Size factor errors were below 6e-15. See #10 for investigation.
+The failure is recorded as a
+[known limitation](../../docs/support-matrix.md#known-limitations).
 
 The last null bin alternates 10 and 4,000 counts to stress outlier
 retention. It is a deterministic stressor outside the NB model. The
