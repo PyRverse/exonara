@@ -84,3 +84,30 @@ no runtime change. The original gate and the failing reports
 retained unchanged. Do not assume that estimated dispersions agree with
 DEXSeq within the budget; the differences above come from synthetic data
 only. Supplied dispersions are not affected.
+
+### Pasilla real data
+
+The [Pasilla comparison](../reference/pasilla/report.md) with DEXSeq 1.58.0
+and DESeq2 1.52.0 fails the frozen budgets of the
+[protocol](pasilla-protocol.md) in both arms. The script exits 1.
+
+In the fixed-dispersion arm one of 25,353 p-values is outside its budget.
+For FBgn0013749:001 the LRT statistics are 1.7e-8 in Python and 7.7e-9 in
+R, within the LRT budget. Near zero the χ² tail is steep, so p-values near
+1 (0.999897 and 0.999930) differ by 3.3e-5. Neither tool reports a
+discovery.
+
+In the estimated arm, with supplied prior variance 0.25, five final
+dispersions are outside the 1e-6 absolute plus 1e-4 relative budget
+(maximum 2.6e-5 absolute and 0.0021 relative). One LRT statistic and one
+p-value, both for FBgn0041171:005, are also outside. The trend differs by
+1e-9. R used the raw-dispersion grid fallback for an inferred 301 bins and
+Python for 299, and the two disagree on six bins. This is the search
+behaviour described for the simulations under #10. Both tools report the
+same 67 BH discoveries at 0.05 and no outlier flags, conditional on the
+failed dispersion gate. All bins were valid in both tools.
+
+On 2026-12-17 the maintainer scoped this as a documented limitation with
+no runtime change. The budgets, the failing arms and the archived
+[report.json](../reference/pasilla/report.json) are retained unchanged.
+These are exon-level BH results; they make no gene-level claim.

@@ -77,3 +77,63 @@ attempted pair. Injected optimizer failure or nonfinite likelihood at validA
 reduces the Python family to five and leaves validB significant. Those are
 fault-injection tests, separate from the observed R results. A shifted gene
 mapping and a fabricated zero p-value on an excluded bin must fail validation.
+
+## Pasilla exon bins
+
+This run follows the [Pasilla protocol](pasilla-protocol.md) as merged in
+#8 (last changed in 229b601) without deviations. The data stay external.
+Only the comparison reports are archived.
+
+```sh
+work=$(mktemp -d)
+curl -fL https://bioconductor.org/packages/3.23/data/experiment/src/contrib/pasilla_1.40.0.tar.gz -o "$work/pasilla.tar.gz"
+python reference/check_pasilla.py "$work/pasilla.tar.gz" "$work/input"
+Rscript --vanilla reference/pasilla/generate.R "$work/input" "$work/r"
+python reference/pasilla/compare.py "$work/input" "$work/r" "$work/report"
+```
+
+[generate.R](../reference/pasilla/generate.R) runs both arms in R 4.6.1
+with DEXSeq 1.58.0 (847ca9b) and DESeq2 1.52.0 (16aeab6). It records
+warnings, session information, input MD5 sums and the R raw and MAP
+iteration counts, GLM convergence flags and minimum fitted means.
+[compare.py](../reference/pasilla/compare.py) checks the input hashes,
+requires identical bin IDs, order and gene mapping, and writes
+[report.json](../reference/pasilla/report.json) and
+[report.md](../reference/pasilla/report.md). It exits 1 if either arm fails.
+`tests/test_pasilla.py` rejects swapped, dropped, shifted, duplicated and
+regrouped bins and statistics moved to a neighbouring bin.
+
+| Arm | Result | Bins outside budget | Discoveries R / Python / shared |
+| --- | --- | --- | ---: |
+| Fixed 0.2 | FAIL | p-value 1 | 0 / 0 / 0 |
+| Estimated, prior variance 0.25 | FAIL | dispersion 5, LRT 1, p-value 1 | 67 / 67 / 67 |
+
+All 25,353 bins were valid in both tools. Neither had missing p-values,
+zero exon or other counts, unconverged GLM fits or fitted means below 0.5.
+Size factors agreed within 4.5e-16. No R final dispersion exceeded 8, so
+the omitted wrapper cap did not apply. BH sets were identical in both arms
+and no outlier was flagged.
+
+The fixed arm fails on FBgn0013749:001. Its statistics are 1.7e-8 in
+Python and 7.7e-9 in R, within the LRT budget. Near zero the χ² tail
+changes steeply, so the p-values 0.999897 and 0.999930 differ by 3.3e-5.
+
+The estimated arm fails the dispersion gate, as the protocol expected.
+Five final dispersions are outside it, with a maximum absolute difference
+of 2.6e-5 and relative 0.0021. The trend differs by 1e-9. Ten raw
+estimates are outside the same budget, with a maximum difference of 0.0011.
+Five of those ten ended in the grid in at least one tool. R used the grid
+for an inferred 301 bins and Python for 299, with six disagreements. The
+largest final difference, FBgn0041171:005, carries the only LRT and
+p-value failures (1.1286 against 1.1301 and 0.2881 against 0.2878). Its raw
+search did not use the grid in either tool. The LRT, p-value and BH results
+of this arm are conditional on the failed dispersion gate.
+Both failures are recorded as a
+[known limitation](support-matrix.md#pasilla-real-data).
+
+Two independent runs from the archive gave identical R outputs and reports.
+These are exon-level BH results over correlated bins of the same genes.
+They make no claim about gene-level error control. The filter keeps bins
+with at least ten counts per library, so rare and absent bins are not
+covered. One knockdown experiment with two libraries per group is a single
+real-data check, not a general accuracy estimate.
