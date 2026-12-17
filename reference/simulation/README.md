@@ -160,3 +160,57 @@ The additional Newton failures are 86305, 86403 and 86407. The candidate
 fixes 86407 but introduces 86303. Both report zero BH or outlier
 disagreements and zero invalid fits. The original reduction in discrepancies
 did not generalize. Keep this solver experimental pending independent review.
+
+## Residual-df boundary regression
+
+Exonara estimates the prior variance from residual df 4 upward and needs
+an explicit value below that. [boundary.R](boundary.R) fixes R seed 86501,
+fixed before the first run, and simulates the same gene structure as the
+study with six samples, three per group. Library multipliers 1.35, 0.6,
+1.0 / 0.75, 1.5, 0.9 vary within each group instead of following condition.
+The six-sample fit has residual df 4 and uses the DEXSeq wrapper and its
+estimated prior variance. Dropping s6 leaves an unbalanced three versus two
+design with residual df 3. It uses the supplied-prior DESeq2 sequence with
+variance 0.25 in both tools. The archived outputs also record R's raw and
+MAP iteration counts and GLM convergence flags.
+
+```sh
+work=$(mktemp -d)
+Rscript --vanilla reference/simulation/boundary.R "$work/boundary"
+python -m pytest -q tests/test_simulation.py
+```
+
+Compare the new files with [boundary-df4.csv](boundary-df4.csv),
+[boundary-df3.csv](boundary-df3.csv) and the
+[session information](boundary-session.txt).
+
+| Residual df | Prior variance R / Python | Bins outside final budget | Max final error | Calls R / Python | Outlier flags |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 4 | 0.350512 / 0.350506 | 0 of 72 | 8.30e-6 | 4 / 4 | 2 / 2 |
+| 3 | 0.25 supplied | 70 of 72 | 9.25e-5 | 3 / 3 | 1 / 1 |
+
+All 72 bins in both designs were valid in Python and R reported converged
+full and reduced fits. Size factors agreed within 2e-15. The residual df 3
+design failed the original 1e-6 absolute plus 1e-4 relative dispersion
+budget. One raw estimate, e19, differed by 0.00565. R ended that search
+after one iteration and used the grid while Python's search took two
+iterations. This is the mechanism of #10. The changed raw estimate moved the
+shared trend by 7.9e-5 and with it 70 of 72 final dispersions. At residual
+df 4, e25 had a raw difference of 0.00028 without a grid fallback in either
+tool, and every final dispersion was within budget. The failing result is
+kept as a non-strict expected failure in the test. BH calls, outlier flags
+and the df 4 prior variance are checked without exception. One seed per
+design is a regression check, not an estimate of error rates.
+
+## Coverage of #4
+
+| Criterion | Evidence |
+| --- | --- |
+| Null genes, usage changes, expression-only shifts, heterogeneous dispersions | [generate.R](generate.R) and [boundary.R](boundary.R): 12 planted bins, 4 expression-only genes, dispersions 0.05, 0.15 and 0.3 |
+| Unbalanced libraries and outliers | Multipliers 0.65–1.35 aligned with group, multipliers mixed within groups in boundary.R, alternating 10 / 4,000 null bin |
+| Residual-df threshold and explicit prior | 4 samples (df 2) and 3 versus 2 (df 3) with prior variance 0.25; 6 samples (df 4) estimated |
+| Raw, trend and MAP estimates, outlier flags, convergence, rejections | [results.csv](results.csv) and the boundary outputs; R iteration counts and convergence flags in the boundary outputs |
+| Undefined or nonestimable fits | `py_invalid`, `r_invalid` and `statuses` columns; zero in all runs |
+| FDP and power with replicates and uncertainty | 12 replicates per design with Monte Carlo SE in the results table above |
+| Deterministic regression at the most informative boundary | `test_residual_df_boundary_against_dexseq` and the residual df 3 expected failure |
+| Supported settings | [support matrix](../../docs/support-matrix.md) |
