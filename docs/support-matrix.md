@@ -42,3 +42,45 @@ on the documented fixtures; it is not hidden by an exact-parity claim.
 The [simulation study](../reference/simulation/README.md) evaluates ridge
 Fisher scoring in a separate benchmark. This experimental solver has no
 public API and is excluded from the wheel.
+
+## Known limitations
+
+### Estimated dispersions near flat raw-dispersion objectives (#10)
+
+Estimated final dispersions can differ from DEXSeq 1.58.0 and DESeq2 1.52.0
+by more than the 1e-6 absolute plus 1e-4 relative budget. In the
+[dispersion stress study](../reference/simulation/README.md), 6 of 24
+original seeds failed this gate with 424 bins outside it. The maximum
+absolute raw and final difference was 0.08043 and the maximum trend
+difference was 0.00112. Seeds 86101, 86106, 86112, 86207, 86209 and 86210
+failed. With 24 additional seeds (86301–86312 and 86401–86412), 3 failed
+with 141 bins outside and a maximum final difference of 0.000304. No BH
+decision at 0.05, outlier flag or fit validity changed in any of these
+48 runs.
+
+The differences start in the raw dispersion search. When the Armijo line
+search stops after one iteration, both implementations replace its result
+with the grid estimate. Near a flat Cox–Reid objective the first-step gain
+is at round-off scale, so the two implementations can take opposite
+accept or reject decisions on the first proposal. One then stops after one
+iteration and uses the grid estimate while the other continues the line
+search. One raw estimate also moves the shared mean trend and therefore
+every MAP estimate in that run. Replaying the same proposal with R's inputs
+at 40 and 70 significant digits accepted only 86112 e67 of four traced
+cases. R took the opposite decision in three of the four.
+
+Experimental ridge Fisher scoring for the alternating means reduced the
+original failures to 3 seeds and 210 bins. On the additional seeds it
+increased the bins outside from 141 to 212, with a maximum final
+difference of 0.000856. It is not adopted and is not part of the runtime
+or the wheel.
+
+On 2026-12-17 the maintainer scoped this as a documented limitation with
+no runtime change. The original gate and the failing reports
+([results.csv](../reference/simulation/results.csv),
+[holdout-newton.csv](../reference/simulation/holdout-newton.csv),
+[fisher.csv](../reference/simulation/fisher.csv) and
+[holdout-fisher.csv](../reference/simulation/holdout-fisher.csv)) are
+retained unchanged. Do not assume that estimated dispersions agree with
+DEXSeq within the budget; the differences above come from synthetic data
+only. Supplied dispersions are not affected.
