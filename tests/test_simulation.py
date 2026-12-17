@@ -61,3 +61,47 @@ def test_decimal_replay_of_first_step():
         ("86209", "g09:e26"),
     ]
     assert [gain >= required for *_, gain, required in rows] == [False, True, False, False]
+
+
+def boundary(df):
+    """Committed DEXSeq run of seed 86501 at residual df 4 and, minus s6, at 3."""
+    path = Path(__file__).parents[1] / f"reference/simulation/boundary-df{df}.csv"
+    ref = pd.read_csv(path, index_col="id")
+    counts = ref.loc[:, "s1" : f"s{df + 2}"]
+    condition = pd.Series([0, 0, 0, 1, 1, 1][: df + 2], index=counts.columns)
+    return ref, counts, condition
+
+
+@pytest.mark.parametrize("df", [3, 4])
+def test_residual_df_boundary_against_dexseq(df):
+    ref, counts, condition = boundary(df)
+    if df == 3:
+        with pytest.raises(ValueError, match="prior_variance"):
+            test_deu(counts, ref.gene, condition)
+    fit = test_deu(counts, ref.gene, condition, prior_variance=0.25 if df == 3 else None)
+    tab = fit.table
+    assert tab.index.equals(ref.index) and tab.gene_id.equals(ref.gene)
+    assert fit.diagnostics["residual_df"] == df == ref.residual_df.iloc[0]
+    # Residual df 4 uses the MAD/trigamma prior; R reports 0.350512.
+    np.testing.assert_allclose(fit.diagnostics["prior_variance"], ref.prior_variance, rtol=1e-4)
+    np.testing.assert_allclose(fit.size_factors, ref.size_factor[: df + 2], atol=1e-12, rtol=0)
+    assert (tab.status == "ok").all() and ref.full_converged.all() and ref.reduced_converged.all()
+    assert tab.dispersion_outlier.equals(ref.outlier)
+    assert ((tab.padj < 0.05) == (ref.bh < 0.05)).all()
+
+
+def test_residual_df_four_meets_end_to_end_budgets():
+    ref, counts, condition = boundary(4)
+    tab = test_deu(counts, ref.gene, condition).table
+    np.testing.assert_allclose(tab.dispersion, ref.final, atol=1e-6, rtol=1e-4)
+    np.testing.assert_allclose(tab.stat, ref.stat, atol=1e-4, rtol=1e-4)
+    np.testing.assert_allclose(tab.pvalue, ref.pvalue, atol=3e-6, rtol=1e-4)
+
+
+@pytest.mark.xfail(
+    reason="#10: at residual df 3 R uses the grid for e19 and Python does not", strict=False
+)
+def test_residual_df_three_final_dispersion_budget():
+    ref, counts, condition = boundary(3)
+    tab = test_deu(counts, ref.gene, condition, prior_variance=0.25).table
+    np.testing.assert_allclose(tab.dispersion, ref.final, atol=1e-6, rtol=1e-4)
