@@ -1,4 +1,4 @@
-Exonara 0.1.0a1
+Exonara 0.1.0rc1
 Copyright (c) 2026 PyRverse contributors
 License: GNU General Public License, version 3 or (at your option) any later version.
 
@@ -24,6 +24,10 @@ The optional simulation uses ridge Fisher scoring adapted from DESeq2.
 The adapted DESeq2 material is conveyed under GPL-3.0-or-later using the option
 in LGPLv3 section 3. The original LGPL license text is retained in
 LICENSES/LGPL-3.0.txt, and the complete GPLv3 text is in LICENSE.
+
+The Pasilla benchmark reads the pasilla 1.40.0 Bioconductor data package
+(LGPL; Brooks et al., GEO GSE18508) at run time. Its data are not included in
+this repository or in the distributions; only derived summary reports are.
 
 See PROVENANCE.md and reference/source-audit.json for exact source revisions,
 file hashes, references, and validation provenance.
