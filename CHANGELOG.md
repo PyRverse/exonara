@@ -19,6 +19,9 @@ Not tagged or published. See [the sign-off record](docs/release-0.1.0rc1.md).
 - Raw-dispersion grid decisions are traced and replayed, and an experimental
   ridge Fisher solver is evaluated on additional seeds without being adopted
   (#10, PRs #12 and #13).
+- Every raw dispersion search is traced beside DESeq2 on the simulations and
+  Pasilla. Opposite grid fallback choices explain nearly all failed simulated
+  bins, and the alternation limit the largest Pasilla failures (#17). The runtime is unchanged.
 
 ### Documentation
 
