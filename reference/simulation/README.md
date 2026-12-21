@@ -161,6 +161,9 @@ fixes 86407 but introduces 86303. Both report zero BH or outlier
 disagreements and zero invalid fits. The original reduction in discrepancies
 did not generalize. Keep this solver experimental pending independent review.
 
+See [the search trace](../search/README.md) for the later investigation of
+which decisions cause these failures.
+
 ## Residual-df boundary regression
 
 Exonara estimates the prior variance from residual df 4 upward and needs

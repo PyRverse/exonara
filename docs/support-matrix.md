@@ -103,6 +103,14 @@ retained unchanged. Do not assume that estimated dispersions agree with
 DEXSeq within the budget; the differences above come from synthetic data
 only. Supplied dispersions are not affected.
 
+A [trace of every search](../reference/search/README.md) (#17) found that
+opposite grid choices in 9 bins account for 564 of the 565 failed bins in the
+48 runs. The choice depends on the curvature of the objective, which is near its
+critical value at low residual df. DEXSeq used the grid for most converged
+searches at residual df 2 and 3. On Pasilla the two largest failures come from
+the limit that stops the raw alternation instead. The recommendation is to keep
+the runtime unchanged.
+
 The [residual-df boundary regression](../reference/simulation/README.md#residual-df-boundary-regression)
 shows the same mechanism. At residual df 3 (three versus two samples, seed
 86501) one raw grid decision moves 70 of 72 final dispersions outside the
