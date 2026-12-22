@@ -111,6 +111,12 @@ searches at residual df 2 and 3. On Pasilla the two largest failures come from
 the limit that stops the raw alternation instead. The recommendation is to keep
 the runtime unchanged.
 
+The same choice can differ between platforms. On macOS arm64 the experimental
+solver used the grid for seed 86210 e72 (2.23784), where Linux x86-64 and R kept
+2.15741. The gain being tested was about 5e-13, below the rounding error (about 1e-11)
+of the objective. The runtime uses the same rule, so estimated dispersions may not
+be identical across platforms. The archived comparisons were run on Linux x86-64.
+
 The [residual-df boundary regression](../reference/simulation/README.md#residual-df-boundary-regression)
 shows the same mechanism. At residual df 3 (three versus two samples, seed
 86501) one raw grid decision moves 70 of 72 final dispersions outside the
