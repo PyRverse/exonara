@@ -10,11 +10,29 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE", "NOTICE", "LICENSES/*.txt"]
+authors = [{ name = "Yaoxiang Li" }]
+keywords = ["RNA-seq", "exon usage", "DEXSeq"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
 dependencies = ["numpy>=1.26,<3", "scipy>=1.11,<2", "pandas>=2.1,<4"]
-classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Bio-Informatics"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "ruff>=0.9,<1", "build>=1.2,<2"]
+
+[project.urls]
+Repository = "https://github.com/PyRverse/exonara"
+Documentation = "https://github.com/PyRverse/exonara#readme"
+Changelog = "https://github.com/PyRverse/exonara/blob/main/CHANGELOG.md"
+Issues = "https://github.com/PyRverse/exonara/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/exonara"]
