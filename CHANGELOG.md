@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.1.0rc1 (unreleased)
+## 0.1.0rc2
+
+Packaging metadata, platform tests and a self-contained README example.
+No statistical code changed. See [docs/release-0.1.0rc2.md](docs/release-0.1.0rc2.md).
+
+## 0.1.0rc1 (not published)
 
 Release candidate for two-condition exon-versus-other-exon negative
 binomial tests with mean-trend dispersion shrinkage and BH adjustment.

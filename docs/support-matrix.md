@@ -43,7 +43,7 @@ The [simulation study](../reference/simulation/README.md) evaluates ridge
 Fisher scoring in a separate benchmark. This experimental solver has no
 public API and is excluded from the wheel.
 
-## Outside the 0.1.0rc1 scope
+## Outside the 0.1.0rc2 scope
 
 The release candidate covers only the rows above. These are not supported
 and are not claimed:

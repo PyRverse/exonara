@@ -2,5 +2,5 @@
 
 from exonara.model import DEUResult, estimate_size_factors, test_deu
 
-__version__ = "0.1.0rc1"
+__version__ = "0.1.0rc2"
 __all__ = ["DEUResult", "estimate_size_factors", "test_deu"]

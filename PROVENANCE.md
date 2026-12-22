@@ -1,6 +1,6 @@
 # Provenance and attribution
 
-Exonara 0.1.0rc1 contains an original Python implementation informed by inspection
+Exonara contains an original Python implementation informed by inspection
 of the upstream DEXSeq and DESeq2 implementations. This is **not a clean-room
 claim**. The normalization, dispersion initialization, Armijo search, two-stage
 grid fallback, mean trend, MAP shrinkage, and dispersion-outlier rules were
