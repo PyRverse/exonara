@@ -21,7 +21,8 @@ listed under "Tested bins" are tested in either case.
 - Designs with 1 to 3 residual degrees of freedom no longer need `prior_variance`. It is
   estimated as in DESeq2.
 - A fit that does not converge is repeated with a second optimizer, as in DESeq2. If that
-  fails too, the result is kept and marked `fit_not_converged`.
+  fails too, the result is kept and marked `fit_not_converged`. The same mark is given to a
+  fit that ends short of its optimum and to a clearly negative statistic.
 - Exons are fitted in batches instead of one at a time. The full Pasilla table takes
   about a minute.
 
@@ -29,9 +30,10 @@ listed under "Tested bins" are tested in either case.
 
 - `condition` may be text or categories with two or more groups, and `reference` names
   the reference group.
-- `covariates`, a sample table of variables with their own effect on every exon.
+- `covariates`, a sample table of variables with their own effect on every exon. Numeric
+  ones are centered and scaled, which DEXSeq leaves to the user.
 - `gene_qvalues` in the result, as DEXSeq's `perGeneQValue`.
-- Comparisons with DEXSeq on [seven synthetic data sets](reference/core/report.md) and
+- Comparisons with DEXSeq on [eight synthetic data sets](reference/core/report.md) and
   the [full Pasilla table](reference/core/pasilla-report.md).
 
 ### Documentation
@@ -42,9 +44,9 @@ listed under "Tested bins" are tested in either case.
   [coming from DEXSeq in R](docs/coming-from-r.md).
 - The README and support matrix warn about false positives with about 3 against 3
   samples or fewer.
-- The Pasilla dispersion differences and simulated seed 86101 in 0.1.0rc2 are listed as
-  real differences. They are larger than DEXSeq's own variation when samples
-  are reordered.
+- The Pasilla dispersion differences in 0.1.0rc2 are listed as real differences. They are
+  larger than DEXSeq's own variation when samples are reordered. Simulated seed 86101 was
+  thought to be another, but DEXSeq differs from itself by as much on that data.
 
 ## 0.1.0rc2
 

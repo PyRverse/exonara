@@ -76,6 +76,10 @@ Leave out `covariates` for the plain two-group design. For `fitType = "mean"` an
 **A numeric batch is a number.** As in R, a column of 1, 2, 3 enters as a slope, not as
 three groups. Store batches and donors as text or categories.
 
+**Numeric covariates are scaled for you.** Exonara does what `scale()` does in R. To compare
+with DEXSeq, scale them there too: with years or a narrow range of ages as given, DEXSeq can
+stop with an error or report false changes.
+
 ## Differences in arguments and defaults
 
 | Topic | DEXSeq 1.58.0 | Exonara |
@@ -83,6 +87,7 @@ three groups. Store batches and donors as text or categories.
 | Sample names | The sample table is used in the order given | Matched by label; a mismatch is an error that names the labels |
 | Condition | Text or factor; first level is the reference | The same, or numbers 0 (reference) and 1; `reference` can name another group |
 | Design | Formulas | Two or more groups, and covariates with their own effect per exon |
+| Numeric covariates | Used as given; DESeq2 advises scaling | Centered and divided by their standard deviation |
 | Dispersion trend | `parametric`, or `local`, `mean`, `glmGamPoi` | `parametric` or `mean` |
 | Failed parametric trend | Local regression, with a message | Mean trend, with a warning |
 | Small designs | Prior variance estimated by simulation | The same, from stored simulations |
@@ -118,10 +123,11 @@ their [effect size is not meaningful](support-matrix.md#status-of-tested-bins).
 ## Speed
 
 On one core of a busy shared machine, the full Pasilla table of 70,463 bins and 7
-samples took about 53 s with DEXSeq's defaults, against 294 s for DEXSeq itself. With the
-library type as covariate it was about 70 s against 437 s. The whole comparison, which holds
-the R results as well, used about 250 MB of memory; the R script used 1.4 GB. These
-are single runs. Data with many bins that need the second optimizer are slower.
+samples took 31 and 53 s in two runs with DEXSeq's defaults, against 294 s for DEXSeq
+itself. With the library type as covariate it was 42 and 72 s against 437 s. The whole
+comparison, which holds the R results as well, used about 250 MB of memory; the R script
+used 1.4 GB. DEXSeq was timed once. Data with many bins that need the second optimizer
+are slower.
 
 ## Other Python tools
 

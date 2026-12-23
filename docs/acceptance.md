@@ -74,9 +74,18 @@ development version. The list for 0.1.0rc2 is in the
 | `odds-ratio` | Log2 odds of this exon against the others | Exon fold changes from a separate model |
 | `match-by-name` | Sample labels must agree and are matched | Sample table is used in the order given |
 | `sorted-samples` | Samples are ordered by name inside, so column order never matters | R's own order; rounding can change a few dispersions |
+| `scaled-covariates` | Numeric covariates are centered and divided by their standard deviation | Used as given; DESeq2 advises users to scale them |
 | `fallback-optimizer` | SciPy's L-BFGS-B. It can stop at another point than R's | R's `optim`, with the same objective, step and start |
+| `fit-check` | A fit that ends short of its optimum, or gives a clearly negative statistic, is marked `fit_not_converged` | Reported as R's `optim` states it |
 | `stored-simulation` | DESeq2's simulated histograms for small designs are stored with the package | Simulated again in each run, with a fixed seed |
 | `cooks-filter` | None | Present, but never acted in the standard designs we checked |
+
+`scaled-covariates` leaves the model unchanged, but not the outcome of the fitting. With
+ages from 58 to 64 as given, DEXSeq makes 43 calls at 0.1 on the synthetic `narrow-age`
+set. For one of them, g030:E007 with a mean count of 2, the p-value is 2e-15, against
+0.02 after `scale()`. With `scale()` DEXSeq makes the same 42 calls as Exonara. In other
+simulated data DEXSeq stopped with an error once 2018 or 100,000 had been added to a
+covariate. These two checks were exploratory.
 
 These entries of 0.1.0rc2 are closed: `mean-trend`, `small-design-prior`, `zero-group`,
 `low-fitted-mean`, `failed-fit`, `zero-gene-sample`, `no-filtering`, `optimizer` and
@@ -86,19 +95,37 @@ These entries of 0.1.0rc2 are closed: `mean-trend`, `small-design-prior`, `zero-
 
 ### Current core
 
-All nine data sets pass the [protocol of the current core](core-protocol.md), and the
-Pasilla comparison below now passes its own limits. These differences remain:
+All ten data sets pass the [protocol of the current core](core-protocol.md), and the
+Pasilla comparison below now passes its own limits. **One limit of the protocol fails**: the
+one for bins that need the second optimizer. None of the ten data sets has such a bin, so
+they could not test it. On the [test data made for this
+case](../reference/core/fallback.R), 12 of 63 bins are outside. None of the 12 is settled in
+both tools; all 48 bins that are settled in both pass.
+
+These differences remain:
 
 | Data | Exonara against R | R against reordered R |
 | --- | --- | --- |
 | Full Pasilla, raw dispersions | 19 of 52,319 outside; the largest is 9.1e-6 against 1e-8 | Not run at full size |
 | Full Pasilla, mean trend, final dispersions | 1,302 outside; one differs 30-fold (0.20 against 6.19), the others by at most 0.6% | Not run at full size |
-| Seven synthetic sets of 542 to 834 bins | 0 to 3 raw dispersions outside | 1 to 7 outside in the worst of 20 orderings |
+| Eight synthetic sets of 429 to 834 bins | 0 to 3 raw dispersions outside | 1 to 7 outside in the worst of 20 orderings |
+| `numeric` set, which R got without scaling | Largest change of a final dispersion 0.04847% | 0.04842% |
 | Nine failing simulated seeds of 72 bins | 69 to 71 outside, by at most 0.059 | 69 to 71 outside in the worst ordering, by at most 0.059 |
-| Bins with the second optimizer | Statistics of unsettled fits differ by up to several units on test data | Not run |
+| 63 bins with the second optimizer | 12 statistics outside, by up to 3.9 | Not run |
 
 The [known limitations](support-matrix.md#current-code) explain them. No call at FDR 0.1
 or 0.05 changed.
+
+**The calls on the 2 against 2 set are not stable, in R either.** In 2 of the 20 orderings
+DEXSeq itself changed 5 of its exon calls and 48 missing adjusted p-values, and one gene
+q-value by 0.9. The equal counts of 65 calls are therefore partly luck. On the other seven
+sets no call of DEXSeq changed in any ordering.
+
+In an exploratory check we replaced raw dispersions whose value depends on rounding by the
+other possible value. A single bin was enough to change one call at 0.1 on the three-group
+set (g061:E001, which also changes 10 missing adjusted p-values) and one on the 2 against 3
+set (g038:E001). The other five sets kept every call. The tests of the three unstable sets
+start from R's raw dispersions.
 
 ### 0.1.0rc2
 
@@ -112,7 +139,7 @@ noise**, and they remain unexplained under these rules. No call at FDR 0.05 chan
 | Data | Exonara against R | R against reordered R |
 | --- | --- | --- |
 | Pasilla, 25,353 bins, prior variance 0.25 | 5 outside, at most 2.6e-5 absolute and 2.1e-3 relative | 0, 0, 1, 0, 0 and 0 outside in six reorderings, at most 5.9e-6 absolute and 6.4e-4 relative |
-| Simulated seed 86101, 72 bins | 71 outside, at most 1.1e-4 absolute | 0 outside in all eight orderings, at most 1.1e-7 absolute |
+| Simulated seed 86101, 72 bins | 71 outside, at most 1.1e-4 absolute | 0 outside in all eight orderings, at most 1.1e-7 absolute. **Wrong, see the correction below** |
 
 On Pasilla the raw dispersions show the same pattern: 10 outside for Exonara and
 2 to 6 for R. Six of the seven possible reorderings were run (samples 4, 3, 2, 1

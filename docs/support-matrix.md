@@ -8,7 +8,7 @@ This page describes the development version. Where the published 0.1.0rc2 differ
 | Inputs | Prepared exon/bin × sample integer DataFrame; unique identifiers; finite counts ≤2³¹−1 |
 | Gene map | One gene per counting bin; all rows required; no ambiguity resolution |
 | Condition | Numbers 0/1, or text or categories with two or more groups; ≥2 independent biological replicates per group |
-| Covariates | Sample table of numeric or grouping variables, each with its own effect on every exon; no interactions between them |
+| Covariates | Sample table of numeric or grouping variables, each with its own effect on every exon; no interactions between them. Numeric variables are centered and divided by their standard deviation |
 | Model | `~ sample + exon + covariate:exon + condition:exon` versus the same without `condition:exon`; NB LRT with one degree of freedom per group beyond the first |
 | Rejected designs | A variable that is constant, or cannot be separated from the condition or an earlier covariate, and designs without residual degrees of freedom. The error names the variable |
 | Normalization | Upstream default ratio estimator over exons positive in every sample; or user-supplied positive factors |
@@ -16,7 +16,7 @@ This page describes the development version. Where the published 0.1.0rc2 differ
 | Trend | `fit_type="parametric"` (default) or `"mean"`, a 0.1% trimmed mean. If the parametric trend fails, a warning is given and the mean is used. No local regression |
 | Shrinkage | Log-normal MAP prior; minimum variance 0.25; variance estimated from MAD and trigamma for residual df ≥4 and by DESeq2's simulation match for 1 to 3; high-dispersion outliers retained |
 | Supplied dispersion range | Finite values from 1e-8 through max(10, 2 × number of samples), inclusive; larger values are rejected before fitting |
-| Fitting | Fisher scoring with DESeq2's small ridge penalty; bins that do not converge go to a second optimizer (L-BFGS-B) |
+| Fitting | Fisher scoring with DESeq2's small ridge penalty; bins that do not converge go to a second optimizer (L-BFGS-B), whose result is checked |
 | Adjustment | Independent filtering on the mean count, tuned for `alpha`, then BH. No Cook's filter and no stage-wise FDR |
 | Genes | `gene_qvalues`, as DEXSeq's `perGeneQValue` |
 | Effect | Change in this/other exon log₂ odds; not DEXSeq's fold-change estimator |
@@ -27,8 +27,14 @@ Counts of other exons are summed within each gene, excluding the tested exon. Th
 gene can therefore generate correlated tests. For gene-level error control use
 `gene_qvalues`, not the exon-level adjusted values.
 
-Bins are fitted in batches of 4,096, so memory hardly depends on the number of bins. The
-batch size does not affect the results.
+Bins are fitted in batches of 4,096, which limits the working memory of the fits. The rest
+grows with the size of the count table and is a few times as large. The batch size does
+not affect the results.
+
+**The zero and unit of a numeric covariate do not matter.** Years such as 2018 to 2023 can
+be used as they are. DEXSeq uses the numbers as given. It then stops with an error or can
+report false changes, unless you call `scale()` yourself as DESeq2 advises. See
+`scaled-covariates` in [the list of differences](acceptance.md#differences-on-purpose).
 
 ## Status of tested bins
 
@@ -43,7 +49,7 @@ table is shown. Check `result.diagnostics["status_counts"]` after every run.
 | `low_fitted_mean` | Some fitted mean is below 0.5. DESeq2 holds it at 0.5 while fitting |
 | `zero_gene_sample` | The gene has no reads in at least one sample. That sample adds no information |
 | `zero_group` | The bin, or the rest of its gene, has no reads in one of the groups |
-| `fit_not_converged` | Both optimizers stopped early. Do not rely on the statistic |
+| `fit_not_converged` | A fit stopped before its optimum, or gave a clearly negative statistic, which a good fit cannot. Do not rely on the result |
 | `nonfinite_likelihood` | No statistic could be computed; the result is missing |
 
 **`zero_group` is what a complete isoform switch looks like**, and it can be the
@@ -111,6 +117,13 @@ may differ in age, sex or batch. It did not test fewer than three samples per
 group, where there is even less information. Treat calls from small studies as
 candidates to confirm with other data.
 
+With two samples per group the calls themselves can be unstable. On our synthetic 2 against
+2 data, DEXSeq's own result changed in 2 of 20 runs in which only the order of the samples
+was different: 5 exon calls and 48 missing adjusted p-values changed, and one gene q-value
+moved by 0.9. The filter threshold had jumped after a small change in one raw dispersion.
+Exonara can jump in the same way. If a result matters, repeat it with
+`independent_filtering=False`.
+
 ## Not supported
 
 - DEXSeq's local dispersion trend and `glmGamPoi`;
@@ -145,8 +158,10 @@ dispersions, both tools give the same trend, prior and final dispersions.
   with p-values of 0.59 and 0.80. From R's own raw dispersions Exonara gets R's value, so
   a relative change of 3e-5 in the trend is enough to switch between the two.
 - **Second optimizer.** Bins whose usual fit does not converge go to an optimizer that
-  R and SciPy stop at different points. On test data made for this case, statistics of
-  bins marked `fit_not_converged` differed from R by up to several units. Such bins are
+  R and SciPy stop at different points. On test data made for this case the
+  [limit written beforehand](core-protocol.md) **fails for 12 of 63 bins**, with a
+  difference of up to 3.9 in the statistic. None of the 12 counts as settled in both tools:
+  the other bins, 48 of them settled, are within the limit. Such bins are
   rare in real data: none in Pasilla. In the transcript data above 3% to 9% of the bins
   needed the second optimizer and all of them settled.
 

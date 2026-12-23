@@ -11,6 +11,9 @@ comparison without R, use the committed R results:
 python reference/core/compare.py reference/core/fixtures reference/core/fixtures NEW_DIR
 ```
 
+It exits 1, because the limit for the second optimizer
+[fails on the data made for it](acceptance.md#current-core).
+
 To make the R results again, with the pinned R packages:
 
 ```sh
@@ -18,6 +21,8 @@ work=$(mktemp -d)
 Rscript --vanilla reference/core/data.R "$work"
 Rscript --vanilla reference/core/fit.R "$work" two-group "$work" 20
 ```
+
+Add `scale` at the end for `narrow-age`, whose ages R gets after `scale()`.
 
 For Pasilla, make the input with [pasilla.py](../reference/core/pasilla.py) from
 `pasilla_1.40.0.tar.gz`, then run `fit.R` and `compare.py` on it.
