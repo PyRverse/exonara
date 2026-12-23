@@ -1,0 +1,141 @@
+{
+ "parathyroid-DPN-condition": {
+  "checks": {
+   "usage_control, converged": {
+    "bins": 96811,
+    "outside": 0,
+    "largest": 4.792863513847223e-07,
+    "passed": true
+   },
+   "usage_control, limit": {
+    "bins": 273510,
+    "outside": 0,
+    "largest": 5.312837860760311e-07,
+    "passed": true
+   },
+   "usage_control, missing": {
+    "outside": 4389,
+    "in genes without any read in that group": 1992,
+    "in genes with no bin with reads in every group": 884,
+    "only bin of the gene with reads in every group": 1508,
+    "for another reason": 5,
+    "passed": false
+   },
+   "usage_treated, converged": {
+    "bins": 96811,
+    "outside": 0,
+    "largest": 6.032020003488014e-07,
+    "passed": true
+   },
+   "usage_treated, limit": {
+    "bins": 273510,
+    "outside": 0,
+    "largest": 5.773558537924828e-07,
+    "passed": true
+   },
+   "usage_treated, missing": {
+    "outside": 3202,
+    "in genes without any read in that group": 616,
+    "in genes with no bin with reads in every group": 1073,
+    "only bin of the gene with reads in every group": 1508,
+    "for another reason": 5,
+    "passed": false
+   },
+   "log2fold_treated_control, converged": {
+    "bins": 96811,
+    "outside": 1,
+    "largest": 1.659038816881342e-06,
+    "passed": false
+   },
+   "log2fold_treated_control, limit": {
+    "bins": 273510,
+    "outside": 4,
+    "largest": 1.972774799297028e-06,
+    "passed": false
+   },
+   "log2fold_treated_control, shipped": {
+    "bins": 96811,
+    "outside": 1,
+    "largest": 0.03475244407243805,
+    "passed": false
+   },
+   "log2fold_treated_control, shipped in general": {
+    "beyond 0.001": 2187,
+    "largest": 0.03475244407243805,
+    "passed": false
+   },
+   "log2fold_treated_control, missing": {
+    "outside": 4121,
+    "in genes without any read in that group": 2608,
+    "only bin of the gene with reads in every group": 1508,
+    "for another reason": 5,
+    "passed": false
+   },
+   "log2fold_treated_control, no reads in one group": {
+    "bins": 46787,
+    "outside": 2608,
+    "outside in genes without any read in that group": 2608,
+    "passed": false
+   },
+   "whole run": {
+    "bins": 96816,
+    "beyond 0.001": 2187,
+    "largest": 0.034752226812352904,
+    "other sign": 0,
+    "passed": false
+   }
+  },
+  "notes": {
+   "usage_control, beside empty bins without a value in R": 1508,
+   "usage_treated, beside empty bins without a value in R": 1508,
+   "log2fold_treated_control, beside empty bins without a value in R": 1508,
+   "log2fold_treated_control, R's size for bins without reads in one group, if their gene has some": "1.85 to 30.1, 1142 of 44179 below 7",
+   "log2fold_treated_control, bins beside empty bins, against R as released": "273510 bins, largest 3.95, 4413 beyond 0.1, 1274 with another sign",
+   "log2fold_treated_control, only bin of its gene with reads in every group": "1508 bins, 1508 missing here; R as released gives up to 6.22, 1282 beyond 0.1",
+   "fits that failed in R": {
+    "shipped": 1,
+    "converged": 7972,
+    "limit": 1
+   },
+   "bins missing in R outside genes with empty bins": [
+    "ENSG00000152266:E001",
+    "ENSG00000152266:E002",
+    "ENSG00000152266:E003",
+    "ENSG00000152266:E004",
+    "ENSG00000152266:E005"
+   ],
+   "odds ratio with the other sign than DEXSeq's fold change": 7769,
+   "of these, called at 0.1": 0
+  },
+  "R": {
+   "name": "parathyroid-DPN",
+   "by": "condition",
+   "reference": "",
+   "rows": 2400,
+   "R": "4.6.1",
+   "DEXSeq": "1.58.0",
+   "statmod": "1.5.3",
+   "trend": {
+    "asymptDisp": 0.000408066052660224,
+    "extraPois": 0.223291498303504
+   },
+   "fit_type": "parametric",
+   "size_factors": [
+    1.11573710757893,
+    0.678912572489944,
+    0.829829080729096,
+    0.822768290524107,
+    0.99847938620689,
+    0.838186629459584,
+    1.76450781544923,
+    1.48445323810697
+   ],
+   "failed_fits": {
+    "shipped": 1,
+    "converged": 7972,
+    "limit": 1
+   },
+   "seconds": 1523.9
+  }
+ }
+}
