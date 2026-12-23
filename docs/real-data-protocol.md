@@ -86,8 +86,11 @@ which is divided by the read length of 79 and rounded. These are therefore not c
 dexseq_count.py: a read that covers two bins is shared between them. Used are normal samples
 with 79-base reads and at least 20 million mapped reads, one run per donor sample.
 
-A random 3,000 genes (seed 20261223) are drawn once from all genes that have two or more bins,
-share no position with another gene and have at least 10 reads per sample on average.
+A random 1,000 genes (seed 20261223) are drawn once from all genes that have two or more bins,
+share no position with another gene and have at least 10 reads per sample on average. To see
+the numbers for a whole study, the first 10 splits of each size are also tested with
+all of these genes, with the defaults only. *Changed before any run:* the first version said
+3,000 genes, which are 71,321 bins and too slow for 200 splits with every remedy.
 
 **Splits.** 100 random splits each of 3 against 3 and 5 against 5 samples, with seeds
 1,000 × size + number. The two groups come from the same condition, so every call is
