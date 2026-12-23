@@ -23,18 +23,25 @@ from exonara._fit import (
     raw_dispersion,
     shrink_dispersion,
 )
+from exonara._labels import aligned, match_labels
+from exonara.fold_changes import estimate_fold_changes
 
 FIT_TYPES = ("parametric", "mean")
 
 
 @dataclass
 class DEUResult:
-    """Per-exon results, gene-level q-values and the diagnostics needed to read them."""
+    """Per-exon results, gene-level q-values and the diagnostics needed to read them.
+
+    ``counts`` and ``condition`` are the inputs, for fold changes and figures.
+    """
 
     table: pd.DataFrame
     size_factors: pd.Series
     diagnostics: dict
     gene_qvalues: pd.Series = field(default_factory=lambda: pd.Series(dtype=float))
+    counts: pd.DataFrame | None = None
+    condition: pd.Series | None = None
 
 
 def _counts(values: pd.DataFrame) -> FloatArray:
@@ -67,41 +74,12 @@ def estimate_size_factors(counts: pd.DataFrame) -> pd.Series:
     return pd.Series(factors, index=counts.columns, name="size_factor")
 
 
-def _first_labels(labels: list) -> str:
-    """Name the first three labels and count the rest, for error messages."""
-    shown = ", ".join(repr(label) for label in labels[:3])
-    return shown if len(labels) <= 3 else f"{shown} and {len(labels) - 3} more"
-
-
-def _match_labels(labels: pd.Index, index: pd.Index, name: str) -> None:
-    given, wanted = set(labels), set(index)
-    if len(labels) != len(index) or given != wanted:
-        message = f"{name} identifiers must exactly match the corresponding count axis"
-        missing = [label for label in index if label not in given]
-        unexpected = [label for label in labels if label not in wanted]
-        if missing:
-            message += f"; missing from {name}: {_first_labels(missing)}"
-        if unexpected:
-            message += f"; not in counts: {_first_labels(unexpected)}"
-        raise ValueError(message)
-
-
-def _aligned(series: pd.Series, index: pd.Index, name: str) -> pd.Series:
-    if not isinstance(series, pd.Series) or not series.index.is_unique:
-        raise ValueError(f"{name} must be a Series with unique identifiers")
-    _match_labels(series.index, index, name)
-    result = series.reindex(index)
-    if result.isna().any():
-        raise ValueError(f"{name} cannot contain missing values")
-    return result
-
-
 def _aligned_table(table: pd.DataFrame, index: pd.Index) -> pd.DataFrame:
     if not isinstance(table, pd.DataFrame) or not table.index.is_unique:
         raise ValueError("covariates must be a DataFrame with one uniquely named row per sample")
     if not table.columns.is_unique:
         raise ValueError("covariates must have unique column names")
-    _match_labels(table.index, index, "covariates")
+    match_labels(table.index, index, "covariates")
     return table.reindex(index)
 
 
@@ -111,7 +89,7 @@ def _supplied_dispersions(
     if np.isscalar(dispersions):
         values = np.full(len(index), float(dispersions))
     else:
-        values = _aligned(dispersions, index, "dispersions").to_numpy(dtype=float)
+        values = aligned(dispersions, index, "dispersions").to_numpy(dtype=float)
     if (
         not np.isfinite(values).all()
         or (values < MIN_DISPERSION).any()
@@ -263,17 +241,17 @@ def test_deu(
     if prior_variance is not None and (not np.isfinite(prior_variance) or prior_variance <= 0):
         raise ValueError("prior_variance must be finite and positive")
     _counts(counts)
-    genes = _aligned(gene_ids, counts.index, "gene_ids")
+    genes = aligned(gene_ids, counts.index, "gene_ids")
     # R orders samples by name. A fixed order also makes results independent of columns.
     order = sorted(counts.columns, key=str)
     data = counts[order].to_numpy(dtype=float).T
     columns = counts[order].columns
     table = None if covariates is None else _aligned_table(covariates, columns)
-    design = build_design(_aligned(condition, columns, "condition"), table, reference)
+    design = build_design(aligned(condition, columns, "condition"), table, reference)
     factors = (
         estimate_size_factors(counts[order])
         if size_factors is None
-        else _aligned(size_factors, columns, "size_factors").astype(float)
+        else aligned(size_factors, columns, "size_factors").astype(float)
     )
     if not np.isfinite(factors).all() or (factors <= 0).any():
         raise ValueError("size_factors must be finite and positive")
@@ -367,12 +345,20 @@ def test_deu(
         index=counts.index,
     )
     diagnostics["status_counts"] = result.status.value_counts().to_dict()
-    return DEUResult(
+    output = DEUResult(
         result,
         factors.reindex(counts.columns).rename("size_factor"),
         diagnostics,
         gene_qvalues(pvalues, genes, has_padj),
+        counts.copy(),
+        condition.reindex(counts.columns),
     )
+    changes = estimate_fold_changes(output).filter(regex="^log2fold_")
+    position = result.columns.get_loc(names[0])
+    for i, column in enumerate(changes.columns):
+        label = names[i].replace("log2_usage_odds_ratio", "log2_fold_change")
+        result.insert(position + i, label, changes[column])
+    return output
 
 
 # Prevent pytest from collecting the public API when imported into test modules.
