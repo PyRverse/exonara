@@ -19,8 +19,11 @@ This page describes the development version. Where the published 0.1.0rc2 differ
 | Fitting | Fisher scoring with DESeq2's small ridge penalty; bins that do not converge go to a second optimizer (L-BFGS-B), whose result is checked |
 | Adjustment | Independent filtering on the mean count, tuned for `alpha`, then BH. No Cook's filter and no stage-wise FDR |
 | Genes | `gene_qvalues`, as DEXSeq's `perGeneQValue` |
-| Effect | Change in this/other exon log₂ odds; not DEXSeq's fold-change estimator |
-| Input preparation | No GTF flattening, BAM/CRAM counting, transcript quantification, or annotation download |
+| Effect | `log2_fold_change`, DEXSeq's exon fold change by group; and `log2_usage_odds_ratio`, the change in this/other exon log₂ odds, a different quantity |
+| Fold changes | `estimate_fold_changes`: usage per group and fold changes for the condition or any other grouping, against any group. As in DEXSeq, covariates do not enter this fit, and genes with `2400 / samples` bins or more use a simpler model unless `max_rows=None`. No numeric variables |
+| Annotation | `flatten_annotation`: Ensembl or GENCODE GTF to DEXSeq's bins, joining overlapping genes or dropping shared bins. No GFF3. A gene on two chromosomes or strands is an error |
+| Count files | `read_htseq` for `dexseq_count.py`, `read_featurecounts` for exon-level tables. No counting from BAM/CRAM and no transcript quantification |
+| Figure | `plot_deu`: fitted expression, usage or normalized counts per bin, gene model and transcripts. Needs matplotlib |
 
 Library-size effects are offsets, while sample coefficients absorb gene-level changes.
 Counts of other exons are summed within each gene, excluding the tested exon. The same
@@ -55,7 +58,7 @@ table is shown. Check `result.diagnostics["status_counts"]` after every run.
 **`zero_group` is what a complete isoform switch looks like**, and it can be the
 strongest change in the data. Read it with these limits in mind:
 
-- **The size of the effect is not known.** The true odds ratio could be infinite.
+- **The size of the effect is not known.** `log2_fold_change` is infinite.
   `log2_usage_odds_ratio` is then set by when the fitting stops, not by the data. Use only
   its sign, and look at the counts.
 - **The p-value is approximate.** The χ² distribution assumes expected counts that are
@@ -129,8 +132,8 @@ Exonara can jump in the same way. If a result matters, repeat it with
 - DEXSeq's local dispersion trend and `glmGamPoi`;
 - interactions between covariates, observation weights and arbitrary formulas;
 - Cook's-distance filtering and stage-wise testing;
-- DEXSeq's `estimateExonFoldChanges` effect sizes;
-- GTF flattening, read counting and annotation handling.
+- fold changes along a numeric variable;
+- read counting, `plotMA`, `plotDispEsts` and the HTML report.
 
 ## Known limitations
 

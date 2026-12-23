@@ -1,6 +1,6 @@
 # Exonara
 
-Native Python differential exon usage from prepared exon counts.
+Native Python differential exon usage, from count files to the gene figure.
 
 **Research software · development version 0.2.0.dev0 · Python 3.11+ · no independent statistical review**
 
@@ -12,11 +12,12 @@ distinguishes differential exon usage from changes in total gene expression.
 It estimates median-ratio size factors and exon dispersions with a Cox–Reid correction,
 a dispersion trend and shrinkage, tests the interaction of condition and exon, and
 applies independent filtering and Benjamini–Hochberg adjustment, all with DEXSeq's
-default settings. No R is needed to use it.
+default settings. It also makes the counting bins from a gene annotation, reads count files
+and gives DEXSeq's exon fold changes and gene figure. No R is needed to use it.
 
 **This page describes the development version.** The published 0.1.0rc2 is older. It
-has only two conditions and the mean trend, does no independent filtering and leaves out
-exons with no reads in one group. The
+has only two conditions and the mean trend, does no independent filtering, leaves out
+exons with no reads in one group and has no fold changes, file readers or figures. The
 [changelog](https://github.com/PyRverse/exonara/blob/main/CHANGELOG.md) lists what
 changed.
 
@@ -31,6 +32,13 @@ DEXSeq. It follows **DEXSeq 1.58.0** (Bioconductor 3.23).
   [report](https://github.com/PyRverse/exonara/blob/main/reference/core/pasilla-report.md).
 - **Designs:** two or more groups, and covariates such as batch, donor or age. Numeric
   covariates are scaled automatically.
+- **Fold changes.** `log2_fold_change` is DEXSeq's exon fold change. On the full Pasilla
+  table it is within 5e-7 of DEXSeq's own code once that code is run to convergence, and
+  within 0.015 of DEXSeq as released, which stops its fits early.
+- **Files and figures.** Flattened annotation from a GTF file, readers for
+  `dexseq_count.py`, HTSeq and featureCounts, and `plot_deu`, the counterpart of
+  `plotDEXSeq`. The [tutorial](https://github.com/PyRverse/exonara/blob/main/docs/tutorial.md)
+  goes through all steps.
 - **Complete switches are tested.** An exon with no reads in one group gets a result
   and the status `zero_group`. Read
   [what such a result means](https://github.com/PyRverse/exonara/blob/main/docs/support-matrix.md#status-of-tested-bins)
@@ -41,8 +49,8 @@ DEXSeq. It follows **DEXSeq 1.58.0** (Bioconductor 3.23).
   0.1.0rc2 made at least one false call in 21 and DEXSeq in 19. Following DEXSeq more
   closely does not remove this. See
   [small studies](https://github.com/PyRverse/exonara/blob/main/docs/support-matrix.md#small-studies).
-- **Missing features:** DEXSeq's local dispersion trend and fold changes, file
-  readers and plots.
+- **Missing:** read counting, DEXSeq's local dispersion trend, its HTML report and MA plot,
+  and fold changes along a numeric variable.
 
 [Coming from DEXSeq in R](https://github.com/PyRverse/exonara/blob/main/docs/coming-from-r.md)
 lists every DEXSeq function and its counterpart.
@@ -54,8 +62,10 @@ gives the rules for comparisons and every known difference.
 The examples on this page need the development version:
 
 ```sh
-python -m pip install "git+https://github.com/PyRverse/exonara"
+python -m pip install "exonara[plot] @ git+https://github.com/PyRverse/exonara"
 ```
+
+The `plot` extra adds matplotlib, which only the figures need.
 
 The older release on PyPI has fewer features, and its
 [own page](https://pypi.org/project/exonara/0.1.0rc2/) describes it:
@@ -86,9 +96,27 @@ counts = pd.DataFrame(values, index=names, columns=samples)
 gene_ids = pd.Series([name.split(":")[0] for name in names], index=names)
 
 result = test_deu(counts, gene_ids, condition)
-print(result.table.sort_values("pvalue").head(10))
+columns = ["exon_base_mean", "log2_fold_change", "pvalue", "padj", "status"]
+print(result.table.sort_values("pvalue")[columns].head(10))
 print(result.gene_qvalues.head(10))
 ```
+
+## From count files to a figure
+
+```python
+import pandas as pd
+from exonara import flatten_annotation, plot_deu, read_htseq, test_deu
+
+flatten_annotation("genes.gtf", "flat.gff")  # bins to count reads in
+# ... count reads with dexseq_count.py, one file per sample ...
+samples = pd.read_csv("samples.csv", index_col="sample")
+exons = read_htseq({name: f"counts/{name}.txt" for name in samples.index}, "flat.gff")
+result = test_deu(exons.counts, exons.gene_ids, samples["condition"], reference="control")
+plot_deu(result, "gene04", exons.annotation).savefig("gene04.png")
+```
+
+The [tutorial](https://github.com/PyRverse/exonara/blob/main/docs/tutorial.md) explains each
+step and has small files to try it on.
 
 ## Test a checkout
 
@@ -141,14 +169,17 @@ result = test_deu(counts, gene_ids, samples["condition"], covariates=covariates)
 Numeric columns enter as numbers and all others as groups, so store batches and donors
 as text. A variable that cannot be separated from the condition is an error that names it.
 
-**Results.** `result.table` has the raw, trend and final dispersion, LRT statistic,
+**Results.** `result.table` has the exon fold change `log2_fold_change`, the raw, trend and final dispersion, LRT statistic,
 p-value, adjusted p-value and a status for every exon. `result.gene_qvalues` has one
 q-value per gene. `result.diagnostics` shows the reference group, the trend used, the
 filter threshold and how often each status occurs. A p-value without an adjusted p-value
 means that independent filtering left the exon out for its low mean count.
 
-`log2_usage_odds_ratio` measures the change in this-exon/other-exon odds. It is **not
-DEXSeq's separate `estimateExonFoldChanges` output**.
+`log2_fold_change` is what DEXSeq's `estimateExonFoldChanges` gives: the change in the use of
+an exon relative to the whole gene. `estimate_fold_changes(result)` gives the usage in each
+group, other reference groups and other variables. `log2_usage_odds_ratio` is a **different
+quantity**, the change in the odds of this exon against the sum of the others, and can have
+the opposite sign.
 
 For the settings of 0.1.0rc2 use `fit_type="mean", independent_filtering=False`. See the
 [support matrix](https://github.com/PyRverse/exonara/blob/main/docs/support-matrix.md) before interpreting results.
@@ -162,6 +193,10 @@ Limits were written down before each comparison.
   and [the full Pasilla table](https://github.com/PyRverse/exonara/blob/main/reference/core/pasilla-report.md)
   compare the current code with DEXSeq's defaults and with its mean trend
   ([protocol](https://github.com/PyRverse/exonara/blob/main/docs/core-protocol.md)).
+- [Fold changes](https://github.com/PyRverse/exonara/blob/main/reference/fold_changes/report.md),
+  with [some failed limits](https://github.com/PyRverse/exonara/blob/main/docs/acceptance.md#fold-changes),
+  counting bins and readers
+  ([protocol](https://github.com/PyRverse/exonara/blob/main/docs/output-protocol.md)).
 - The [older comparisons](https://github.com/PyRverse/exonara/blob/main/docs/validation.md)
   of 0.1.0rc2 are archived with their failures and were repeated with the current code.
   Some dispersion limits still fail; see the

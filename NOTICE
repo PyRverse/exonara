@@ -17,8 +17,9 @@ https://bioconductor.org/packages/DESeq2
 Changes: rewritten in Python/NumPy/SciPy with explicit pandas table contracts,
 batched fitting with the sample effects eliminated, designs given as tables instead
 of formulas, a mean trend in place of the local regression, and a status for each
-bin. Normalization, dispersion, fitting, filtering and gene-level routines retain
-upstream algorithmic structure. No claim of clean-room development or author
+bin. Fold changes come from converged fits in closed form. Normalization, dispersion,
+fitting, filtering, fold-change and gene-level routines retain upstream algorithmic
+structure. No claim of clean-room development or author
 endorsement is made.
 
 The optional simulation uses ridge Fisher scoring adapted from DESeq2.
