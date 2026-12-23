@@ -57,7 +57,9 @@ HNRNPC is compared with DEXSeq 1.58.0 and 1.60.0. *Changed after the first R run
 before any comparison with Python:* DEXSeq needs more than three minutes for one run of HNRNPC,
 so only `hnrnpc` is reordered 20 times. The two others must meet the stricter 1% limit.
 Parathyroid has 430,000 bins with reads. DEXSeq 1.60.0 runs only DPN there, without fold
-changes. Limits:
+changes. *Shortened later, before any comparison with Python on this set:* DEXSeq 1.58.0 needed
+3.6 hours for DPN. OHT and the run of DPN with 1.60.0 were therefore left out. By then
+the two versions had given identical files on every other data set. Limits:
 
 | Step | Limit |
 | --- | --- |
