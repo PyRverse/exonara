@@ -28,6 +28,17 @@ listed under "Tested bins" are tested in either case.
 
 ### Added
 
+- DEXSeq's exon fold changes: `log2_fold_change` in the result table, and
+  `estimate_fold_changes` for the usage in each group, other reference groups and other
+  variables. `log2_usage_odds_ratio` stays. It is a different quantity. Bins without reads in
+  a group are [treated differently](docs/acceptance.md#fold-changes) than in DEXSeq.
+- `flatten_annotation` and `python -m exonara.annotation`: DEXSeq's counting bins from an
+  Ensembl or GENCODE GTF file. `read_annotation` reads such files.
+- `read_htseq` and `read_featurecounts` for count files, with errors for truncated, mixed or
+  reordered files.
+- `plot_deu`, the gene figure of `plotDEXSeq`. It needs matplotlib: `exonara[plot]`.
+- `DEUResult` keeps the counts and the condition.
+- A [tutorial](docs/tutorial.md) from count files to the figure.
 - `condition` may be text or categories with two or more groups, and `reference` names
   the reference group.
 - `covariates`, a sample table of variables with their own effect on every exon. Numeric
@@ -42,8 +53,9 @@ listed under "Tested bins" are tested in either case.
   confirm that shuffled inputs are matched by label.
 - New pages: [how results are judged against R](docs/acceptance.md) and
   [coming from DEXSeq in R](docs/coming-from-r.md).
-- The README and support matrix warn about false positives with about 3 against 3
-  samples or fewer.
+- A [study of 1,500 simulated data sets](reference/null/report-2026-12-23.md) without real
+  changes. With 5 against 5 samples or fewer, 23% to 30% have a false call at 0.05 instead of
+  5%, as in DEXSeq. The README and support matrix warn about it.
 - The Pasilla dispersion differences in 0.1.0rc2 are listed as real differences. They are
   larger than DEXSeq's own variation when samples are reordered. Simulated seed 86101 was
   thought to be another, but DEXSeq differs from itself by as much on that data.

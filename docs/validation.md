@@ -30,6 +30,47 @@ For Pasilla, make the input with [pasilla.py](../reference/core/pasilla.py) from
 does not converge, and [prior_tables.R](../reference/core/prior_tables.R) the stored
 simulation for small designs.
 
+## Fold changes, counting bins and readers
+
+[The protocol](output-protocol.md) sets the limits. The results on 2026-12-23:
+
+**Fold changes.** The [report](../reference/fold_changes/report.md) covers nine synthetic runs
+and the full Pasilla table. The limits against DEXSeq's converged fits pass, apart from one
+bin. Several limits against DEXSeq as released [fail](acceptance.md#fold-changes). On one core DEXSeq used 202 s of
+processor time for the Pasilla fold changes and Exonara 0.2 s. To repeat the synthetic part
+from the committed R results, which exits 1 because of the failed limits:
+
+```sh
+python reference/fold_changes/compare.py reference/fold_changes/fixtures NEW_DIR \
+    reference/core/fixtures reference/fold_changes/fixtures
+```
+
+[fit.R](../reference/fold_changes/fit.R) makes the R results, and
+[large_gene.R](../reference/fold_changes/large_gene.R) the data with one large gene.
+
+**Counting bins.** Files made by DEXSeq's script with HTSeq 2.1.2, against
+`flatten_annotation`:
+
+| Annotation | Overlapping genes | Bins | Bins that differ |
+| --- | --- | ---: | ---: |
+| [Hand-made GTF](../reference/annotation/hand.gtf) | joined / apart | 22 / 18 | 0 / 0 |
+| Fly, rebuilt from the flattened file in pasilla | joined / apart | 70,463 / 70,463 | 0 / 0 |
+| Human CHM13, 520,897 exon lines | joined / apart | 242,061 / 234,010 | 0 / 0 |
+
+The order of the lines was the same too. The order of names within joined genes and
+transcript lists differs, because DEXSeq's script changes it from run to run. The fly file
+already has joined genes, so it does not test the joining. The human annotation is a GFF3
+file with GENCODE transcripts mapped to CHM13; its exon lines were rewritten as GTF for both
+tools. A gene on two chromosomes or strands stops both tools. No unmodified Ensembl or
+GENCODE file has been compared yet. The fly and human files are not in this repository.
+
+**Readers.** All 70,463 bins of the seven Pasilla count files, with their genes, positions and
+transcripts, are identical to `DEXSeqDataSetFromHTSeq`
+([script](../reference/readers/compare.py)). `read_featurecounts` was tested on made-up files
+in the format of featureCounts 2.0.6 only.
+
+## Older code
+
 The scalar code of 0.1.0rc2 is kept in `tests/scalar_model.py`. The tests compare the
 current core with it and run the old checks on it.
 

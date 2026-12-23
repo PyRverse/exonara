@@ -22,6 +22,27 @@ NumPy/SciPy:
   for the filter threshold, and the rules of `glm.fit` and `loess` that DESeq2's trend
   and small-design prior rely on. The results were checked against R's.
 
+Fold changes and the figure follow DEXSeq 1.58.0 (GPL ≥3): the balancing of exons, the
+variance-stabilizing transformation and the choice of model for large genes in `R/core.R`
+and `R/coef_handling.R`, and the layout of `plotDEXSeq` in `R/visualization.R`. They were
+rewritten in `src/exonara/_usage.py`, `src/exonara/fold_changes.py` and
+`src/exonara/plots.py`.
+
+Two parts of the DEXSeq workflow have licenses that do not allow "or later". Neither was
+used:
+
+- DEXSeq fits these models with `glmnb.fit` of the R package statmod (GPL-2 or GPL-3). The
+  fit here is a safeguarded Newton method for one mean at a time, written from the
+  likelihood. The source of statmod was not read. R ran it to make reference results.
+- `dexseq_prepare_annotation.py` and `dexseq_count.py` (GPL v3). `src/exonara/annotation.py`
+  was written from the description in the DEXSeq vignette and from the file format. The
+  scripts were not read. They were run to make the files in reference/annotation and to
+  check the reader.
+
+The reader for featureCounts was written from the file format. The helper scripts
+Subread_to_DEXSeq (GPLv3, V. Bhardwaj) were read to see which files users have. The colors
+of the figure are those of Okabe and Ito.
+
 `src/exonara/small_design_prior.csv` holds the histograms that DESeq2 simulates for
 designs with 1 to 3 residual degrees of freedom. They were made in R by
 reference/core/prior_tables.R with DESeq2's seed.

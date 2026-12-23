@@ -19,8 +19,11 @@ This page describes the development version. Where the published 0.1.0rc2 differ
 | Fitting | Fisher scoring with DESeq2's small ridge penalty; bins that do not converge go to a second optimizer (L-BFGS-B), whose result is checked |
 | Adjustment | Independent filtering on the mean count, tuned for `alpha`, then BH. No Cook's filter and no stage-wise FDR |
 | Genes | `gene_qvalues`, as DEXSeq's `perGeneQValue` |
-| Effect | Change in this/other exon log₂ odds; not DEXSeq's fold-change estimator |
-| Input preparation | No GTF flattening, BAM/CRAM counting, transcript quantification, or annotation download |
+| Effect | `log2_fold_change`, DEXSeq's exon fold change by group; and `log2_usage_odds_ratio`, the change in this/other exon log₂ odds, a different quantity |
+| Fold changes | `estimate_fold_changes`: usage per group and fold changes for the condition or any other grouping, against any group. As in DEXSeq, covariates do not enter this fit, and genes with `2400 / samples` bins or more use a simpler model unless `max_rows=None`. No numeric variables |
+| Annotation | `flatten_annotation`: Ensembl or GENCODE GTF to DEXSeq's bins, joining overlapping genes or dropping shared bins. No GFF3. A gene on two chromosomes or strands is an error |
+| Count files | `read_htseq` for `dexseq_count.py`, `read_featurecounts` for exon-level tables. No counting from BAM/CRAM and no transcript quantification |
+| Figure | `plot_deu`: fitted expression, usage or normalized counts per bin, gene model and transcripts. Needs matplotlib |
 
 Library-size effects are offsets, while sample coefficients absorb gene-level changes.
 Counts of other exons are summed within each gene, excluding the tested exon. The same
@@ -55,9 +58,13 @@ table is shown. Check `result.diagnostics["status_counts"]` after every run.
 **`zero_group` is what a complete isoform switch looks like**, and it can be the
 strongest change in the data. Read it with these limits in mind:
 
-- **The size of the effect is not known.** The true odds ratio could be infinite.
-  `log2_usage_odds_ratio` is then set by when the fitting stops, not by the data. Use only
-  its sign, and look at the counts.
+- **The size of the effect is not known.** `log2_fold_change` is infinite for the bin
+  without reads. `log2_usage_odds_ratio` is then set by when the fitting stops, not by the
+  data. Use only its sign, and look at the counts.
+- **The other bin of a switch can have no fold change.** If it is the only bin of its gene
+  with reads in every group, nothing is left to compare it with, and `log2_fold_change` is
+  missing, even with a very small p-value. It is also missing if the whole gene has no
+  reads in one of the two groups.
 - **The p-value is approximate.** The χ² distribution assumes expected counts that are
   not near zero. It is the same approximation DEXSeq makes.
 - **With few reads it often happens by chance.** Zeros in all three samples of a group
@@ -95,27 +102,34 @@ largest difference was 0.13%. **More calls are not more truth**: in the swapped 
 
 ## Small studies
 
-**With about three samples per group or fewer, do not read an adjusted p-value
-below 0.05 as a 5% false discovery rate.** In a pilot with no real differences,
-both DEXSeq and Exonara 0.1.0rc2 made false calls far more often than in 5% of
-data sets, 3 against 3 samples, FDR 0.05:
+**With five samples per group or fewer, do not read an adjusted p-value below 0.05 as a 5%
+false discovery rate.** We tested the current code on 500 simulated data sets of each
+size, with 600 bins and no change in exon usage. At most 5% of them should have a
+false call at 0.05:
 
-| Data sets with at least one false call | Exonara | DEXSeq, defaults | DEXSeq, mean trend |
+| Samples | Data sets with a false exon call | With a false gene (q < 0.05) | DEXSeq, first 50 sets | Exonara, the same 50 |
+| --- | ---: | ---: | ---: | ---: |
+| 2 against 2 | **30.4%** | 30.2% | 32% | 34% |
+| 3 against 3 | **30.0%** | 30.0% | 32% | 32% |
+| 5 against 5 | **23.4%** | 23.4% | 22% | 22% |
+
+These are DEXSeq's defaults. With the mean trend and no filtering it was 32%, 25% and 21%.
+At 0.1 it was 44%, 40% and 36% instead of 10%. Usually one to three bins were called, at most
+10. The [report](../reference/null/report-2026-12-23.md) has the intervals and the
+[protocol](null-protocol.md) the simulation. We have not tested more than 5 samples per
+group. Treat calls from small studies as candidates to confirm with other data.
+
+An earlier pilot with 0.1.0rc2 (3 against 3, FDR 0.05) found the same, and more in real data:
+
+| Data sets with at least one false call | Exonara 0.1.0rc2 | DEXSeq, defaults | DEXSeq, mean trend |
 | --- | ---: | ---: | ---: |
 | Simulated, 600 bins | 21 of 50 | 19 of 50 | 21 of 50 |
 | Real human heart samples with random groups, 150 genes | 11 of 20 | 17 of 20 | 18 of 20 |
 
-In the simulation this was usually a few bins: 0.8 false calls on average and at
-most 5 for Exonara. In the heart data the largest number was 67 for Exonara and 85
-for DEXSeq. Exonara made fewer calls there because it skips bins, not because it
-controls errors better. The current code tests those bins, so expect rates like
-DEXSeq's. The pilot has not been repeated with it.
-
-This was a pilot, not a validation. It had few and small data sets, transcripts
-instead of exon bins in the heart data, and random groups of 24 shared donors that
-may differ in age, sex or batch. It did not test fewer than three samples per
-group, where there is even less information. Treat calls from small studies as
-candidates to confirm with other data.
+In the heart data the largest number of false calls was 67 for Exonara and 85 for DEXSeq.
+Real data do not follow the model, so they can be worse than the simulation. That part has
+not been repeated with the current code. It was a small pilot, with transcripts instead of
+exon bins and random groups of 24 shared donors that may differ in age, sex or batch.
 
 With two samples per group the calls themselves can be unstable. On our synthetic 2 against
 2 data, DEXSeq's own result changed in 2 of 20 runs in which only the order of the samples
@@ -129,8 +143,8 @@ Exonara can jump in the same way. If a result matters, repeat it with
 - DEXSeq's local dispersion trend and `glmGamPoi`;
 - interactions between covariates, observation weights and arbitrary formulas;
 - Cook's-distance filtering and stage-wise testing;
-- DEXSeq's `estimateExonFoldChanges` effect sizes;
-- GTF flattening, read counting and annotation handling.
+- fold changes along a numeric variable;
+- read counting, `plotMA`, `plotDispEsts` and the HTML report.
 
 ## Known limitations
 

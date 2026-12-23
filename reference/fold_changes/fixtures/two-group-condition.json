@@ -1,0 +1,29 @@
+{
+  "name": "two-group",
+  "by": "condition",
+  "reference": "",
+  "rows": 2400,
+  "R": "4.6.1",
+  "DEXSeq": "1.58.0",
+  "statmod": "1.5.3",
+  "trend": {
+    "asymptDisp": 0.0264648038721599,
+    "extraPois": 0.846018477186672
+  },
+  "fit_type": "parametric",
+  "size_factors": [
+    0.705912766168591,
+    1.11172193590168,
+    0.62576019743946,
+    1.01246302050554,
+    1.05989947624315,
+    1.20125179068184,
+    1.66577033187523
+  ],
+  "failed_fits": {
+    "shipped": 0,
+    "converged": 1,
+    "limit": 0
+  },
+  "seconds": 2.2
+}
