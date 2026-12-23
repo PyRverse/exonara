@@ -1,0 +1,388 @@
+{
+ "hnrnpc-condition": {
+  "checks": {
+   "usage_control, converged": {
+    "bins": 1445,
+    "outside": 0,
+    "largest": 1.65904001647732e-09,
+    "passed": true
+   },
+   "usage_control, limit": {
+    "bins": 9971,
+    "outside": 0,
+    "largest": 1.931613335948157e-08,
+    "passed": true
+   },
+   "usage_control, missing": {
+    "outside": 104,
+    "in genes without any read in that group": 47,
+    "in genes with no bin with reads in every group": 14,
+    "only bin of the gene with reads in every group": 43,
+    "passed": false
+   },
+   "usage_knockdown, converged": {
+    "bins": 1445,
+    "outside": 0,
+    "largest": 1.062648591343418e-08,
+    "passed": true
+   },
+   "usage_knockdown, limit": {
+    "bins": 9971,
+    "outside": 0,
+    "largest": 1.8342728891340698e-08,
+    "passed": true
+   },
+   "usage_knockdown, missing": {
+    "outside": 100,
+    "in genes without any read in that group": 45,
+    "in genes with no bin with reads in every group": 12,
+    "only bin of the gene with reads in every group": 43,
+    "passed": false
+   },
+   "log2fold_knockdown_control, converged": {
+    "bins": 1445,
+    "outside": 0,
+    "largest": 1.2355839240640876e-08,
+    "passed": true
+   },
+   "log2fold_knockdown_control, limit": {
+    "bins": 9971,
+    "outside": 0,
+    "largest": 5.177135331546623e-08,
+    "passed": true
+   },
+   "log2fold_knockdown_control, shipped": {
+    "bins": 1445,
+    "outside": 0,
+    "largest": 0.005694113453897032,
+    "passed": true
+   },
+   "log2fold_knockdown_control, shipped in general": {
+    "beyond 0.001": 14,
+    "largest": 0.005694113453897032,
+    "passed": true
+   },
+   "log2fold_knockdown_control, missing": {
+    "outside": 135,
+    "in genes without any read in that group": 92,
+    "only bin of the gene with reads in every group": 43,
+    "passed": false
+   },
+   "log2fold_knockdown_control, no reads in one group": {
+    "bins": 1648,
+    "outside": 92,
+    "outside in genes without any read in that group": 92,
+    "passed": false
+   },
+   "whole run": {
+    "bins": 1445,
+    "beyond 0.001": 14,
+    "largest": 0.005694113411283119,
+    "other sign": 0,
+    "passed": true
+   }
+  },
+  "notes": {
+   "usage_control, beside empty bins without a value in R": 43,
+   "usage_knockdown, beside empty bins without a value in R": 43,
+   "log2fold_knockdown_control, beside empty bins without a value in R": 43,
+   "log2fold_knockdown_control, R's size for bins without reads in one group, if their gene has some": "4.93 to 18.7, 17 of 1556 below 7",
+   "log2fold_knockdown_control, bins beside empty bins, against R as released": "9971 bins, largest 0.428, 62 beyond 0.1, 14 with another sign",
+   "log2fold_knockdown_control, only bin of its gene with reads in every group": "43 bins, 43 missing here; R as released gives up to 4.49, 37 beyond 0.1",
+   "fits that failed in R": {
+    "shipped": 0,
+    "converged": 269,
+    "limit": 0
+   },
+   "bins missing in R outside genes with empty bins": [],
+   "odds ratio with the other sign than DEXSeq's fold change": 44,
+   "of these, called at 0.1": 0
+  },
+  "R": {
+   "name": "hnrnpc",
+   "by": "condition",
+   "reference": "",
+   "rows": 2400,
+   "R": "4.6.1",
+   "DEXSeq": "1.58.0",
+   "statmod": "1.5.3",
+   "trend": {
+    "asymptDisp": 0.010006779905278,
+    "extraPois": 0.102308794850502
+   },
+   "fit_type": "parametric",
+   "size_factors": [
+    1.67473496213643,
+    1.64719599325032,
+    0.73402268439594,
+    0.765344510997738,
+    0.836144082791771,
+    0.835125448669592
+   ],
+   "failed_fits": {
+    "shipped": 0,
+    "converged": 269,
+    "limit": 0
+   },
+   "seconds": 46.9
+  }
+ },
+ "hnrnpc-featurecounts-condition": {
+  "checks": {
+   "usage_control, converged": {
+    "bins": 1673,
+    "outside": 0,
+    "largest": 5.830963711872528e-09,
+    "passed": true
+   },
+   "usage_control, limit": {
+    "bins": 10435,
+    "outside": 0,
+    "largest": 1.0679683737357948e-07,
+    "passed": true
+   },
+   "usage_control, missing": {
+    "outside": 103,
+    "in genes without any read in that group": 48,
+    "in genes with no bin with reads in every group": 13,
+    "only bin of the gene with reads in every group": 42,
+    "passed": false
+   },
+   "usage_knockdown, converged": {
+    "bins": 1673,
+    "outside": 0,
+    "largest": 1.2911814062377402e-08,
+    "passed": true
+   },
+   "usage_knockdown, limit": {
+    "bins": 10435,
+    "outside": 0,
+    "largest": 1.8671528945191085e-07,
+    "passed": true
+   },
+   "usage_knockdown, missing": {
+    "outside": 103,
+    "in genes without any read in that group": 50,
+    "in genes with no bin with reads in every group": 11,
+    "only bin of the gene with reads in every group": 42,
+    "passed": false
+   },
+   "log2fold_knockdown_control, converged": {
+    "bins": 1673,
+    "outside": 0,
+    "largest": 2.973708479458992e-08,
+    "passed": true
+   },
+   "log2fold_knockdown_control, limit": {
+    "bins": 10435,
+    "outside": 0,
+    "largest": 3.4186570163630137e-07,
+    "passed": true
+   },
+   "log2fold_knockdown_control, shipped": {
+    "bins": 1673,
+    "outside": 0,
+    "largest": 0.005539412327903559,
+    "passed": true
+   },
+   "log2fold_knockdown_control, shipped in general": {
+    "beyond 0.001": 15,
+    "largest": 0.005539412327903559,
+    "passed": true
+   },
+   "log2fold_knockdown_control, missing": {
+    "outside": 140,
+    "in genes without any read in that group": 98,
+    "only bin of the gene with reads in every group": 42,
+    "passed": false
+   },
+   "log2fold_knockdown_control, no reads in one group": {
+    "bins": 1666,
+    "outside": 98,
+    "outside in genes without any read in that group": 98,
+    "passed": false
+   },
+   "whole run": {
+    "bins": 1673,
+    "beyond 0.001": 15,
+    "largest": 0.005539412318814385,
+    "other sign": 0,
+    "passed": true
+   }
+  },
+  "notes": {
+   "usage_control, beside empty bins without a value in R": 42,
+   "usage_knockdown, beside empty bins without a value in R": 42,
+   "log2fold_knockdown_control, beside empty bins without a value in R": 42,
+   "log2fold_knockdown_control, R's size for bins without reads in one group, if their gene has some": "4.93 to 23.7, 10 of 1568 below 7",
+   "log2fold_knockdown_control, bins beside empty bins, against R as released": "10435 bins, largest 0.502, 63 beyond 0.1, 13 with another sign",
+   "log2fold_knockdown_control, only bin of its gene with reads in every group": "42 bins, 42 missing here; R as released gives up to 4.48, 31 beyond 0.1",
+   "fits that failed in R": {
+    "shipped": 0,
+    "converged": 264,
+    "limit": 0
+   },
+   "bins missing in R outside genes with empty bins": [],
+   "odds ratio with the other sign than DEXSeq's fold change": 56,
+   "of these, called at 0.1": 0
+  },
+  "R": {
+   "name": "hnrnpc-featurecounts",
+   "by": "condition",
+   "reference": "",
+   "rows": 2400,
+   "R": "4.6.1",
+   "DEXSeq": "1.58.0",
+   "statmod": "1.5.3",
+   "trend": {
+    "asymptDisp": 0.0103328644321143,
+    "extraPois": 0.101272496707106
+   },
+   "fit_type": "parametric",
+   "size_factors": [
+    1.68639511816402,
+    1.65907031792753,
+    0.727518942042099,
+    0.758681199796871,
+    0.833417175776996,
+    0.843794302415663
+   ],
+   "failed_fits": {
+    "shipped": 0,
+    "converged": 264,
+    "limit": 0
+   },
+   "seconds": 28.9
+  }
+ },
+ "hnrnpc-runs-condition": {
+  "checks": {
+   "usage_control, converged": {
+    "bins": 1445,
+    "outside": 0,
+    "largest": 9.980420490052211e-09,
+    "passed": true
+   },
+   "usage_control, limit": {
+    "bins": 9971,
+    "outside": 0,
+    "largest": 3.312063305838109e-07,
+    "passed": true
+   },
+   "usage_control, missing": {
+    "outside": 104,
+    "in genes without any read in that group": 47,
+    "in genes with no bin with reads in every group": 14,
+    "only bin of the gene with reads in every group": 43,
+    "passed": false
+   },
+   "usage_knockdown, converged": {
+    "bins": 1445,
+    "outside": 0,
+    "largest": 2.4199497294929984e-08,
+    "passed": true
+   },
+   "usage_knockdown, limit": {
+    "bins": 9971,
+    "outside": 0,
+    "largest": 3.2591373444468275e-07,
+    "passed": true
+   },
+   "usage_knockdown, missing": {
+    "outside": 100,
+    "in genes without any read in that group": 45,
+    "in genes with no bin with reads in every group": 12,
+    "only bin of the gene with reads in every group": 43,
+    "passed": false
+   },
+   "log2fold_knockdown_control, converged": {
+    "bins": 1445,
+    "outside": 0,
+    "largest": 7.016034619944378e-08,
+    "passed": true
+   },
+   "log2fold_knockdown_control, limit": {
+    "bins": 9971,
+    "outside": 1,
+    "largest": 2.014974074704412e-06,
+    "passed": false
+   },
+   "log2fold_knockdown_control, shipped": {
+    "bins": 1445,
+    "outside": 0,
+    "largest": 0.005365780947602428,
+    "passed": true
+   },
+   "log2fold_knockdown_control, shipped in general": {
+    "beyond 0.001": 17,
+    "largest": 0.005365780947602428,
+    "passed": false
+   },
+   "log2fold_knockdown_control, missing": {
+    "outside": 135,
+    "in genes without any read in that group": 92,
+    "only bin of the gene with reads in every group": 43,
+    "passed": false
+   },
+   "log2fold_knockdown_control, no reads in one group": {
+    "bins": 1648,
+    "outside": 92,
+    "outside in genes without any read in that group": 92,
+    "passed": false
+   },
+   "whole run": {
+    "bins": 1445,
+    "beyond 0.001": 17,
+    "largest": 0.005365780958188626,
+    "other sign": 0,
+    "passed": false
+   }
+  },
+  "notes": {
+   "usage_control, beside empty bins without a value in R": 43,
+   "usage_knockdown, beside empty bins without a value in R": 43,
+   "log2fold_knockdown_control, beside empty bins without a value in R": 43,
+   "log2fold_knockdown_control, R's size for bins without reads in one group, if their gene has some": "5.68 to 18.7, 27 of 1556 below 7",
+   "log2fold_knockdown_control, bins beside empty bins, against R as released": "9971 bins, largest 1.08, 65 beyond 0.1, 16 with another sign",
+   "log2fold_knockdown_control, only bin of its gene with reads in every group": "43 bins, 43 missing here; R as released gives up to 5.28, 36 beyond 0.1",
+   "fits that failed in R": {
+    "shipped": 0,
+    "converged": 267,
+    "limit": 0
+   },
+   "bins missing in R outside genes with empty bins": [],
+   "odds ratio with the other sign than DEXSeq's fold change": 34,
+   "of these, called at 0.1": 1
+  },
+  "R": {
+   "name": "hnrnpc-runs",
+   "by": "condition",
+   "reference": "",
+   "rows": 2400,
+   "R": "4.6.1",
+   "DEXSeq": "1.58.0",
+   "statmod": "1.5.3",
+   "trend": {
+    "asymptDisp": 0.00773747618759154,
+    "extraPois": 0.0949390505779344
+   },
+   "fit_type": "parametric",
+   "size_factors": [
+    0.914358408913623,
+    0.956807193313198,
+    1.04501116983678,
+    1.04412019475166,
+    0.982046761530479,
+    1.14654705508073,
+    1.07723948295898,
+    1.0090880693769
+   ],
+   "failed_fits": {
+    "shipped": 0,
+    "converged": 267,
+    "limit": 0
+   },
+   "seconds": 59.5
+  }
+ }
+}
