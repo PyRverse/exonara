@@ -76,6 +76,25 @@ def test_shuffled_counts_give_the_same_result(labelled, axis):
     )
 
 
+@pytest.mark.parametrize("axis", [0, 1])
+def test_shuffled_counts_give_the_same_estimates(labelled, axis):
+    del labelled["dispersions"], labelled["size_factors"]
+    expected = test_deu(**labelled)
+    assert (expected.table.status == "ok").all()
+    # Attaching the estimated factors to the wrong samples must be visible.
+    assert expected.size_factors.max() / expected.size_factors.min() > 1.5
+    counts = labelled["counts"]
+    moved = counts.take(shuffled(counts.shape[axis]), axis=axis)
+    result = test_deu(**labelled | {"counts": moved})
+    assert list(result.size_factors.index) == list(moved.columns)
+    pd.testing.assert_series_equal(
+        result.size_factors[counts.columns], expected.size_factors, rtol=1e-12
+    )
+    pd.testing.assert_frame_equal(
+        result.table.loc[counts.index], expected.table, rtol=1e-6, atol=1e-6
+    )
+
+
 @pytest.mark.parametrize("name", ["condition", "gene_ids", "size_factors", "dispersions"])
 def test_mismatched_labels_are_named(labelled, name):
     values = labelled[name]
