@@ -70,6 +70,15 @@ def test_unusable_annotations_are_errors(tmp_path, text, message):
         flatten_annotation(path)
 
 
+def test_colon_in_a_gene_name_is_replaced(tmp_path):
+    # A colon separates gene and bin in count files.
+    path = tmp_path / "a.gtf"
+    path.write_text(line(gene="HGNC:5"))
+    bins = flatten_annotation(path, tmp_path / "flat.gff")
+    assert list(bins.gene_id) == ["HGNC_5"] and list(bins.index) == ["HGNC_5:E001"]
+    pd.testing.assert_frame_equal(read_annotation(tmp_path / "flat.gff"), bins)
+
+
 def test_only_flattened_files_are_read(tmp_path):
     with pytest.raises(ValueError, match="not a flattened annotation"):
         read_annotation(FILES / "hand.gtf")

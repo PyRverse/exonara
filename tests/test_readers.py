@@ -79,6 +79,7 @@ def change(path, edit):
     [
         (lambda x: x[:5], "lacks .*truncated"),
         (lambda x: x[:-2], "differ in their last lines"),
+        (lambda x: [*x[:-1], "__no_feature\t1"], "differ in their last lines"),
         (lambda x: [x[1], x[0], *x[2:]], "another order"),
         (lambda x: ["zz:001\t1", *x], "has 'zz:001', which .* lacks"),
         (lambda x: [x[0], *x], "twice"),
@@ -128,6 +129,24 @@ def test_featurecounts_table(tmp_path, bins, expected):
     pd.testing.assert_frame_equal(with_places.annotation, mixed)
 
 
+@pytest.mark.parametrize(
+    ("columns", "samples"),
+    [
+        (["/runs/7001_1#4.bam", "/runs/7001_1#5.bam"], ["7001_1#4", "7001_1#5"]),
+        # The same file name in two folders.
+        (["/one/a.bam", "/two/a.bam"], ["/one/a.bam", "/two/a.bam"]),
+    ],
+)
+def test_sample_names_from_bam_files(tmp_path, bins, expected, columns, samples):
+    path = tmp_path / "exons.txt"
+    write_featurecounts(path, bins, expected)
+    text = path.read_text().replace("/runs/a.sorted.bam\t/runs/b.bam", "\t".join(columns))
+    path.write_text(text)
+    for annotation in (bins, None):
+        read = read_featurecounts(path, annotation)
+        pd.testing.assert_frame_equal(read.counts, expected.set_axis(samples, axis=1))
+
+
 def test_long_names_cut_by_featurecounts_are_restored(tmp_path, bins, expected):
     long = "x" * 300
     renamed = bins.replace({"gene_id": {"gT": long}})
@@ -155,6 +174,9 @@ def test_unusable_featurecounts_tables_are_errors(tmp_path, bins, expected):
     renamed = bins.replace({"gene_id": {"gT": "other"}})
     rejects(text, "'gT' to other genes", renamed)
     rejects("a\tb\n1\t2\n", "not a featureCounts table")
+    header, *rows = table.to_csv(sep="\t", index=False).splitlines()
+    longer = "\n".join([header, *(f"{row}\t1" for row in rows)])
+    rejects(longer, "more columns than its header names")
     whole = table.assign(Start="1;5", End="3;9").to_csv(sep="\t", index=False)
     rejects(whole, "with -f")
     twice = pd.concat([table, table.iloc[[0]]]).to_csv(sep="\t", index=False)

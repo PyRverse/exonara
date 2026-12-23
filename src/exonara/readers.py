@@ -3,6 +3,7 @@
 import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
+from itertools import takewhile
 from pathlib import Path
 
 import numpy as np
@@ -126,7 +127,7 @@ def read_htseq(
         raise ValueError(f"{named[first]} has no counting bins")
     for sample, path in named.items():
         _same_bins(path, bins[sample].index, named[first], index)
-        if len(special[sample]) != len(special[first]):
+        if set(special[sample].index) != set(special[first].index):
             raise ValueError(
                 f"{path} and {named[first]} differ in their last lines, such as _ambiguous; "
                 "one of them is truncated or comes from another HTSeq version"
@@ -203,10 +204,13 @@ def read_featurecounts(
     """
     path = Path(path)
     with open_text(path) as stream:
+        # Only whole lines are comments: names of BAM files may contain a "#".
+        comments = sum(1 for _ in takewhile(lambda line: line.startswith("#"), stream))
+    with open_text(path) as stream:
         table = pd.read_csv(
             stream,
             sep="\t",
-            comment="#",
+            skiprows=comments,
             dtype={"Geneid": str, "Chr": str, "Start": str, "End": str, "Strand": str},
             keep_default_na=False,
         )
@@ -217,6 +221,8 @@ def read_featurecounts(
         )
     if table.empty:
         raise ValueError(f"{path} has no rows")
+    if not isinstance(table.index, pd.RangeIndex):
+        raise ValueError(f"{path} has more columns than its header names")
     if table.Start.str.contains(";").any():
         raise ValueError(f"{path} has one row per gene; run featureCounts with -f for exons")
     samples = list(table.columns[6:])
