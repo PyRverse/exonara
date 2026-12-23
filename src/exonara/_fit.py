@@ -193,8 +193,8 @@ def optimize_bin(
 ) -> tuple[FloatArray, FloatArray, bool]:
     """DESeq2's fallback: L-BFGS-B on log2 coefficients with R's numeric gradient.
 
-    The optimizer can report success far from the optimum. The fit counts as converged only
-    if no coefficient is at its limit and another Newton step would gain almost nothing.
+    The optimizer can report success far from the optimum, for example at the limits of the
+    coefficients. The fit counts as converged only if another step would gain almost nothing.
     """
     limit = MAX_COEFFICIENT
     size = 1 / alpha
@@ -233,9 +233,8 @@ def optimize_bin(
     )
     mean = factors * 2.0 ** (matrix @ result.x)
     beta = result.x * LOG2
-    settled = result.status == 0 and np.abs(result.x).max() < limit
-    settled = settled and _newton_gain(y, matrix, mean, alpha, beta) < MAX_NEWTON_GAIN
-    return beta, mean, bool(settled)
+    settled = _newton_gain(y, matrix, mean, alpha, beta) < MAX_NEWTON_GAIN
+    return beta, mean, bool(result.status == 0 and settled)
 
 
 def _newton_gain(
