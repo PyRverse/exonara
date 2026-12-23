@@ -92,6 +92,29 @@ def test_designs_that_cannot_be_fitted_name_the_variable(data, covariates, messa
         test_deu(*data, CONDITION, covariates=covariates)
 
 
+@pytest.mark.parametrize("options", [{}, {"dispersions": 0.05}])
+def test_the_zero_and_unit_of_a_numeric_covariate_do_not_matter(data, options):
+    counts, genes = data
+    age = np.array([3, 1, 4, 2, 2, 5, 1, 3])
+    counts.loc["g00:E0"] *= age
+    covariates = table(age=age)
+    # Sums of eight whole numbers and their means are exact, so nothing may change at all.
+    expected = test_deu(counts, genes, CONDITION, covariates=covariates, **options)
+    assert expected.table.status.eq("ok").all() and expected.diagnostics["optimizer_bins"] == 0
+    for shift in (60, 2018, 20230110):
+        moved = test_deu(counts, genes, CONDITION, covariates=covariates + shift, **options)
+        pd.testing.assert_frame_equal(moved.table, expected.table)
+    if options:
+        months = test_deu(counts, genes, CONDITION, covariates=12 * covariates + 0.1, **options)
+        pd.testing.assert_frame_equal(months.table, expected.table, rtol=1e-6, atol=1e-6)
+
+
+def test_a_covariate_that_varies_by_rounding_only_is_constant(data):
+    covariates = table(dose=[0.3, 0.1 + 0.2] * 4)
+    with pytest.raises(ValueError, match="covariate 'dose' is the same in every sample"):
+        test_deu(*data, CONDITION, covariates=covariates)
+
+
 @pytest.mark.parametrize(
     ("condition", "options", "message"),
     [
@@ -107,8 +130,9 @@ def test_invalid_conditions(data, condition, options, message):
         test_deu(*data, condition, **options)
 
 
-def test_numeric_covariates_enter_as_numbers():
-    values = pd.Series([3.0, 5.0, 9.0])
-    np.testing.assert_array_equal(_design._covariate("age", values)[:, 0], values)
+def test_numeric_covariates_enter_as_scaled_numbers():
+    values = np.array([3.0, 5.0, 9.0, 2.0])
+    column = _design._covariate("age", pd.Series(values))[:, 0]
+    np.testing.assert_allclose(column, (values - values.mean()) / values.std(ddof=1), rtol=1e-12)
     flags = _design._covariate("flag", pd.Series([True, False, True]))
     np.testing.assert_array_equal(flags[:, 0], [1, 0, 1])

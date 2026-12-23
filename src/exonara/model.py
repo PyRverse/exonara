@@ -241,7 +241,8 @@ def test_deu(
         reference is the first category, or the first label in sorted order.
     covariates
         Optional sample table of variables whose effect may differ between exons, such
-        as batch, donor or age. Numeric columns enter as numbers, all others as groups.
+        as batch, donor or age. Numeric columns enter as numbers, centered and divided by
+        their standard deviation. All others enter as groups.
     reference
         Reference group, if it is not the first one.
     size_factors, dispersions, prior_variance
@@ -337,6 +338,7 @@ def test_deu(
             fit.statistic,
         )
     # Sparse bins can have a statistic slightly below zero. Its p-value is one, as in R.
+    # A clearly negative one is marked fit_not_converged.
     pvalues = chi2.sf(statistic, design.test_df)
     adjusted = benjamini_hochberg(pvalues)
     diagnostics["independent_filtering"] = independent_filtering

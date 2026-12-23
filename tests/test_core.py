@@ -73,6 +73,7 @@ def simulated(seed=4, bins=150, samples=6):
 
 
 def test_results_do_not_depend_on_the_batch_size(monkeypatch):
+    # reference/core/compare.py checks that they are identical, on larger data as well.
     inputs = simulated()
     expected = test_deu(*inputs)
     for size in (1, 7, 1000):
@@ -203,6 +204,112 @@ def test_fallback_optimizer_reaches_the_penalized_maximum():
     assert found == pytest.approx(best, abs=1e-2)
 
 
+def test_optimizer_starts_where_deseq2_starts_it(monkeypatch):
+    _, y, design, _ = fallback()
+    alpha = fallback()[0].dispersion.to_numpy()
+    starts = []
+
+    def recorded(y, matrix, factors, alpha, start):
+        starts.append((y, start))
+        return start * _fit.LOG2, np.ones(12), True
+
+    monkeypatch.setattr(_fit, "optimize_bin", recorded)
+    _fit.fit_glm(y, design, np.zeros(12), alpha)
+    first = [np.linalg.lstsq(design.matrix, np.log(row + 0.1), rcond=None)[0] for row, _ in starts]
+    # DESeq2 1.52.0 passes these natural-log coefficients on as log2 values.
+    natural = [np.allclose(a, b, atol=1e-8) for a, (_, b) in zip(first, starts, strict=True)]
+    assert sum(natural) > 5
+
+
+def test_unsettled_fits_are_marked_in_either_model():
+    tested, y, full, reduced = fallback()
+    alpha = tested.dispersion.to_numpy()
+    converged = [_fit.fit_glm(y, d, np.zeros(12), alpha).converged for d in (full, reduced)]
+    result = _fit.likelihood_ratio(y, full, reduced, np.zeros(12), alpha)
+    assert (~converged[0]).any() and (~converged[1]).any()
+    assert not result.converged[~converged[0] | ~converged[1]].any()
+    samples = [f"s{i}" for i in range(1, 7)]
+    table = pd.read_csv(FIXTURES / "fallback.csv")
+    names = table.gene + ":" + table.feature
+    public = test_deu(
+        table[samples].set_axis(names),
+        table.gene.set_axis(names),
+        pd.Series(list("aaabbb"), samples),
+        size_factors=pd.Series(1.0, samples),
+        dispersions=table.dispersion.set_axis(names),
+    ).table
+    marked = public.status[public.stat.notna()] == "fit_not_converged"
+    np.testing.assert_array_equal(marked, ~result.converged)
+
+
+def test_fits_that_stop_short_are_never_called_converged():
+    # A covariate far from zero needs coefficients that the optimizer cannot reach. test_deu
+    # scales covariates, so this uses the fitting functions directly.
+    rng = np.random.default_rng(5)
+    age = np.array([3, 1, 4, 2, 2, 5, 1, 3.0])
+    group = np.repeat([0, 1.0], 4)
+    mean = np.exp(rng.normal(3, 1.5, 300)) * np.ones((16, 1))
+    y = rng.negative_binomial(20, 1 / (1 + 0.05 * mean)).astype(float)
+
+    def fit(age):
+        full = _fit.BlockDesign(np.column_stack((age, group)))
+        reduced = _fit.BlockDesign(age[:, None])
+        with np.errstate(all="ignore"):
+            return _fit.likelihood_ratio(y, full, reduced, np.zeros(16), np.full(300, 0.05))
+
+    expected = fit(age - age.mean())
+    assert expected.converged.all()
+    for shift in (100, 2018):
+        result = fit(age + shift)
+        wrong = ~(np.abs(result.statistic - expected.statistic) < 0.1)
+        assert wrong.sum() > 10 and not result.converged[wrong].any()
+
+
+@pytest.mark.parametrize(
+    ("statistic", "mean", "fitted", "converged"),
+    [
+        (-0.1, 3.0, (True, True), False),
+        (-0.1, 0.1, (True, True), True),
+        (-2.0, 0.1, (True, True), False),
+        (-1e-4, 3.0, (True, True), True),
+        (0.1, 3.0, (True, False), False),
+        (0.1, 3.0, (False, True), False),
+    ],
+)
+def test_failed_fits_and_clearly_negative_statistics_are_not_converged(
+    monkeypatch, statistic, mean, fitted, converged
+):
+    # One count of zero: the statistic is twice the difference of the two fitted means.
+    alpha = 1e-8
+    fits = [
+        _fit.GLMFit(np.zeros((1, 1)), np.array([[m]]), np.array([ok]), np.array([False]))
+        for m, ok in zip((mean - statistic / 2, mean), fitted, strict=True)
+    ]
+    monkeypatch.setattr(_fit, "fit_glm", lambda *args: fits.pop(0))
+    result = _fit.likelihood_ratio(np.zeros((1, 1)), None, None, None, np.array([alpha]))
+    assert result.statistic[0] == pytest.approx(statistic, rel=1e-3)
+    assert result.converged[0] == converged
+
+
+def test_shrinkage_uses_the_grid_and_caps_the_result(design, monkeypatch):
+    rng = np.random.default_rng(11)
+    mean = rng.uniform(20, 200, (10, 4))
+    y = rng.negative_binomial(5, 1 / (1 + 0.2 * mean)).astype(float)
+    raw, trend = np.array([0.2, 0.3, 0.1, 12.0]), np.full(4, 0.15)
+    inputs = y, design, mean, raw, trend, 0.5, 0.4
+    expected, outlier = _fit.shrink_dispersion(*inputs)
+    # Twice the five samples, although a raw estimate may be higher if it is supplied.
+    assert outlier.tolist() == [False, False, False, True] and expected[3] == 10
+
+    def endless(initial, *args):
+        return np.full(len(initial), 2.0), np.full(len(initial), _fit.MAX_ITERATIONS)
+
+    monkeypatch.setattr(_fit, "search_dispersion", endless)
+    found, _ = _fit.shrink_dispersion(*inputs)
+    # The points of the finer grid are 12% apart.
+    np.testing.assert_allclose(found, expected, rtol=0.07)
+
+
 def test_failed_parametric_trend_warns_and_uses_the_mean():
     counts, genes, condition = simulated()
     rng = np.random.default_rng(6)
@@ -233,6 +340,22 @@ def test_parametric_trend_is_the_gamma_likelihood_optimum():
     np.testing.assert_allclose(_trend.parametric_trend(means, dispersions), best, rtol=1e-5)
     with pytest.raises(_trend.TrendFailure):
         _trend.parametric_trend(np.full(20, 10.0), noise[:20])
+
+
+def test_parametric_trend_repeats_until_the_same_bins_are_used(monkeypatch):
+    means = np.geomspace(1, 1e4, 300)
+    dispersions = (0.01 + 0.5 / means) * np.exp(np.random.default_rng(22).normal(0, 2.2, 300))
+    original = _trend._gamma_regression
+    used = []
+
+    def recorded(x, y, start):
+        used.append(len(x))
+        return original(x, y, start)
+
+    monkeypatch.setattr(_trend, "_gamma_regression", recorded)
+    level, slope = _trend.parametric_trend(means, dispersions)
+    ratio = dispersions / (level + slope / means)
+    assert len(used) > 3 and used[-1] == np.sum((ratio > 1e-4) & (ratio < 15))
 
 
 @pytest.mark.parametrize("residual_df", [1, 2, 3])

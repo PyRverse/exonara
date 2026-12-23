@@ -1,7 +1,10 @@
 """Exon-specific model columns from a condition and a table of covariates.
 
 The models are DEXSeq's ~ sample + exon + covariate:exon + condition:exon and the same
-without condition:exon. Text and categories use R's treatment coding.
+without condition:exon. Text and categories use R's treatment coding. Numeric covariates
+are centered and divided by their standard deviation. That leaves the model and the test
+unchanged, but a year or an age far from zero would otherwise need huge coefficients that
+the optimizers cannot reach.
 """
 
 from dataclasses import dataclass
@@ -82,9 +85,10 @@ def _covariate(name: str, values: pd.Series) -> FloatArray:
         column = values.to_numpy(dtype=float)
         if not np.isfinite(column).all():
             raise ValueError(f"covariate {name!r} must be finite")
-        if np.ptp(column) == 0:
+        # A smaller spread cannot be told from rounding of the values.
+        if np.ptp(column) <= 1e-12 * np.abs(column).max():
             raise ValueError(f"covariate {name!r} is the same in every sample")
-        return column[:, None]
+        return ((column - column.mean()) / column.std(ddof=1))[:, None]
     levels = _levels(values)
     if len(levels) < 2:
         raise ValueError(f"covariate {name!r} is the same in every sample")

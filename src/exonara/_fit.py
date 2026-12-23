@@ -31,6 +31,12 @@ RIDGE_LOG2 = 1e-6
 RIDGE = RIDGE_LOG2 / LOG2**2
 MAX_COEFFICIENT = 30.0
 MAX_ITERATIONS = 100
+# The full model contains the reduced one, so its statistic cannot be clearly negative.
+# Holding low means at 0.5 while fitting costs a little; 0.2 was the most seen in good fits.
+LOWEST_STATISTIC = -0.01
+LOWEST_STATISTIC_LOW_MEAN = -0.5
+# In units of the statistic. Good fits by the second optimizer stay below 0.03.
+MAX_NEWTON_GAIN = 0.1
 
 
 def _total(rows: Iterable[FloatArray]) -> FloatArray:
@@ -185,7 +191,11 @@ class GLMFit:
 def optimize_bin(
     y: FloatArray, matrix: FloatArray, factors: FloatArray, alpha: float, start: FloatArray
 ) -> tuple[FloatArray, FloatArray, bool]:
-    """DESeq2's fallback: L-BFGS-B on log2 coefficients with R's numeric gradient."""
+    """DESeq2's fallback: L-BFGS-B on log2 coefficients with R's numeric gradient.
+
+    The optimizer can report success far from the optimum. The fit counts as converged only
+    if no coefficient is at its limit and another Newton step would gain almost nothing.
+    """
     limit = MAX_COEFFICIENT
     size = 1 / alpha
     constant = np.sum(gammaln(y + size) - gammaln(size) - gammaln(y + 1))
@@ -222,7 +232,22 @@ def optimize_bin(
         },
     )
     mean = factors * 2.0 ** (matrix @ result.x)
-    return result.x * LOG2, mean, bool(result.status == 0)
+    beta = result.x * LOG2
+    settled = result.status == 0 and np.abs(result.x).max() < limit
+    settled = settled and _newton_gain(y, matrix, mean, alpha, beta) < MAX_NEWTON_GAIN
+    return beta, mean, bool(settled)
+
+
+def _newton_gain(
+    y: FloatArray, matrix: FloatArray, mean: FloatArray, alpha: float, beta: FloatArray
+) -> float:
+    """Twice the log posterior that one more Fisher scoring step is expected to gain."""
+    if not np.isfinite(mean).all():
+        return np.inf
+    weights = mean / (1 + alpha * mean)
+    score = matrix.T @ ((y - mean) / (1 + alpha * mean)) - RIDGE * beta
+    information = matrix.T @ (weights[:, None] * matrix) + RIDGE * np.eye(len(beta))
+    return float(score @ np.linalg.lstsq(information, score, rcond=None)[0])
 
 
 def fit_glm(
@@ -483,7 +508,10 @@ def likelihood_ratio(
     log_factors: FloatArray,
     alpha: FloatArray,
 ) -> LikelihoodRatio:
-    """Twice the log-likelihood difference between two fits at the same dispersion."""
+    """Twice the log-likelihood difference between two fits at the same dispersion.
+
+    A clearly negative statistic shows that a fit failed, whatever the optimizer reported.
+    """
     means = []
     fits = [fit_glm(y, design, log_factors, alpha) for design in (full, reduced)]
     for fit in fits:
@@ -496,11 +524,12 @@ def likelihood_ratio(
             for c, a, b in zip(y, *means, strict=True)
         )
     lowest = np.minimum(fits[0].mean.min(axis=0), fits[1].mean.min(axis=0))
+    tolerance = np.where(lowest < MIN_MEAN, LOWEST_STATISTIC_LOW_MEAN, LOWEST_STATISTIC)
     return LikelihoodRatio(
         statistic,
         fits[0].coefficients,
         lowest,
-        fits[0].converged & fits[1].converged,
+        fits[0].converged & fits[1].converged & ~(statistic < tolerance),
         fits[0].optimized | fits[1].optimized,
     )
 
