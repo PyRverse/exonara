@@ -31,8 +31,8 @@ listed under "Tested bins" are tested in either case.
   the reference group.
 - `covariates`, a sample table of variables with their own effect on every exon.
 - `gene_qvalues` in the result, as DEXSeq's `perGeneQValue`.
-- [Comparisons with DEXSeq](reference/core/report.md) on seven synthetic data sets and
-  the full Pasilla table.
+- Comparisons with DEXSeq on [seven synthetic data sets](reference/core/report.md) and
+  the [full Pasilla table](reference/core/pasilla-report.md).
 
 ### Documentation
 

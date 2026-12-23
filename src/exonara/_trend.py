@@ -55,7 +55,7 @@ def _gamma_regression(x: FloatArray, y: FloatArray, start: FloatArray) -> tuple[
     return beta, False
 
 
-def parametric_trend(means: FloatArray, dispersions: FloatArray) -> FloatArray:
+def parametric_trend(means: FloatArray, dispersions: FloatArray) -> tuple[float, float]:
     """Fit dispersion = a + b / mean and return a and b, or raise TrendFailure."""
     coefficients = np.array([0.1, 1.0])
     for _ in range(11):
@@ -68,7 +68,7 @@ def parametric_trend(means: FloatArray, dispersions: FloatArray) -> FloatArray:
         if not (coefficients > 0).all():
             raise TrendFailure("a coefficient is not positive")
         if converged and np.sum(np.log(coefficients / old) ** 2) < 1e-6:
-            return coefficients
+            return float(coefficients[0]), float(coefficients[1])
     raise TrendFailure("the fit did not converge")
 
 

@@ -123,6 +123,13 @@ shared trend. On Pasilla the two largest failures come from the limit on repeate
 raw searches, and no cause was found for the other three. Knowing the step does
 not explain why Exonara leaves R's result when R's own reorderings do not.
 
+**Correction, 2026-12-23: seed 86101 is R noise after all.** A
+[committed script](../reference/simulation/reorder.R) repeats DEXSeq in all eight
+orderings. In one of them (samples 3, 4, 2, 1) R puts 71 of 72 bins outside, by at most
+1.13e-4, the same difference as Exonara 0.1.0rc2 had
+([results](../reference/simulation/reordered.csv)). The exploratory check in the table
+missed this ordering. The current core passes this seed.
+
 The other five failing seeds of the original simulation (86106, 86112, 86207,
 86209 and 86210) are different. R also misses the limit against itself on these,
 with 69 to 72 of 72 bins outside in at least one ordering. They remain recorded

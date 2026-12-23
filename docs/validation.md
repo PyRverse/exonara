@@ -3,7 +3,8 @@
 ## Current core
 
 [The protocol](core-protocol.md) sets the data and limits, and
-[the report](../reference/core/report.md) has the results. To repeat the synthetic
+the results are in the reports for the [synthetic data](../reference/core/report.md)
+and for [Pasilla](../reference/core/pasilla-report.md). To repeat the synthetic
 comparison without R, use the committed R results:
 
 ```sh
