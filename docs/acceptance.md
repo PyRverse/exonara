@@ -11,18 +11,21 @@ false positives of the original. See the
 
 | | Bioconductor 3.23 | Bioconductor 3.24, released 2026-11-26 |
 | --- | --- | --- |
-| Use | Every comparison archived so far | Target for new engines |
-| R | 4.6.1 | Recorded with each run |
+| Use | **Reference version** of Exonara | Second check |
+| R | 4.6.1 | 4.6.1 |
 | DEXSeq | 1.58.0 (847ca9b) | 1.60.0 |
 | DESeq2 | 1.52.0 (16aeab6) | 1.54.2 |
-| pasilla data | 1.40.0 | 1.42.0 |
+| pasilla data | 1.40.0 | 1.42.0, the same counts |
 
-New engines should be compared with 3.24 first. The 3.23 results stay in the
-repository as a second check. **No comparison with 3.24 has been run yet**, because
-no R library with these versions was available. The current core was therefore compared
-with 3.23. Reading the sources, only the HTSeq reader changed between these two DEXSeq
-releases, and on the path used here DESeq2 changed the starting value of a
-fallback optimizer. That is a reading of the code, not a measured result.
+**Both versions give the same results** on the full Pasilla table, the eight synthetic sets
+and the HNRNPC data below, down to the last byte of the files. Exonara makes the same calls as
+both. Two things differ ([report](../reference/bioc-3.24/report-2026-12-23.md)):
+
+- DEXSeq 1.58.0 cannot read the files that `dexseq_count.py` writes with HTSeq 2, because of
+  the quotes in the names. DEXSeq 1.60.0 and `read_htseq` can.
+- DESeq2 1.54.2 starts its second optimizer elsewhere. This matters only for bins whose usual
+  fit does not converge. On test data made for that case 16 of 63 bins fail the limit, against 12
+  with 1.52.0, and none crosses a p-value of 0.05.
 
 ## Three separate judgements
 
