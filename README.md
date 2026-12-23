@@ -43,11 +43,10 @@ DEXSeq. It follows **DEXSeq 1.58.0** (Bioconductor 3.23).
   and the status `zero_group`. Read
   [what such a result means](https://github.com/PyRverse/exonara/blob/main/docs/support-matrix.md#status-of-tested-bins)
   before using it.
-- **False positives in small studies.** With about 3 against 3 samples or fewer,
-  an adjusted p-value below 0.05 is not a reliable 5% false discovery rate. In a
-  pilot of 50 simulated 3 against 3 data sets without any real difference, Exonara
-  0.1.0rc2 made at least one false call in 21 and DEXSeq in 19. Following DEXSeq more
-  closely does not remove this. See
+- **False positives in small studies.** With 5 against 5 samples or fewer, an adjusted
+  p-value below 0.05 is not a reliable 5% false discovery rate. In simulated data without
+  any real difference, 30% of the 2 against 2 and 3 against 3 studies and 23% of the 5
+  against 5 studies had at least one false call, instead of 5%. DEXSeq does the same. See
   [small studies](https://github.com/PyRverse/exonara/blob/main/docs/support-matrix.md#small-studies).
 - **Missing:** read counting, DEXSeq's local dispersion trend, its HTML report and MA plot,
   and fold changes along a numeric variable.

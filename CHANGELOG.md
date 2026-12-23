@@ -52,8 +52,9 @@ listed under "Tested bins" are tested in either case.
   confirm that shuffled inputs are matched by label.
 - New pages: [how results are judged against R](docs/acceptance.md) and
   [coming from DEXSeq in R](docs/coming-from-r.md).
-- The README and support matrix warn about false positives with about 3 against 3
-  samples or fewer.
+- A [study of 1,500 simulated data sets](reference/null/report-2026-12-23.md) without real
+  changes. With 5 against 5 samples or fewer, 23% to 30% have a false call at 0.05 instead of
+  5%, as in DEXSeq. The README and support matrix warn about it.
 - The Pasilla dispersion differences in 0.1.0rc2 are listed as real differences. They are
   larger than DEXSeq's own variation when samples are reordered. Simulated seed 86101 was
   thought to be another, but DEXSeq differs from itself by as much on that data.

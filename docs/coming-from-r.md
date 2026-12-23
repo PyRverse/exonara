@@ -103,8 +103,7 @@ stop with an error or report false changes.
 | Cook's distance filter | Present, but never acted in the standard designs we checked | None |
 | Parallel runs | `BPPARAM` | One process |
 
-With about three samples per group or fewer, both tools can make too many false
-calls. See the [small-study warning](support-matrix.md#small-studies).
+With five samples per group or fewer, both tools make too many false calls. See the [small-study warning](support-matrix.md#small-studies).
 
 ## Differences in the output
 

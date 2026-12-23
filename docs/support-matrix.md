@@ -98,27 +98,34 @@ largest difference was 0.13%. **More calls are not more truth**: in the swapped 
 
 ## Small studies
 
-**With about three samples per group or fewer, do not read an adjusted p-value
-below 0.05 as a 5% false discovery rate.** In a pilot with no real differences,
-both DEXSeq and Exonara 0.1.0rc2 made false calls far more often than in 5% of
-data sets, 3 against 3 samples, FDR 0.05:
+**With five samples per group or fewer, do not read an adjusted p-value below 0.05 as a 5%
+false discovery rate.** We tested the current code on 500 simulated data sets of each
+size, with 600 bins and no change in exon usage. At most 5% of them should have a
+false call at 0.05:
 
-| Data sets with at least one false call | Exonara | DEXSeq, defaults | DEXSeq, mean trend |
+| Samples | Data sets with a false exon call | With a false gene (q < 0.05) | DEXSeq, first 50 sets | Exonara, the same 50 |
+| --- | ---: | ---: | ---: | ---: |
+| 2 against 2 | **30.4%** | 30.2% | 32% | 34% |
+| 3 against 3 | **30.0%** | 30.0% | 32% | 32% |
+| 5 against 5 | **23.4%** | 23.4% | 22% | 22% |
+
+These are DEXSeq's defaults. With the mean trend and no filtering it was 32%, 25% and 21%.
+At 0.1 it was 44%, 40% and 36% instead of 10%. Usually one to three bins were called, at most
+10. The [report](../reference/null/report-2026-12-23.md) has the intervals and the
+[protocol](null-protocol.md) the simulation. We have not tested more than 5 samples per
+group. Treat calls from small studies as candidates to confirm with other data.
+
+An earlier pilot with 0.1.0rc2 (3 against 3, FDR 0.05) found the same, and more in real data:
+
+| Data sets with at least one false call | Exonara 0.1.0rc2 | DEXSeq, defaults | DEXSeq, mean trend |
 | --- | ---: | ---: | ---: |
 | Simulated, 600 bins | 21 of 50 | 19 of 50 | 21 of 50 |
 | Real human heart samples with random groups, 150 genes | 11 of 20 | 17 of 20 | 18 of 20 |
 
-In the simulation this was usually a few bins: 0.8 false calls on average and at
-most 5 for Exonara. In the heart data the largest number was 67 for Exonara and 85
-for DEXSeq. Exonara made fewer calls there because it skips bins, not because it
-controls errors better. The current code tests those bins, so expect rates like
-DEXSeq's. The pilot has not been repeated with it.
-
-This was a pilot, not a validation. It had few and small data sets, transcripts
-instead of exon bins in the heart data, and random groups of 24 shared donors that
-may differ in age, sex or batch. It did not test fewer than three samples per
-group, where there is even less information. Treat calls from small studies as
-candidates to confirm with other data.
+In the heart data the largest number of false calls was 67 for Exonara and 85 for DEXSeq.
+Real data do not follow the model, so they can be worse than the simulation. That part has
+not been repeated with the current code. It was a small pilot, with transcripts instead of
+exon bins and random groups of 24 shared donors that may differ in age, sex or batch.
 
 With two samples per group the calls themselves can be unstable. On our synthetic 2 against
 2 data, DEXSeq's own result changed in 2 of 20 runs in which only the order of the samples

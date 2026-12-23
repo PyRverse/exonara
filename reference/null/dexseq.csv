@@ -1,0 +1,151 @@
+size,set,error,trend,tested,p_below_05,calls_05,calls_10,genes_05,genes_10
+2,1,,parametric,600,21,,,0,0
+2,2,,parametric,600,30,,,0,0
+2,3,,parametric,599,38,,,0,0
+2,4,,parametric,600,25,g036:E006 g054:E004 g068:E004 g081:E001 g081:E006 g087:E004,g036:E006 g054:E004 g068:E004 g081:E001 g081:E006 g087:E004,4,5
+2,5,,parametric,600,28,,,0,0
+2,6,,parametric,599,33,,,0,0
+2,7,,parametric,600,22,,,0,0
+2,8,,parametric,600,23,,,0,0
+2,9,,parametric,600,22,g071:E005 g082:E002,g071:E005 g082:E002,2,2
+2,10,,parametric,600,41,g034:E001 g034:E006,g000:E004 g034:E001 g034:E006 g045:E002,1,3
+2,11,,parametric,600,18,,,0,0
+2,12,,parametric,600,27,,,0,0
+2,13,,parametric,600,39,,,0,0
+2,14,,parametric,600,34,g024:E003 g052:E004,g024:E003 g052:E004,2,2
+2,15,,parametric,600,35,g063:E004 g064:E002,g063:E004 g064:E002,2,2
+2,16,,parametric,600,35,,,0,0
+2,17,,parametric,600,41,g002:E001,g002:E001 g088:E004,1,2
+2,18,,parametric,600,27,,,0,0
+2,19,,parametric,600,63,g014:E003 g017:E004 g020:E004 g022:E004 g022:E006 g029:E005 g043:E004 g056:E006 g072:E005 g081:E005,g014:E003 g017:E004 g020:E004 g022:E004 g022:E006 g027:E006 g029:E004 g029:E005 g043:E001 g043:E004 g044:E005 g046:E002 g056:E006 g072:E005 g081:E005,9,12
+2,20,,parametric,600,40,g002:E002,g002:E002,1,1
+2,21,,parametric,600,35,g066:E001,g066:E001,1,1
+2,22,,parametric,599,27,,,0,0
+2,23,,parametric,600,30,,,0,0
+2,24,,parametric,600,23,,,0,0
+2,25,,parametric,600,31,,g027:E001,0,1
+2,26,,parametric,599,30,,g011:E004 g048:E001 g050:E001,0,3
+2,27,,parametric,599,36,g054:E006 g064:E006,g054:E006 g064:E006,2,2
+2,28,,parametric,600,29,,,0,0
+2,29,,parametric,600,38,,,0,0
+2,30,,parametric,600,25,,,0,0
+2,31,,parametric,600,36,,g097:E002,0,1
+2,32,,parametric,599,31,,,0,0
+2,33,,parametric,600,45,,,0,0
+2,34,,parametric,600,33,g068:E003,g068:E003,1,1
+2,35,,parametric,600,33,,,0,0
+2,36,,parametric,600,32,,,0,0
+2,37,,parametric,600,31,,,0,0
+2,38,,parametric,599,35,,,0,0
+2,39,,parametric,600,33,g010:E002,g010:E002,1,1
+2,40,,parametric,600,32,,,0,0
+2,41,,parametric,600,29,,,0,0
+2,42,,parametric,600,26,g077:E003,g077:E003,1,1
+2,43,,parametric,600,35,,,0,0
+2,44,,parametric,600,22,g041:E002,g041:E002,1,1
+2,45,,parametric,600,36,g016:E004,g016:E004 g046:E005,1,2
+2,46,,parametric,600,24,,,0,0
+2,47,,parametric,600,36,g091:E004 g099:E006,g069:E002 g091:E004 g098:E006 g099:E005 g099:E006,2,3
+2,48,,parametric,599,36,,g031:E004,0,1
+2,49,,parametric,599,28,,,0,0
+2,50,,parametric,599,36,,,0,0
+3,1,,parametric,600,37,,g009:E003 g026:E002 g037:E005 g061:E002 g062:E004,0,4
+3,2,,parametric,600,37,,,0,0
+3,3,,parametric,600,36,,g018:E002,0,1
+3,4,,parametric,600,33,,,0,0
+3,5,,parametric,600,31,g083:E001,g083:E001,1,1
+3,6,,parametric,600,20,,,0,0
+3,7,,parametric,600,38,g024:E003,g024:E003 g069:E002,1,2
+3,8,,parametric,600,33,g083:E004,g054:E003 g083:E004,1,2
+3,9,,parametric,600,38,,,0,0
+3,10,,parametric,600,33,g064:E002,g064:E002,1,1
+3,11,,parametric,600,24,,,0,0
+3,12,,parametric,600,30,,,0,0
+3,13,,parametric,600,40,,,0,0
+3,14,,parametric,600,18,,,0,0
+3,15,,parametric,600,38,g053:E001,g053:E001,1,1
+3,16,,parametric,600,37,g003:E005,g003:E005,1,1
+3,17,,parametric,600,39,,,0,0
+3,18,,parametric,600,27,,,0,0
+3,19,,parametric,600,38,,g053:E001 g056:E004 g065:E002,0,2
+3,20,,parametric,600,31,,,0,0
+3,21,,parametric,600,31,,,0,0
+3,22,,parametric,599,25,g089:E005,g089:E005,1,1
+3,23,,parametric,600,28,,,0,0
+3,24,,parametric,600,42,g021:E001,g021:E001 g041:E006,1,2
+3,25,,parametric,600,41,,g015:E002 g015:E003 g024:E006 g026:E006 g095:E006,0,3
+3,26,,parametric,600,21,g036:E003,g036:E003,1,1
+3,27,,parametric,600,26,,,0,0
+3,28,,parametric,600,25,g057:E006,g057:E006,1,1
+3,29,,parametric,599,32,,,0,0
+3,30,,parametric,599,36,,,0,0
+3,31,,parametric,600,19,g080:E005,g080:E005,1,1
+3,32,,parametric,600,41,g007:E004 g043:E004,g001:E001 g007:E004 g043:E004,1,3
+3,33,,parametric,600,36,,,0,0
+3,34,,parametric,600,29,,,0,0
+3,35,,parametric,600,37,,,0,0
+3,36,,parametric,600,33,g077:E002,g077:E002,1,1
+3,37,,parametric,600,40,g000:E002 g032:E004 g044:E006 g055:E006 g075:E001 g093:E006,g000:E002 g032:E004 g044:E006 g055:E006 g075:E001 g093:E006,6,6
+3,38,,parametric,600,39,,,0,0
+3,39,,parametric,600,31,g086:E005,g086:E002 g086:E005,1,1
+3,40,,parametric,600,33,,,0,0
+3,41,,parametric,600,38,g014:E005 g048:E004 g088:E002,g014:E005 g023:E006 g028:E004 g048:E004 g088:E002,3,5
+3,42,,parametric,600,39,,,0,0
+3,43,,parametric,600,26,,,0,0
+3,44,,parametric,600,32,,,0,0
+3,45,,parametric,600,35,,,0,0
+3,46,,parametric,600,37,,,0,0
+3,47,,parametric,600,25,,,0,0
+3,48,,parametric,600,39,,g058:E001,0,1
+3,49,,parametric,600,37,,,0,0
+3,50,,parametric,600,23,,,0,0
+5,1,,parametric,600,29,,,0,0
+5,2,,parametric,600,35,g002:E006 g043:E005,g002:E006 g043:E005,1,2
+5,3,,parametric,600,40,,g037:E004,0,1
+5,4,,parametric,600,36,g080:E005,g080:E005,1,1
+5,5,,parametric,600,38,,g002:E003,0,1
+5,6,,parametric,600,37,,,0,0
+5,7,,parametric,600,46,,,0,0
+5,8,,parametric,600,27,,,0,0
+5,9,,parametric,600,32,,,0,0
+5,10,,parametric,600,31,,,0,0
+5,11,,parametric,600,38,,,0,0
+5,12,,parametric,600,36,g070:E001,g070:E001,1,1
+5,13,,parametric,600,23,,,0,0
+5,14,,parametric,600,42,g084:E006,g011:E001 g084:E006,1,2
+5,15,,parametric,600,27,,,0,0
+5,16,,parametric,600,27,,,0,0
+5,17,,parametric,600,33,g086:E001,g086:E001,1,1
+5,18,,parametric,600,26,g048:E005 g053:E003,g048:E005 g053:E003 g053:E004,2,2
+5,19,,parametric,600,45,g034:E006,g034:E006,1,1
+5,20,,parametric,600,29,g038:E006,g038:E006,1,1
+5,21,,parametric,600,32,,,0,0
+5,22,,parametric,600,32,,g019:E002,0,1
+5,23,,parametric,600,30,,,0,0
+5,24,,parametric,600,31,,,0,0
+5,25,,parametric,600,41,,g012:E002 g070:E004,0,2
+5,26,,parametric,600,33,,,0,0
+5,27,,parametric,600,28,,g035:E005 g095:E002,0,1
+5,28,,parametric,600,34,,,0,0
+5,29,,parametric,600,40,,,0,0
+5,30,,parametric,600,29,,,0,0
+5,31,,parametric,600,37,g067:E004,g067:E004,1,1
+5,32,,parametric,600,33,,g048:E003,0,1
+5,33,,parametric,600,40,,,0,0
+5,34,,parametric,600,35,,,0,0
+5,35,,parametric,600,35,,,0,0
+5,36,,parametric,600,23,,,0,0
+5,37,,parametric,600,23,,,0,0
+5,38,,parametric,600,33,,,0,0
+5,39,,parametric,600,28,,,0,0
+5,40,,parametric,600,35,g000:E005,g000:E005,1,1
+5,41,,parametric,600,29,g023:E002,g023:E002,1,1
+5,42,,parametric,600,28,,g024:E004,0,1
+5,43,,parametric,600,37,,,0,0
+5,44,,parametric,600,27,,,0,0
+5,45,,parametric,600,27,,,0,0
+5,46,,parametric,600,40,,,0,0
+5,47,,parametric,600,26,,,0,0
+5,48,,parametric,600,33,,,0,0
+5,49,,parametric,600,36,,,0,0
+5,50,,parametric,600,26,,,0,0

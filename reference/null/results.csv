@@ -1,0 +1,3001 @@
+size,set,setting,error,trend,warnings,tested,p_below_05,calls_05,calls_10,genes_05,genes_10
+2,1,default,,parametric,0,600,21,,,0,0
+2,1,"mean trend, no filter",,mean,0,600,22,,,0,0
+2,2,default,,parametric,0,600,30,,,0,0
+2,2,"mean trend, no filter",,mean,0,600,32,,,0,0
+2,3,default,,parametric,0,599,38,,,0,0
+2,3,"mean trend, no filter",,mean,0,599,40,,,0,0
+2,4,default,,parametric,0,600,25,g036:E006 g054:E004 g068:E004 g081:E001 g081:E006 g087:E004,g036:E006 g054:E004 g068:E004 g081:E001 g081:E006 g087:E004,4,5
+2,4,"mean trend, no filter",,mean,0,600,28,g036:E006 g068:E004 g081:E001 g081:E006 g087:E004,g036:E006 g054:E004 g068:E004 g081:E001 g081:E006 g087:E004,0,5
+2,5,default,,parametric,0,600,28,,,0,0
+2,5,"mean trend, no filter",,mean,0,600,30,,,0,0
+2,6,default,,parametric,0,599,33,,,0,0
+2,6,"mean trend, no filter",,mean,0,599,31,,,0,0
+2,7,default,,parametric,0,600,22,,,0,0
+2,7,"mean trend, no filter",,mean,0,600,26,,,0,0
+2,8,default,,parametric,0,600,23,,,0,0
+2,8,"mean trend, no filter",,mean,0,600,23,,,0,0
+2,9,default,,parametric,0,600,22,g071:E005 g082:E002,g071:E005 g082:E002,2,2
+2,9,"mean trend, no filter",,mean,0,600,22,g071:E005 g082:E002,g004:E003 g071:E005 g082:E002,2,3
+2,10,default,,parametric,0,600,41,g034:E001 g034:E006,g000:E004 g034:E001 g034:E006 g045:E002,1,3
+2,10,"mean trend, no filter",,mean,0,600,39,g034:E001,g000:E004 g034:E001 g034:E006 g045:E002,1,2
+2,11,default,,parametric,0,600,18,,,0,0
+2,11,"mean trend, no filter",,mean,0,600,19,,,0,0
+2,12,default,,parametric,0,600,27,,,0,0
+2,12,"mean trend, no filter",,mean,0,600,28,,,0,0
+2,13,default,,parametric,0,600,39,,,0,0
+2,13,"mean trend, no filter",,mean,0,600,37,,,0,0
+2,14,default,,parametric,0,600,34,g024:E003 g052:E004,g024:E003 g052:E004,2,2
+2,14,"mean trend, no filter",,mean,0,600,31,g024:E003 g052:E004,g024:E003 g052:E004,2,2
+2,15,default,,parametric,0,600,35,g063:E004 g064:E002,g063:E004 g064:E002,2,2
+2,15,"mean trend, no filter",,mean,0,600,35,g063:E004 g064:E002,g063:E004 g064:E002,2,2
+2,16,default,,parametric,0,600,35,,,0,0
+2,16,"mean trend, no filter",,mean,0,600,45,,g040:E003 g087:E006,0,1
+2,17,default,,parametric,0,600,41,g002:E001,g002:E001 g088:E004,1,2
+2,17,"mean trend, no filter",,mean,0,600,37,,g002:E001,0,1
+2,18,default,,parametric,0,600,27,,,0,0
+2,18,"mean trend, no filter",,mean,0,600,27,,,0,0
+2,19,default,,parametric,0,600,63,g014:E003 g017:E004 g020:E004 g022:E004 g022:E006 g029:E005 g043:E004 g056:E006 g072:E005 g081:E005,g014:E003 g017:E004 g020:E004 g022:E004 g022:E006 g027:E006 g029:E004 g029:E005 g043:E001 g043:E004 g044:E005 g046:E002 g056:E006 g072:E005 g081:E005,9,12
+2,19,"mean trend, no filter",,mean,0,600,57,g014:E003 g017:E004 g020:E004 g022:E004 g022:E006 g043:E004 g056:E006 g072:E005,g014:E003 g017:E004 g020:E004 g022:E004 g022:E006 g029:E005 g043:E004 g056:E006 g072:E005 g081:E005,7,8
+2,20,default,,parametric,0,600,40,g002:E002,g002:E002,1,1
+2,20,"mean trend, no filter",,mean,0,600,38,g002:E002,g002:E002,1,1
+2,21,default,,parametric,0,600,35,g066:E001,g066:E001,1,1
+2,21,"mean trend, no filter",,mean,0,600,34,g066:E001,g066:E001,1,1
+2,22,default,,parametric,0,599,27,,,0,0
+2,22,"mean trend, no filter",,mean,0,599,27,,,0,0
+2,23,default,,parametric,0,600,30,,,0,0
+2,23,"mean trend, no filter",,mean,0,600,28,,,0,0
+2,24,default,,parametric,0,600,23,,,0,0
+2,24,"mean trend, no filter",,mean,0,600,26,,,0,0
+2,25,default,,parametric,0,600,31,g027:E001,g027:E001,1,1
+2,25,"mean trend, no filter",,mean,0,600,44,g027:E001 g077:E004,g027:E001 g077:E004,2,2
+2,26,default,,parametric,0,599,30,,g011:E004 g048:E001 g050:E001,0,3
+2,26,"mean trend, no filter",,mean,0,599,27,,,0,0
+2,27,default,,parametric,0,599,36,g054:E006 g064:E006,g054:E006 g064:E006,2,2
+2,27,"mean trend, no filter",,mean,0,599,36,g054:E006 g064:E006,g054:E006 g064:E006,2,2
+2,28,default,,parametric,0,600,29,,,0,0
+2,28,"mean trend, no filter",,mean,0,600,24,,,0,0
+2,29,default,,parametric,0,600,38,,,0,0
+2,29,"mean trend, no filter",,mean,0,600,35,,,0,0
+2,30,default,,parametric,0,600,25,,,0,0
+2,30,"mean trend, no filter",,mean,0,600,22,,,0,0
+2,31,default,,parametric,0,600,36,,g097:E002,0,1
+2,31,"mean trend, no filter",,mean,0,600,50,g097:E002,g076:E004 g097:E002,1,2
+2,32,default,,parametric,0,599,31,,,0,0
+2,32,"mean trend, no filter",,mean,0,599,26,,,0,0
+2,33,default,,parametric,0,600,45,,,0,0
+2,33,"mean trend, no filter",,mean,0,600,36,,,0,0
+2,34,default,,parametric,0,600,33,g068:E003,g068:E003,1,1
+2,34,"mean trend, no filter",,mean,0,600,34,,g068:E003,0,1
+2,35,default,,parametric,0,600,33,,,0,0
+2,35,"mean trend, no filter",,mean,0,600,32,,,0,0
+2,36,default,,parametric,0,600,32,,,0,0
+2,36,"mean trend, no filter",,mean,0,600,36,,,0,0
+2,37,default,,parametric,0,600,31,,,0,0
+2,37,"mean trend, no filter",,mean,0,600,23,,g031:E006,0,1
+2,38,default,,parametric,0,599,35,,,0,0
+2,38,"mean trend, no filter",,mean,0,599,32,,,0,0
+2,39,default,,parametric,0,600,33,g010:E002,g010:E002,1,1
+2,39,"mean trend, no filter",,mean,0,600,29,g010:E002,g010:E002,1,1
+2,40,default,,parametric,0,600,32,,,0,0
+2,40,"mean trend, no filter",,mean,0,600,26,,,0,0
+2,41,default,,parametric,0,600,29,,,0,0
+2,41,"mean trend, no filter",,mean,0,600,30,,,0,0
+2,42,default,,parametric,0,600,26,g077:E003,g077:E003,1,1
+2,42,"mean trend, no filter",,mean,0,600,26,g077:E003 g090:E004,g077:E003 g090:E004 g092:E002,2,3
+2,43,default,,parametric,0,600,35,,,0,0
+2,43,"mean trend, no filter",,mean,0,600,48,g041:E003 g066:E003,g041:E003 g046:E002 g066:E003 g095:E004,2,4
+2,44,default,,parametric,0,600,22,g041:E002,g041:E002,1,1
+2,44,"mean trend, no filter",,mean,0,600,23,g041:E002,g041:E002,1,1
+2,45,default,,parametric,0,600,36,g016:E004,g016:E004 g046:E005,1,2
+2,45,"mean trend, no filter",,mean,0,600,35,,g016:E004,0,1
+2,46,default,,parametric,0,600,24,,,0,0
+2,46,"mean trend, no filter",,mean,0,600,24,,,0,0
+2,47,default,,parametric,0,600,36,g091:E004 g099:E006,g069:E002 g091:E004 g098:E006 g099:E005 g099:E006,2,3
+2,47,"mean trend, no filter",,mean,0,600,31,g091:E004,g091:E004,1,1
+2,48,default,,parametric,0,599,36,,g031:E004,0,1
+2,48,"mean trend, no filter",,mean,0,599,33,,g031:E004,0,1
+2,49,default,,parametric,0,599,28,,,0,0
+2,49,"mean trend, no filter",,mean,0,599,26,,,0,0
+2,50,default,,parametric,0,599,36,,,0,0
+2,50,"mean trend, no filter",,mean,0,599,36,,,0,0
+2,51,default,,parametric,0,600,63,g004:E004 g004:E005 g005:E001 g013:E006 g021:E004 g029:E003 g030:E002 g086:E004,g004:E004 g004:E005 g005:E001 g005:E004 g005:E005 g007:E005 g013:E003 g013:E006 g021:E004 g029:E003 g030:E002 g057:E001 g062:E004 g068:E004 g081:E002 g081:E004 g086:E004,7,12
+2,51,"mean trend, no filter",,mean,0,600,59,g004:E004 g005:E001 g013:E006 g021:E004 g030:E002 g062:E004 g086:E004,g004:E004 g004:E005 g005:E001 g007:E005 g013:E006 g021:E004 g029:E003 g030:E002 g062:E004 g086:E004,7,9
+2,52,default,,parametric,0,599,25,,,0,0
+2,52,"mean trend, no filter",,mean,0,599,28,,,0,0
+2,53,default,,parametric,0,599,31,,,0,0
+2,53,"mean trend, no filter",,mean,0,599,31,,,0,0
+2,54,default,,parametric,0,600,31,,,0,0
+2,54,"mean trend, no filter",,mean,0,600,47,g081:E003,g014:E002 g027:E003 g027:E006 g081:E003,1,2
+2,55,default,,parametric,0,600,35,g071:E003,g071:E003,1,1
+2,55,"mean trend, no filter",,mean,0,600,44,g071:E003,g041:E006 g071:E003 g077:E005,1,3
+2,56,default,,parametric,0,600,31,,,0,0
+2,56,"mean trend, no filter",,mean,0,600,32,,,0,0
+2,57,default,,parametric,0,600,45,,g039:E004,0,1
+2,57,"mean trend, no filter",,mean,0,600,45,,g039:E004,0,1
+2,58,default,,parametric,0,596,26,,,0,0
+2,58,"mean trend, no filter",,mean,0,596,27,,,0,0
+2,59,default,,parametric,0,600,23,,,0,0
+2,59,"mean trend, no filter",,mean,0,600,23,,,0,0
+2,60,default,,parametric,0,600,33,,,0,0
+2,60,"mean trend, no filter",,mean,0,600,31,,,0,0
+2,61,default,,parametric,0,600,31,g094:E001,g094:E001,1,1
+2,61,"mean trend, no filter",,mean,0,600,24,g094:E001,g094:E001,1,1
+2,62,default,,parametric,0,600,26,g050:E006 g060:E002,g050:E006 g060:E002,1,2
+2,62,"mean trend, no filter",,mean,0,600,27,,g050:E006 g060:E002,0,2
+2,63,default,,parametric,0,599,29,,,0,0
+2,63,"mean trend, no filter",,mean,0,599,29,,,0,0
+2,64,default,,parametric,0,600,34,,g097:E002,0,1
+2,64,"mean trend, no filter",,mean,0,600,32,,g097:E002,0,1
+2,65,default,,parametric,0,600,29,g051:E002,g051:E002,1,1
+2,65,"mean trend, no filter",,mean,0,600,25,,,0,0
+2,66,default,,parametric,0,600,25,,,0,0
+2,66,"mean trend, no filter",,mean,0,600,22,,,0,0
+2,67,default,,parametric,0,600,26,,,0,0
+2,67,"mean trend, no filter",,mean,0,600,26,,,0,0
+2,68,default,,parametric,0,600,28,,,0,0
+2,68,"mean trend, no filter",,mean,0,600,27,,,0,0
+2,69,default,,parametric,0,600,42,,,0,0
+2,69,"mean trend, no filter",,mean,0,600,35,,g061:E003 g097:E002,0,1
+2,70,default,,parametric,0,600,31,,,0,0
+2,70,"mean trend, no filter",,mean,0,600,29,,,0,0
+2,71,default,,parametric,0,600,39,,,0,0
+2,71,"mean trend, no filter",,mean,0,600,36,,,0,0
+2,72,default,,parametric,0,600,42,,,0,0
+2,72,"mean trend, no filter",,mean,0,600,46,,g096:E002,0,1
+2,73,default,,parametric,0,599,32,,g076:E001,0,1
+2,73,"mean trend, no filter",,mean,0,599,30,g009:E001,g009:E001 g074:E003 g076:E001,1,2
+2,74,default,,parametric,0,600,34,g080:E004,g080:E004,1,1
+2,74,"mean trend, no filter",,mean,0,600,39,,g080:E004,0,1
+2,75,default,,parametric,0,600,34,,g077:E006,0,1
+2,75,"mean trend, no filter",,mean,0,600,36,,,0,0
+2,76,default,,parametric,0,599,20,,,0,0
+2,76,"mean trend, no filter",,mean,0,599,23,,,0,0
+2,77,default,,parametric,0,600,35,g026:E005,g026:E001 g026:E005,1,1
+2,77,"mean trend, no filter",,mean,0,600,41,g026:E001 g026:E005,g026:E001 g026:E005,1,1
+2,78,default,,parametric,0,600,39,,,0,0
+2,78,"mean trend, no filter",,mean,0,600,39,,g043:E005,0,1
+2,79,default,,parametric,0,600,37,,,0,0
+2,79,"mean trend, no filter",,mean,0,600,40,,,0,0
+2,80,default,,parametric,0,600,23,,,0,0
+2,80,"mean trend, no filter",,mean,0,600,24,,,0,0
+2,81,default,,parametric,0,600,28,g000:E001,g000:E001,1,1
+2,81,"mean trend, no filter",,mean,0,600,27,g000:E001,g000:E001,1,1
+2,82,default,,parametric,0,600,25,g041:E005,g041:E005 g054:E006,1,2
+2,82,"mean trend, no filter",,mean,0,600,27,g041:E005,g041:E005,1,1
+2,83,default,,parametric,0,600,37,g077:E002,g066:E004 g077:E002,1,2
+2,83,"mean trend, no filter",,mean,0,600,40,g066:E004 g077:E002,g066:E004 g077:E002,2,2
+2,84,default,,parametric,0,600,43,g004:E002 g071:E005,g003:E003 g004:E002 g071:E005,2,3
+2,84,"mean trend, no filter",,mean,0,600,43,g004:E002 g071:E005,g004:E002 g071:E005,2,2
+2,85,default,,parametric,0,600,31,,,0,0
+2,85,"mean trend, no filter",,mean,0,600,31,,,0,0
+2,86,default,,parametric,0,600,19,,,0,0
+2,86,"mean trend, no filter",,mean,0,600,19,,,0,0
+2,87,default,,parametric,0,600,30,g004:E006 g068:E001,g004:E006 g068:E001,2,2
+2,87,"mean trend, no filter",,mean,0,600,34,g004:E006 g068:E001,g004:E006 g068:E001,2,2
+2,88,default,,parametric,0,600,33,,,0,0
+2,88,"mean trend, no filter",,mean,0,600,34,,,0,0
+2,89,default,,parametric,0,600,37,,,0,0
+2,89,"mean trend, no filter",,mean,0,600,34,,,0,0
+2,90,default,,parametric,0,600,32,,,0,0
+2,90,"mean trend, no filter",,mean,0,600,29,,,0,0
+2,91,default,,parametric,0,600,37,,,0,0
+2,91,"mean trend, no filter",,mean,0,600,38,,,0,0
+2,92,default,,parametric,0,600,22,,,0,0
+2,92,"mean trend, no filter",,mean,0,600,25,,,0,0
+2,93,default,,parametric,0,600,24,g057:E005,g057:E005,1,1
+2,93,"mean trend, no filter",,mean,0,600,25,g057:E005,g057:E005,1,1
+2,94,default,,parametric,0,600,32,g032:E003 g032:E005,g032:E003 g032:E005,1,1
+2,94,"mean trend, no filter",,mean,0,600,32,g032:E003 g032:E005,g032:E003 g032:E005,1,1
+2,95,default,,parametric,0,599,34,,g070:E006 g094:E004,0,2
+2,95,"mean trend, no filter",,mean,0,599,37,,g094:E004,0,1
+2,96,default,,parametric,0,600,32,,,0,0
+2,96,"mean trend, no filter",,mean,0,600,30,,,0,0
+2,97,default,,parametric,0,600,18,,,0,0
+2,97,"mean trend, no filter",,mean,0,600,17,,,0,0
+2,98,default,,parametric,0,600,35,,,0,0
+2,98,"mean trend, no filter",,mean,0,600,29,,,0,0
+2,99,default,,parametric,0,600,40,,,0,0
+2,99,"mean trend, no filter",,mean,0,600,42,,g088:E002,0,1
+2,100,default,,parametric,0,600,29,,,0,0
+2,100,"mean trend, no filter",,mean,0,600,29,,,0,0
+2,101,default,,parametric,0,600,33,g013:E002,g013:E002,1,1
+2,101,"mean trend, no filter",,mean,0,600,41,g013:E002,g013:E002 g094:E002,1,2
+2,102,default,,parametric,0,600,26,,,0,0
+2,102,"mean trend, no filter",,mean,0,600,21,,,0,0
+2,103,default,,parametric,0,599,27,,,0,0
+2,103,"mean trend, no filter",,mean,0,599,27,,,0,0
+2,104,default,,parametric,0,600,28,g019:E004 g019:E006,g019:E004 g019:E006 g051:E006,1,2
+2,104,"mean trend, no filter",,mean,0,600,25,g019:E004 g019:E006,g019:E004 g019:E006,1,1
+2,105,default,,parametric,0,600,29,,g004:E005,0,1
+2,105,"mean trend, no filter",,mean,0,600,31,,g004:E005,0,1
+2,106,default,,parametric,0,600,27,,,0,0
+2,106,"mean trend, no filter",,mean,0,600,30,,,0,0
+2,107,default,,parametric,0,600,31,,g003:E004 g018:E001,0,2
+2,107,"mean trend, no filter",,mean,0,600,30,,g003:E004,0,1
+2,108,default,,parametric,0,600,23,,,0,0
+2,108,"mean trend, no filter",,mean,0,600,23,,,0,0
+2,109,default,,parametric,0,600,23,,,0,0
+2,109,"mean trend, no filter",,mean,0,600,22,,,0,0
+2,110,default,,parametric,0,600,44,g010:E006 g015:E002 g015:E004 g038:E003 g083:E003,g010:E003 g010:E006 g015:E002 g015:E004 g038:E003 g044:E005 g059:E006 g083:E003,4,6
+2,110,"mean trend, no filter",,mean,0,600,40,g015:E004 g038:E003,g010:E006 g015:E002 g015:E004 g038:E003 g059:E006 g083:E003,2,5
+2,111,default,,parametric,0,599,33,g025:E004 g076:E003,g025:E004 g076:E003,2,2
+2,111,"mean trend, no filter",,mean,0,599,42,g017:E001 g025:E004 g052:E004 g076:E003,g010:E006 g017:E001 g017:E006 g020:E001 g025:E004 g047:E003 g052:E004 g076:E002 g076:E003,4,5
+2,112,default,,parametric,0,600,37,,g081:E003,0,1
+2,112,"mean trend, no filter",,mean,0,600,35,,,0,0
+2,113,default,,parametric,0,600,25,,g002:E003 g016:E002 g050:E001 g092:E003,0,3
+2,113,"mean trend, no filter",,mean,0,600,32,g050:E001 g092:E003,g002:E003 g016:E002 g050:E001 g092:E003,2,4
+2,114,default,,parametric,0,600,35,g002:E001 g073:E005,g002:E001 g073:E005,2,2
+2,114,"mean trend, no filter",,mean,0,600,35,g002:E001 g073:E005,g002:E001 g073:E005,2,2
+2,115,default,,parametric,0,600,38,,g003:E003,0,1
+2,115,"mean trend, no filter",,mean,0,600,36,,,0,0
+2,116,default,,parametric,0,599,29,,,0,0
+2,116,"mean trend, no filter",,mean,0,599,25,,,0,0
+2,117,default,,parametric,0,600,29,,g016:E001,0,1
+2,117,"mean trend, no filter",,mean,0,600,31,,,0,0
+2,118,default,,parametric,0,599,41,,g056:E003 g094:E003 g094:E004,0,2
+2,118,"mean trend, no filter",,mean,0,599,42,g056:E003,g056:E003,1,1
+2,119,default,,parametric,0,600,16,,,0,0
+2,119,"mean trend, no filter",,mean,0,600,15,,,0,0
+2,120,default,,parametric,0,600,30,,,0,0
+2,120,"mean trend, no filter",,mean,0,600,33,,,0,0
+2,121,default,,parametric,0,600,22,g019:E004,g019:E004 g079:E002,1,2
+2,121,"mean trend, no filter",,mean,0,600,22,g019:E004,g019:E004 g079:E002,1,2
+2,122,default,,parametric,0,599,20,,g006:E004,0,1
+2,122,"mean trend, no filter",,mean,0,599,21,,,0,0
+2,123,default,,parametric,0,600,25,,,0,0
+2,123,"mean trend, no filter",,mean,0,600,25,,,0,0
+2,124,default,,parametric,0,600,27,g003:E003 g024:E004 g029:E005 g081:E003,g003:E003 g024:E004 g029:E005 g081:E003,4,4
+2,124,"mean trend, no filter",,mean,0,600,38,g003:E003 g024:E004 g029:E005 g052:E001 g060:E001 g081:E003 g097:E002,g003:E003 g024:E001 g024:E004 g029:E005 g052:E001 g056:E001 g060:E001 g081:E003 g097:E002,7,8
+2,125,default,,parametric,0,599,37,g062:E006,g000:E006 g006:E001 g062:E006,1,3
+2,125,"mean trend, no filter",,mean,0,599,39,g000:E006 g006:E001 g062:E006,g000:E006 g006:E001 g062:E006,3,3
+2,126,default,,parametric,0,600,18,g033:E004,g033:E004,1,1
+2,126,"mean trend, no filter",,mean,0,600,20,g033:E004,g033:E004,1,1
+2,127,default,,parametric,0,600,41,g016:E001 g016:E005 g096:E005,g016:E001 g016:E005 g096:E005,2,2
+2,127,"mean trend, no filter",,mean,0,600,41,g016:E001 g016:E005 g096:E005,g016:E001 g016:E005 g096:E005,1,2
+2,128,default,,parametric,0,600,26,,,0,0
+2,128,"mean trend, no filter",,mean,0,600,26,,,0,0
+2,129,default,,parametric,0,600,42,,,0,0
+2,129,"mean trend, no filter",,mean,0,600,46,,g047:E001 g068:E006 g096:E005,0,2
+2,130,default,,parametric,0,600,21,,,0,0
+2,130,"mean trend, no filter",,mean,0,600,19,,,0,0
+2,131,default,,parametric,0,600,37,g016:E004 g059:E006 g086:E004,g016:E004 g059:E006 g086:E004 g094:E003,3,4
+2,131,"mean trend, no filter",,mean,0,600,38,g016:E004 g086:E004,g016:E004 g059:E006 g086:E004,2,3
+2,132,default,,parametric,0,600,25,,,0,0
+2,132,"mean trend, no filter",,mean,0,600,25,,,0,0
+2,133,default,,parametric,0,600,25,,,0,0
+2,133,"mean trend, no filter",,mean,0,600,24,,,0,0
+2,134,default,,parametric,0,599,24,,,0,0
+2,134,"mean trend, no filter",,mean,0,599,19,,,0,0
+2,135,default,,parametric,0,600,24,,,0,0
+2,135,"mean trend, no filter",,mean,0,600,22,,,0,0
+2,136,default,,parametric,0,600,34,,,0,0
+2,136,"mean trend, no filter",,mean,0,600,31,,,0,0
+2,137,default,,parametric,0,600,28,g039:E005,g039:E005,1,1
+2,137,"mean trend, no filter",,mean,0,600,29,,g039:E005,0,1
+2,138,default,,parametric,0,600,25,,,0,0
+2,138,"mean trend, no filter",,mean,0,600,25,,,0,0
+2,139,default,,parametric,0,600,39,g054:E004,g054:E004,1,1
+2,139,"mean trend, no filter",,mean,0,600,39,g054:E004,g054:E004,1,1
+2,140,default,,parametric,0,600,26,g052:E005,g052:E005,1,1
+2,140,"mean trend, no filter",,mean,0,600,31,g052:E005,g052:E005,1,1
+2,141,default,,parametric,0,600,26,,,0,0
+2,141,"mean trend, no filter",,mean,0,600,23,,,0,0
+2,142,default,,parametric,0,600,25,g016:E004,g016:E004,1,1
+2,142,"mean trend, no filter",,mean,0,600,28,g016:E004,g016:E004,1,1
+2,143,default,,parametric,0,599,25,,,0,0
+2,143,"mean trend, no filter",,mean,0,599,27,,,0,0
+2,144,default,,parametric,0,600,22,,,0,0
+2,144,"mean trend, no filter",,mean,0,600,25,,,0,0
+2,145,default,,parametric,0,600,27,,g074:E005 g088:E001,0,2
+2,145,"mean trend, no filter",,mean,0,600,23,,,0,0
+2,146,default,,parametric,0,599,27,g087:E001,g087:E001,1,1
+2,146,"mean trend, no filter",,mean,0,599,27,g087:E001,g087:E001,1,1
+2,147,default,,parametric,0,600,29,,,0,0
+2,147,"mean trend, no filter",,mean,0,600,40,g000:E004 g010:E003,g000:E004 g010:E003 g062:E005,2,3
+2,148,default,,parametric,0,600,37,,g054:E002 g066:E001,0,2
+2,148,"mean trend, no filter",,mean,0,600,38,,,0,0
+2,149,default,,parametric,0,598,25,,g081:E001,0,1
+2,149,"mean trend, no filter",,mean,0,598,28,,,0,0
+2,150,default,,parametric,0,600,30,,g082:E003,0,1
+2,150,"mean trend, no filter",,mean,0,600,28,,,0,0
+2,151,default,,parametric,0,600,40,,g069:E005,0,1
+2,151,"mean trend, no filter",,mean,0,600,40,,,0,0
+2,152,default,,parametric,0,600,27,,,0,0
+2,152,"mean trend, no filter",,mean,0,600,26,,,0,0
+2,153,default,,parametric,0,600,22,,,0,0
+2,153,"mean trend, no filter",,mean,0,600,26,,,0,0
+2,154,default,,parametric,0,600,34,g085:E004,g085:E004 g085:E006,1,1
+2,154,"mean trend, no filter",,mean,0,600,32,g085:E004,g085:E004,1,1
+2,155,default,,parametric,0,600,43,g042:E004 g097:E003,g028:E001 g042:E004 g097:E003,2,3
+2,155,"mean trend, no filter",,mean,0,600,62,g003:E003 g006:E001 g028:E001 g039:E005 g042:E004 g044:E005 g094:E006 g097:E003,g000:E002 g003:E003 g006:E001 g007:E005 g020:E001 g021:E002 g028:E001 g039:E005 g042:E004 g044:E005 g094:E006 g097:E003,8,12
+2,156,default,,parametric,0,600,28,g073:E002,g073:E002,1,1
+2,156,"mean trend, no filter",,mean,0,600,27,,,0,0
+2,157,default,,parametric,0,600,32,,,0,0
+2,157,"mean trend, no filter",,mean,0,600,32,,,0,0
+2,158,default,,parametric,0,600,27,g061:E003,g061:E003,1,1
+2,158,"mean trend, no filter",,mean,0,600,24,g061:E003,g061:E003,1,1
+2,159,default,,parametric,0,600,46,g001:E002 g033:E002,g001:E002 g033:E002,2,2
+2,159,"mean trend, no filter",,mean,0,600,45,,g001:E002 g033:E002,0,2
+2,160,default,,parametric,0,600,42,g010:E004 g017:E003 g068:E001 g086:E006,g010:E004 g017:E003 g068:E001 g086:E006,4,4
+2,160,"mean trend, no filter",,mean,0,600,51,g010:E004 g017:E003 g068:E001 g077:E004 g086:E006,g001:E006 g006:E002 g006:E006 g010:E004 g017:E003 g020:E003 g023:E006 g031:E006 g039:E001 g052:E001 g054:E001 g068:E001 g077:E001 g077:E002 g077:E004 g086:E006,5,11
+2,161,default,,parametric,0,600,29,g063:E006 g098:E002,g063:E006 g097:E005 g098:E002,2,3
+2,161,"mean trend, no filter",,mean,0,600,29,g063:E006 g098:E002,g033:E002 g063:E006 g079:E004 g097:E005 g098:E002,2,5
+2,162,default,,parametric,0,600,34,g072:E006,g072:E006,1,1
+2,162,"mean trend, no filter",,mean,0,600,34,g072:E006,g072:E006,1,1
+2,163,default,,parametric,0,600,35,,,0,0
+2,163,"mean trend, no filter",,mean,0,600,48,g008:E005 g054:E002 g056:E002,g008:E005 g054:E002 g056:E002,3,3
+2,164,default,,parametric,0,600,36,,g054:E005,0,1
+2,164,"mean trend, no filter",,mean,0,600,34,,,0,0
+2,165,default,,parametric,0,600,51,g067:E003 g084:E004,g001:E001 g047:E006 g057:E005 g067:E003 g076:E002 g084:E004 g093:E002,2,7
+2,165,"mean trend, no filter",,mean,0,600,49,g001:E001 g047:E006 g049:E003 g067:E003 g084:E004,g001:E001 g047:E006 g049:E003 g057:E005 g067:E003 g084:E004,5,6
+2,166,default,,parametric,0,600,26,,,0,0
+2,166,"mean trend, no filter",,mean,0,600,21,,,0,0
+2,167,default,,parametric,0,600,38,,,0,0
+2,167,"mean trend, no filter",,mean,0,600,36,,,0,0
+2,168,default,,parametric,0,600,36,,g035:E005,0,1
+2,168,"mean trend, no filter",,mean,0,600,33,g035:E005,g035:E005,1,1
+2,169,default,,parametric,0,600,27,,,0,0
+2,169,"mean trend, no filter",,mean,0,600,26,g051:E003,g051:E003,1,1
+2,170,default,,parametric,0,600,39,,g087:E006,0,1
+2,170,"mean trend, no filter",,mean,0,600,58,g045:E001 g073:E006 g087:E006,g045:E001 g073:E006 g087:E006 g090:E005,3,4
+2,171,default,,parametric,0,600,51,g051:E005 g076:E001,g051:E005 g054:E006 g059:E001 g076:E001,2,4
+2,171,"mean trend, no filter",,mean,0,600,48,g051:E005 g076:E001,g051:E005 g054:E006 g059:E001 g076:E001,2,4
+2,172,default,,parametric,0,600,22,,,0,0
+2,172,"mean trend, no filter",,mean,0,600,20,,,0,0
+2,173,default,,parametric,0,600,38,,,0,0
+2,173,"mean trend, no filter",,mean,0,600,40,,g022:E005,0,1
+2,174,default,,parametric,0,600,33,,,0,0
+2,174,"mean trend, no filter",,mean,0,600,32,,,0,0
+2,175,default,,parametric,0,600,30,,,0,0
+2,175,"mean trend, no filter",,mean,0,600,30,,,0,0
+2,176,default,,parametric,0,600,23,,,0,0
+2,176,"mean trend, no filter",,mean,0,600,20,,,0,0
+2,177,default,,parametric,0,600,35,,,0,0
+2,177,"mean trend, no filter",,mean,0,600,33,,,0,0
+2,178,default,,parametric,0,599,44,g034:E002 g040:E001 g040:E004 g087:E006,g034:E002 g040:E001 g040:E004 g087:E006,3,3
+2,178,"mean trend, no filter",,mean,0,599,43,g034:E002 g040:E001 g040:E004 g058:E001 g087:E006,g034:E002 g040:E001 g040:E004 g058:E001 g087:E006,4,4
+2,179,default,,parametric,0,600,20,,,0,0
+2,179,"mean trend, no filter",,mean,0,600,23,g070:E005,g070:E005,1,1
+2,180,default,,parametric,0,600,47,,,0,0
+2,180,"mean trend, no filter",,mean,0,600,44,,,0,0
+2,181,default,,parametric,0,600,28,g043:E001,g043:E001,1,1
+2,181,"mean trend, no filter",,mean,0,600,28,g043:E001,g043:E001,1,1
+2,182,default,,parametric,0,599,21,,,0,0
+2,182,"mean trend, no filter",,mean,0,599,25,,,0,0
+2,183,default,,parametric,0,600,44,g008:E003 g018:E001 g041:E002,g008:E003 g018:E001 g041:E002 g093:E006,2,4
+2,183,"mean trend, no filter",,mean,0,600,43,g008:E003 g018:E001 g041:E002,g008:E003 g018:E001 g041:E002 g049:E004 g093:E006,3,5
+2,184,default,,parametric,0,600,42,,,0,0
+2,184,"mean trend, no filter",,mean,0,600,39,,,0,0
+2,185,default,,parametric,0,600,17,,,0,0
+2,185,"mean trend, no filter",,mean,0,600,19,,,0,0
+2,186,default,,parametric,0,600,44,g059:E001 g078:E002,g059:E001 g078:E002,1,2
+2,186,"mean trend, no filter",,mean,0,600,57,g046:E003 g046:E004 g048:E006 g059:E001 g064:E002 g065:E005 g078:E002 g090:E005,g008:E001 g008:E006 g038:E005 g046:E003 g046:E004 g048:E006 g059:E001 g064:E002 g065:E005 g078:E002 g090:E005,7,9
+2,187,default,,parametric,0,600,20,,,0,0
+2,187,"mean trend, no filter",,mean,0,600,19,,,0,0
+2,188,default,,parametric,0,600,36,,,0,0
+2,188,"mean trend, no filter",,mean,0,600,39,,,0,0
+2,189,default,,parametric,0,600,24,,,0,0
+2,189,"mean trend, no filter",,mean,0,600,27,,,0,0
+2,190,default,,parametric,0,600,35,g035:E005,g035:E005,1,1
+2,190,"mean trend, no filter",,mean,0,600,35,g035:E005,g035:E005,1,1
+2,191,default,,parametric,0,599,36,g056:E003 g097:E002,g056:E003 g097:E002,1,2
+2,191,"mean trend, no filter",,mean,0,599,33,,g056:E003 g097:E002,0,2
+2,192,default,,parametric,0,600,29,,,0,0
+2,192,"mean trend, no filter",,mean,0,600,27,,,0,0
+2,193,default,,parametric,0,600,30,,,0,0
+2,193,"mean trend, no filter",,mean,0,600,29,,,0,0
+2,194,default,,parametric,0,599,34,,,0,0
+2,194,"mean trend, no filter",,mean,0,599,36,,,0,0
+2,195,default,,parametric,0,600,21,g061:E001,g061:E001,1,1
+2,195,"mean trend, no filter",,mean,0,600,23,g061:E001,g061:E001,1,1
+2,196,default,,parametric,0,599,32,,,0,0
+2,196,"mean trend, no filter",,mean,0,599,30,,g039:E004 g068:E001,0,2
+2,197,default,,parametric,0,600,63,g043:E002 g052:E005 g053:E002 g073:E005 g080:E003 g080:E005 g084:E002 g094:E003,g016:E001 g031:E002 g043:E002 g052:E005 g053:E002 g053:E003 g073:E005 g079:E004 g080:E003 g080:E005 g084:E002 g085:E005 g094:E003 g094:E004 g095:E006,7,9
+2,197,"mean trend, no filter",,mean,0,600,62,g052:E005 g074:E002 g094:E003,g034:E005 g043:E002 g052:E005 g053:E002 g073:E005 g074:E002 g080:E003 g080:E005 g083:E001 g094:E003,3,8
+2,198,default,,parametric,0,599,26,,,0,0
+2,198,"mean trend, no filter",,mean,0,599,28,,,0,0
+2,199,default,,parametric,0,600,35,,g050:E002,0,1
+2,199,"mean trend, no filter",,mean,0,600,34,,g011:E006 g050:E002,0,2
+2,200,default,,parametric,0,600,29,,,0,0
+2,200,"mean trend, no filter",,mean,0,600,29,,,0,0
+2,201,default,,parametric,0,600,34,g018:E002 g059:E006,g018:E002 g055:E002 g059:E006,2,3
+2,201,"mean trend, no filter",,mean,0,600,32,g018:E002 g055:E002 g059:E006,g018:E002 g055:E002 g059:E006,3,3
+2,202,default,,parametric,0,600,31,g023:E004,g023:E004,1,1
+2,202,"mean trend, no filter",,mean,0,600,44,g023:E004,g023:E004 g058:E003 g065:E002,1,3
+2,203,default,,parametric,0,600,31,,g015:E005 g078:E006,0,1
+2,203,"mean trend, no filter",,mean,0,600,30,g015:E005 g078:E006,g015:E005 g078:E006,2,2
+2,204,default,,parametric,0,600,37,g079:E004 g086:E003,g032:E004 g079:E004 g086:E002 g086:E003,1,2
+2,204,"mean trend, no filter",,mean,0,600,35,,g079:E004 g086:E003,0,2
+2,205,default,,parametric,0,600,27,,,0,0
+2,205,"mean trend, no filter",,mean,0,600,24,,,0,0
+2,206,default,,parametric,0,600,27,,,0,0
+2,206,"mean trend, no filter",,mean,0,600,27,,,0,0
+2,207,default,,parametric,0,600,23,,g035:E004,0,1
+2,207,"mean trend, no filter",,mean,0,600,23,,,0,0
+2,208,default,,parametric,0,600,30,,g013:E003,0,1
+2,208,"mean trend, no filter",,mean,0,600,26,g013:E003,g013:E003,1,1
+2,209,default,,parametric,0,600,35,,,0,0
+2,209,"mean trend, no filter",,mean,0,600,36,,,0,0
+2,210,default,,parametric,0,600,27,,,0,0
+2,210,"mean trend, no filter",,mean,0,600,26,,,0,0
+2,211,default,,parametric,0,600,30,g022:E006,g022:E006,1,1
+2,211,"mean trend, no filter",,mean,0,600,32,g022:E006,g022:E006,1,1
+2,212,default,,parametric,0,600,19,,,0,0
+2,212,"mean trend, no filter",,mean,0,600,20,,,0,0
+2,213,default,,parametric,0,600,27,,g057:E002,0,1
+2,213,"mean trend, no filter",,mean,0,600,25,,g057:E002,0,1
+2,214,default,,parametric,0,599,26,,,0,0
+2,214,"mean trend, no filter",,mean,0,599,23,,,0,0
+2,215,default,,parametric,0,600,31,g017:E005 g037:E006 g042:E005 g056:E001,g017:E005 g037:E006 g042:E005 g056:E001,4,4
+2,215,"mean trend, no filter",,mean,0,600,29,,g017:E005 g037:E006 g042:E005 g056:E001,0,3
+2,216,default,,parametric,0,600,41,,,0,0
+2,216,"mean trend, no filter",,mean,0,600,40,,,0,0
+2,217,default,,parametric,0,600,29,,,0,0
+2,217,"mean trend, no filter",,mean,0,600,33,,,0,0
+2,218,default,,parametric,0,600,28,g087:E003,g087:E003,1,1
+2,218,"mean trend, no filter",,mean,0,600,27,g087:E003,g087:E003,1,1
+2,219,default,,parametric,0,600,30,,g068:E004,0,1
+2,219,"mean trend, no filter",,mean,0,600,32,g068:E004,g068:E004,1,1
+2,220,default,,parametric,0,600,30,g005:E003,g005:E003,1,1
+2,220,"mean trend, no filter",,mean,0,600,31,g005:E003,g005:E003,1,1
+2,221,default,,parametric,0,599,21,,,0,0
+2,221,"mean trend, no filter",,mean,0,599,30,,,0,0
+2,222,default,,parametric,0,600,32,g043:E005,g043:E005,1,1
+2,222,"mean trend, no filter",,mean,0,600,32,,g043:E005,0,1
+2,223,default,,parametric,0,600,22,g095:E005,g095:E005,1,1
+2,223,"mean trend, no filter",,mean,0,600,18,g095:E005,g095:E005,1,1
+2,224,default,,parametric,0,600,21,,,0,0
+2,224,"mean trend, no filter",,mean,0,600,22,,,0,0
+2,225,default,,parametric,0,600,44,g045:E003,g011:E005 g037:E005 g045:E003 g084:E005,1,4
+2,225,"mean trend, no filter",,mean,0,600,43,g011:E005 g045:E003,g011:E005 g037:E005 g045:E003,2,3
+2,226,default,,parametric,0,600,29,,,0,0
+2,226,"mean trend, no filter",,mean,0,600,23,,,0,0
+2,227,default,,parametric,0,600,15,,,0,0
+2,227,"mean trend, no filter",,mean,0,600,16,,,0,0
+2,228,default,,parametric,0,600,21,,,0,0
+2,228,"mean trend, no filter",,mean,0,600,17,,,0,0
+2,229,default,,parametric,0,600,29,,,0,0
+2,229,"mean trend, no filter",,mean,0,600,31,,,0,0
+2,230,default,,parametric,0,600,22,,,0,0
+2,230,"mean trend, no filter",,mean,0,600,20,,,0,0
+2,231,default,,parametric,0,600,28,g032:E003,g032:E003,1,1
+2,231,"mean trend, no filter",,mean,0,600,30,g032:E003,g032:E003,1,1
+2,232,default,,parametric,0,599,28,g001:E005 g029:E004,g001:E005 g029:E004,2,2
+2,232,"mean trend, no filter",,mean,0,599,28,g001:E005 g029:E004,g001:E005 g029:E004,2,2
+2,233,default,,parametric,0,600,28,g008:E003,g007:E006 g008:E003 g025:E006,1,3
+2,233,"mean trend, no filter",,mean,0,600,25,,g008:E003,0,1
+2,234,default,,parametric,0,600,29,,,0,0
+2,234,"mean trend, no filter",,mean,0,600,29,,,0,0
+2,235,default,,parametric,0,600,34,g023:E002 g044:E005 g054:E004,g023:E002 g044:E005 g054:E004,3,3
+2,235,"mean trend, no filter",,mean,0,600,31,,g023:E002 g044:E005 g054:E004,0,3
+2,236,default,,parametric,0,600,28,,g043:E005,0,1
+2,236,"mean trend, no filter",,mean,0,600,26,,g043:E005,0,1
+2,237,default,,parametric,0,600,24,,g047:E005 g088:E001,0,1
+2,237,"mean trend, no filter",,mean,0,600,20,,g088:E001,0,1
+2,238,default,,parametric,0,600,32,,,0,0
+2,238,"mean trend, no filter",,mean,0,600,34,,,0,0
+2,239,default,,parametric,0,600,32,,,0,0
+2,239,"mean trend, no filter",,mean,0,600,30,,,0,0
+2,240,default,,mean,1,600,34,g040:E001,g040:E001,1,1
+2,240,"mean trend, no filter",,mean,0,600,34,g040:E001,g040:E001,1,1
+2,241,default,,parametric,0,600,53,g030:E006 g046:E002 g060:E005 g089:E004,g014:E001 g030:E006 g046:E002 g060:E005 g062:E005 g089:E004,4,6
+2,241,"mean trend, no filter",,mean,0,600,50,g030:E006 g046:E002 g060:E005 g089:E004,g030:E006 g046:E002 g060:E005 g089:E004,4,4
+2,242,default,,parametric,0,600,34,,,0,0
+2,242,"mean trend, no filter",,mean,0,600,25,,,0,0
+2,243,default,,parametric,0,600,50,g024:E004 g036:E003 g060:E006 g090:E002 g090:E005 g091:E004 g094:E004,g024:E004 g036:E003 g060:E006 g085:E006 g090:E002 g090:E005 g091:E004 g094:E004,6,7
+2,243,"mean trend, no filter",,mean,0,600,48,g024:E004 g036:E003 g060:E006 g090:E002 g091:E004 g094:E004,g024:E004 g036:E003 g060:E006 g085:E006 g090:E002 g090:E005 g091:E004 g094:E004,6,7
+2,244,default,,parametric,0,600,35,,,0,0
+2,244,"mean trend, no filter",,mean,0,600,34,,,0,0
+2,245,default,,parametric,0,600,31,,g096:E006,0,1
+2,245,"mean trend, no filter",,mean,0,600,34,,,0,0
+2,246,default,,parametric,0,600,33,g028:E001,g028:E001 g069:E004,1,2
+2,246,"mean trend, no filter",,mean,0,600,30,,g028:E001 g034:E005 g069:E004,0,3
+2,247,default,,parametric,0,600,28,,g044:E003 g095:E006,0,1
+2,247,"mean trend, no filter",,mean,0,600,27,,,0,0
+2,248,default,,parametric,0,600,36,,,0,0
+2,248,"mean trend, no filter",,mean,0,600,33,,,0,0
+2,249,default,,parametric,0,600,20,,,0,0
+2,249,"mean trend, no filter",,mean,0,600,18,,,0,0
+2,250,default,,parametric,0,600,25,g008:E004 g053:E003 g064:E002,g008:E004 g053:E003 g064:E002,3,3
+2,250,"mean trend, no filter",,mean,0,600,25,g008:E004 g053:E003 g064:E002,g008:E004 g053:E003 g064:E002,3,3
+2,251,default,,parametric,0,600,29,,,0,0
+2,251,"mean trend, no filter",,mean,0,600,30,,,0,0
+2,252,default,,parametric,0,600,37,,,0,0
+2,252,"mean trend, no filter",,mean,0,600,32,,,0,0
+2,253,default,,parametric,0,600,28,,,0,0
+2,253,"mean trend, no filter",,mean,0,600,25,,,0,0
+2,254,default,,parametric,0,600,33,g063:E006,g014:E003 g055:E002 g063:E003 g063:E006,1,1
+2,254,"mean trend, no filter",,mean,0,600,38,g063:E003 g063:E006,g014:E003 g063:E003 g063:E006,1,1
+2,255,default,,parametric,0,600,29,,,0,0
+2,255,"mean trend, no filter",,mean,0,600,28,g079:E006,g079:E006,1,1
+2,256,default,,parametric,0,599,37,,g088:E001,0,1
+2,256,"mean trend, no filter",,mean,0,599,34,,,0,0
+2,257,default,,parametric,0,600,22,,,0,0
+2,257,"mean trend, no filter",,mean,0,600,24,,,0,0
+2,258,default,,parametric,0,599,41,,,0,0
+2,258,"mean trend, no filter",,mean,0,599,56,,,0,0
+2,259,default,,parametric,0,600,31,,,0,0
+2,259,"mean trend, no filter",,mean,0,600,31,,,0,0
+2,260,default,,parametric,0,600,25,,,0,0
+2,260,"mean trend, no filter",,mean,0,600,28,,,0,0
+2,261,default,,parametric,0,600,23,,g051:E006,0,1
+2,261,"mean trend, no filter",,mean,0,600,21,g051:E006,g051:E006,1,1
+2,262,default,,parametric,0,600,53,g020:E006 g036:E002 g049:E003 g066:E005 g093:E003,g020:E006 g031:E004 g036:E002 g047:E003 g049:E003 g066:E005 g093:E003,4,7
+2,262,"mean trend, no filter",,mean,0,600,48,g020:E006 g036:E002,g020:E006 g031:E004 g036:E002 g047:E003 g049:E003 g066:E005 g093:E003,2,7
+2,263,default,,parametric,0,600,26,,,0,0
+2,263,"mean trend, no filter",,mean,0,600,25,,,0,0
+2,264,default,,parametric,0,600,30,,,0,0
+2,264,"mean trend, no filter",,mean,0,600,32,,,0,0
+2,265,default,,parametric,0,599,26,g026:E002,g026:E002 g028:E002,1,2
+2,265,"mean trend, no filter",,mean,0,599,24,g026:E002,g026:E002,1,1
+2,266,default,,parametric,0,600,18,,,0,0
+2,266,"mean trend, no filter",,mean,0,600,19,,,0,0
+2,267,default,,parametric,0,600,30,,g040:E005 g068:E002,0,1
+2,267,"mean trend, no filter",,mean,0,600,29,,g040:E005 g047:E003 g068:E002,0,1
+2,268,default,,parametric,0,600,46,g016:E005,g016:E005 g021:E004,1,2
+2,268,"mean trend, no filter",,mean,0,600,57,g016:E005 g021:E004 g021:E005 g041:E005 g084:E003 g090:E002 g091:E003 g092:E002,g016:E005 g021:E003 g021:E004 g021:E005 g031:E002 g040:E003 g041:E005 g046:E003 g072:E002 g084:E003 g090:E002 g090:E003 g091:E003 g092:E002 g093:E002,5,12
+2,269,default,,parametric,0,600,27,,,0,0
+2,269,"mean trend, no filter",,mean,0,600,26,,,0,0
+2,270,default,,parametric,0,600,25,,,0,0
+2,270,"mean trend, no filter",,mean,0,600,25,,,0,0
+2,271,default,,parametric,0,600,36,g045:E005 g071:E002 g096:E003,g045:E005 g071:E002 g096:E003,3,3
+2,271,"mean trend, no filter",,mean,0,600,39,g045:E005 g071:E002 g096:E003,g034:E001 g045:E005 g071:E002 g096:E003 g096:E006,3,3
+2,272,default,,parametric,0,600,32,g008:E004,g008:E004 g040:E005,1,2
+2,272,"mean trend, no filter",,mean,0,600,39,g008:E004,g008:E004 g040:E005,1,2
+2,273,default,,parametric,0,600,33,,,0,0
+2,273,"mean trend, no filter",,mean,0,600,28,,,0,0
+2,274,default,,parametric,0,599,35,g005:E005 g009:E003 g010:E004,g005:E005 g009:E003 g010:E004,3,3
+2,274,"mean trend, no filter",,mean,0,599,39,g009:E003 g010:E004,g005:E005 g008:E001 g009:E003 g010:E004 g052:E004,2,5
+2,275,default,,parametric,0,600,25,,,0,0
+2,275,"mean trend, no filter",,mean,0,600,23,,,0,0
+2,276,default,,parametric,0,600,33,g009:E003 g081:E004,g009:E003 g081:E004,2,2
+2,276,"mean trend, no filter",,mean,0,600,28,g009:E003 g081:E004,g009:E003 g081:E004,2,2
+2,277,default,,parametric,0,598,25,,,0,0
+2,277,"mean trend, no filter",,mean,0,598,27,g077:E002,g077:E002,1,1
+2,278,default,,parametric,0,600,28,,g001:E002,0,1
+2,278,"mean trend, no filter",,mean,0,600,25,,g001:E002,0,1
+2,279,default,,parametric,0,600,38,,,0,0
+2,279,"mean trend, no filter",,mean,0,600,51,g011:E006 g012:E004 g023:E001 g030:E001 g051:E003 g088:E001,g011:E006 g012:E004 g023:E001 g030:E001 g051:E003 g088:E001 g092:E005,6,7
+2,280,default,,parametric,0,600,25,g006:E005 g018:E002 g018:E004 g018:E006,g006:E005 g018:E002 g018:E004 g018:E006,0,2
+2,280,"mean trend, no filter",,mean,0,600,25,g006:E005 g018:E006 g021:E002,g006:E005 g018:E004 g018:E006 g021:E002,3,3
+2,281,default,,parametric,0,600,18,,,0,0
+2,281,"mean trend, no filter",,mean,0,600,19,,,0,0
+2,282,default,,parametric,0,600,26,g055:E005,g055:E005,1,1
+2,282,"mean trend, no filter",,mean,0,600,23,g055:E005,g055:E005,1,1
+2,283,default,,parametric,0,600,27,,,0,0
+2,283,"mean trend, no filter",,mean,0,600,42,g020:E002 g059:E001 g085:E004,g020:E002 g059:E001 g085:E004 g096:E003,3,4
+2,284,default,,parametric,0,600,34,,,0,0
+2,284,"mean trend, no filter",,mean,0,600,33,,,0,0
+2,285,default,,parametric,0,600,34,,,0,0
+2,285,"mean trend, no filter",,mean,0,600,29,,,0,0
+2,286,default,,parametric,0,600,39,g043:E001 g096:E003,g012:E004 g043:E001 g096:E003,2,3
+2,286,"mean trend, no filter",,mean,0,600,36,g043:E001 g096:E003,g043:E001 g096:E003,2,2
+2,287,default,,parametric,0,600,37,,g007:E003 g080:E004,0,2
+2,287,"mean trend, no filter",,mean,0,600,33,g007:E003 g080:E004,g007:E003 g080:E004,1,2
+2,288,default,,parametric,0,599,29,,g045:E005,0,1
+2,288,"mean trend, no filter",,mean,0,599,28,,,0,0
+2,289,default,,parametric,0,600,32,,,0,0
+2,289,"mean trend, no filter",,mean,0,600,33,,,0,0
+2,290,default,,parametric,0,600,49,g075:E003,g075:E003,1,1
+2,290,"mean trend, no filter",,mean,0,600,43,g075:E003,g075:E003 g099:E004,1,2
+2,291,default,,parametric,0,600,52,g022:E003 g068:E001,g020:E002 g022:E003 g068:E001 g089:E004,2,4
+2,291,"mean trend, no filter",,mean,0,600,59,g007:E002 g020:E002 g022:E003 g068:E001 g089:E004,g007:E002 g013:E003 g018:E006 g020:E002 g022:E003 g059:E003 g066:E003 g068:E001 g068:E005 g089:E004 g089:E005,5,9
+2,292,default,,parametric,0,600,30,,,0,0
+2,292,"mean trend, no filter",,mean,0,600,31,,,0,0
+2,293,default,,parametric,0,600,21,,,0,0
+2,293,"mean trend, no filter",,mean,0,600,22,,,0,0
+2,294,default,,parametric,0,600,30,,,0,0
+2,294,"mean trend, no filter",,mean,0,600,25,,g027:E004,0,1
+2,295,default,,parametric,0,600,41,,,0,0
+2,295,"mean trend, no filter",,mean,0,600,41,,,0,0
+2,296,default,,parametric,0,600,35,,,0,0
+2,296,"mean trend, no filter",,mean,0,600,27,,,0,0
+2,297,default,,parametric,0,600,35,g064:E004,g064:E004,1,1
+2,297,"mean trend, no filter",,mean,0,600,37,g064:E004,g064:E004,1,1
+2,298,default,,parametric,0,599,29,,,0,0
+2,298,"mean trend, no filter",,mean,0,599,28,,,0,0
+2,299,default,,parametric,0,600,33,,,0,0
+2,299,"mean trend, no filter",,mean,0,600,30,,,0,0
+2,300,default,,parametric,0,600,34,g036:E002,g036:E002 g043:E002 g046:E001 g054:E003,1,4
+2,300,"mean trend, no filter",,mean,0,600,51,g036:E002 g041:E004 g042:E003 g042:E005 g043:E002 g046:E001 g054:E003,g036:E002 g041:E004 g042:E003 g042:E005 g043:E002 g046:E001 g054:E003,6,6
+2,301,default,,parametric,0,597,42,,,0,0
+2,301,"mean trend, no filter",,mean,0,597,42,,,0,0
+2,302,default,,parametric,0,600,32,,,0,0
+2,302,"mean trend, no filter",,mean,0,600,28,,,0,0
+2,303,default,,parametric,0,600,33,,,0,0
+2,303,"mean trend, no filter",,mean,0,600,44,g046:E005,g046:E005,1,1
+2,304,default,,parametric,0,600,32,,,0,0
+2,304,"mean trend, no filter",,mean,0,600,31,g038:E006 g077:E002,g038:E006 g077:E002,2,2
+2,305,default,,parametric,0,600,26,,,0,0
+2,305,"mean trend, no filter",,mean,0,600,24,,,0,0
+2,306,default,,parametric,0,599,38,,,0,0
+2,306,"mean trend, no filter",,mean,0,599,35,,,0,0
+2,307,default,,parametric,0,600,31,,,0,0
+2,307,"mean trend, no filter",,mean,0,600,33,,,0,0
+2,308,default,,parametric,0,600,20,,,0,0
+2,308,"mean trend, no filter",,mean,0,600,21,,,0,0
+2,309,default,,parametric,0,600,42,g057:E002,g057:E002,1,1
+2,309,"mean trend, no filter",,mean,0,600,42,,,0,0
+2,310,default,,parametric,0,600,24,g097:E004,g097:E004,1,1
+2,310,"mean trend, no filter",,mean,0,600,24,g097:E004,g097:E004,1,1
+2,311,default,,parametric,0,599,42,,,0,0
+2,311,"mean trend, no filter",,mean,0,599,40,,,0,0
+2,312,default,,parametric,0,600,25,,,0,0
+2,312,"mean trend, no filter",,mean,0,600,30,,,0,0
+2,313,default,,parametric,0,600,29,,,0,0
+2,313,"mean trend, no filter",,mean,0,600,26,,,0,0
+2,314,default,,parametric,0,600,30,,,0,0
+2,314,"mean trend, no filter",,mean,0,600,28,,,0,0
+2,315,default,,parametric,0,600,41,,g038:E003,0,1
+2,315,"mean trend, no filter",,mean,0,600,39,,,0,0
+2,316,default,,parametric,0,600,22,,g086:E002,0,1
+2,316,"mean trend, no filter",,mean,0,600,23,g086:E002,g086:E002,1,1
+2,317,default,,parametric,0,599,41,g024:E004 g095:E003,g024:E004 g095:E003,2,2
+2,317,"mean trend, no filter",,mean,0,599,53,g008:E001 g011:E001 g015:E006 g024:E004 g044:E005 g065:E003 g086:E006 g087:E002 g095:E003,g006:E002 g008:E001 g011:E001 g015:E006 g016:E004 g024:E004 g044:E005 g065:E003 g086:E006 g087:E002 g089:E006 g095:E003,9,12
+2,318,default,,parametric,0,600,39,,,0,0
+2,318,"mean trend, no filter",,mean,0,600,33,,,0,0
+2,319,default,,parametric,0,600,32,,,0,0
+2,319,"mean trend, no filter",,mean,0,600,30,,,0,0
+2,320,default,,parametric,0,600,45,g051:E001,g051:E001 g095:E005,1,2
+2,320,"mean trend, no filter",,mean,0,600,43,g051:E001,g051:E001,1,1
+2,321,default,,parametric,0,600,19,g039:E001,g039:E001,1,1
+2,321,"mean trend, no filter",,mean,0,600,14,,g039:E001,0,1
+2,322,default,,parametric,0,600,28,,g023:E003 g051:E004,0,2
+2,322,"mean trend, no filter",,mean,0,600,32,g023:E003 g051:E004,g023:E003 g051:E004,2,2
+2,323,default,,parametric,0,600,27,,,0,0
+2,323,"mean trend, no filter",,mean,0,600,26,,,0,0
+2,324,default,,parametric,0,600,18,,,0,0
+2,324,"mean trend, no filter",,mean,0,600,18,,,0,0
+2,325,default,,parametric,0,600,30,,,0,0
+2,325,"mean trend, no filter",,mean,0,600,37,,g012:E001 g095:E002,0,2
+2,326,default,,parametric,0,600,35,,,0,0
+2,326,"mean trend, no filter",,mean,0,600,34,,,0,0
+2,327,default,,parametric,0,600,36,,,0,0
+2,327,"mean trend, no filter",,mean,0,600,35,,,0,0
+2,328,default,,parametric,0,600,24,g087:E004,g087:E004,1,1
+2,328,"mean trend, no filter",,mean,0,600,22,g087:E004,g028:E001 g087:E004,1,2
+2,329,default,,parametric,0,600,24,g034:E001 g053:E002,g034:E001 g053:E002,2,2
+2,329,"mean trend, no filter",,mean,0,600,24,g034:E001 g053:E002,g034:E001 g053:E002,2,2
+2,330,default,,parametric,0,600,50,g024:E002 g030:E006 g070:E006,g024:E002 g028:E001 g030:E006 g036:E001 g070:E006,1,5
+2,330,"mean trend, no filter",,mean,0,600,39,,,0,0
+2,331,default,,parametric,0,600,44,g021:E003,g021:E003,1,1
+2,331,"mean trend, no filter",,mean,0,600,40,g021:E003,g021:E003,1,1
+2,332,default,,parametric,0,600,45,g095:E002,g095:E002,1,1
+2,332,"mean trend, no filter",,mean,0,600,48,g095:E002,g095:E002,1,1
+2,333,default,,parametric,0,599,30,,g072:E001,0,1
+2,333,"mean trend, no filter",,mean,0,599,34,,g072:E001,0,1
+2,334,default,,parametric,0,600,31,,g010:E005,0,1
+2,334,"mean trend, no filter",,mean,0,600,36,g068:E003,g068:E003,1,1
+2,335,default,,parametric,0,599,38,,,0,0
+2,335,"mean trend, no filter",,mean,0,599,38,,,0,0
+2,336,default,,parametric,0,600,32,,,0,0
+2,336,"mean trend, no filter",,mean,0,600,36,,,0,0
+2,337,default,,parametric,0,598,24,,,0,0
+2,337,"mean trend, no filter",,mean,0,598,28,,,0,0
+2,338,default,,parametric,0,600,23,g010:E001 g048:E004,g010:E001 g048:E004,2,2
+2,338,"mean trend, no filter",,mean,0,600,22,g048:E004,g048:E004,1,1
+2,339,default,,parametric,0,600,35,g013:E001,g013:E001,1,1
+2,339,"mean trend, no filter",,mean,0,600,35,g013:E001,g013:E001,1,1
+2,340,default,,parametric,0,600,32,,,0,0
+2,340,"mean trend, no filter",,mean,0,600,30,,,0,0
+2,341,default,,parametric,0,600,24,,g026:E006 g031:E001,0,1
+2,341,"mean trend, no filter",,mean,0,600,39,g026:E006 g031:E001 g054:E003 g068:E005 g090:E004,g026:E006 g031:E001 g054:E003 g059:E002 g068:E005 g090:E004,5,6
+2,342,default,,parametric,0,600,32,,,0,0
+2,342,"mean trend, no filter",,mean,0,600,28,,,0,0
+2,343,default,,parametric,0,600,22,,,0,0
+2,343,"mean trend, no filter",,mean,0,600,21,,,0,0
+2,344,default,,parametric,0,600,33,,,0,0
+2,344,"mean trend, no filter",,mean,0,600,37,,g007:E005,0,1
+2,345,default,,parametric,0,600,27,g016:E004 g016:E006 g087:E005,g016:E004 g016:E006 g087:E005,2,2
+2,345,"mean trend, no filter",,mean,0,600,33,g016:E004 g016:E006 g087:E005,g016:E004 g016:E006 g087:E005,2,2
+2,346,default,,parametric,0,600,25,,,0,0
+2,346,"mean trend, no filter",,mean,0,600,24,,,0,0
+2,347,default,,parametric,0,600,29,,,0,0
+2,347,"mean trend, no filter",,mean,0,600,30,,,0,0
+2,348,default,,parametric,0,600,21,,,0,0
+2,348,"mean trend, no filter",,mean,0,600,28,,,0,0
+2,349,default,,parametric,0,600,40,g028:E005,g028:E005,1,1
+2,349,"mean trend, no filter",,mean,0,600,39,g028:E005,g028:E005,1,1
+2,350,default,,parametric,0,600,24,,,0,0
+2,350,"mean trend, no filter",,mean,0,600,28,,,0,0
+2,351,default,,parametric,0,600,30,g098:E006,g098:E006,1,1
+2,351,"mean trend, no filter",,mean,0,600,31,g098:E006,g098:E006,1,1
+2,352,default,,parametric,0,599,24,,,0,0
+2,352,"mean trend, no filter",,mean,0,599,20,,,0,0
+2,353,default,,parametric,0,600,21,g003:E003,g003:E003,1,1
+2,353,"mean trend, no filter",,mean,0,600,22,g003:E003,g003:E003,1,1
+2,354,default,,parametric,0,600,34,g072:E006,g072:E006,1,1
+2,354,"mean trend, no filter",,mean,0,600,34,g072:E006,g072:E006,1,1
+2,355,default,,parametric,0,600,25,,,0,0
+2,355,"mean trend, no filter",,mean,0,600,27,,,0,0
+2,356,default,,parametric,0,600,29,,g016:E004 g033:E002 g047:E003 g055:E002,0,3
+2,356,"mean trend, no filter",,mean,0,600,34,g033:E002,g016:E002 g016:E004 g032:E002 g033:E002 g047:E003 g055:E002,1,4
+2,357,default,,parametric,0,600,33,g029:E005 g083:E002,g029:E005 g083:E002,2,2
+2,357,"mean trend, no filter",,mean,0,600,30,g083:E002,g083:E002,1,1
+2,358,default,,parametric,0,599,46,,,0,0
+2,358,"mean trend, no filter",,mean,0,599,44,,,0,0
+2,359,default,,parametric,0,599,45,,,0,0
+2,359,"mean trend, no filter",,mean,0,599,44,,,0,0
+2,360,default,,parametric,0,600,40,,g016:E002 g099:E005,0,1
+2,360,"mean trend, no filter",,mean,0,600,38,,g009:E001 g016:E002 g099:E005,0,3
+2,361,default,,parametric,0,600,24,,,0,0
+2,361,"mean trend, no filter",,mean,0,600,24,,g085:E003,0,1
+2,362,default,,parametric,0,600,29,,,0,0
+2,362,"mean trend, no filter",,mean,0,600,24,,,0,0
+2,363,default,,parametric,0,600,31,g094:E001,g094:E001,1,1
+2,363,"mean trend, no filter",,mean,0,600,28,,g094:E001,0,1
+2,364,default,,parametric,0,600,19,,,0,0
+2,364,"mean trend, no filter",,mean,0,600,24,,,0,0
+2,365,default,,parametric,0,600,36,,,0,0
+2,365,"mean trend, no filter",,mean,0,600,42,g092:E004,g092:E004,1,1
+2,366,default,,parametric,0,600,31,,g039:E004,0,1
+2,366,"mean trend, no filter",,mean,0,600,31,,,0,0
+2,367,default,,parametric,0,600,28,,,0,0
+2,367,"mean trend, no filter",,mean,0,600,24,,,0,0
+2,368,default,,parametric,0,600,21,g010:E004,g010:E004,1,1
+2,368,"mean trend, no filter",,mean,0,600,19,g010:E004,g010:E004,1,1
+2,369,default,,parametric,0,600,26,,,0,0
+2,369,"mean trend, no filter",,mean,0,600,30,,,0,0
+2,370,default,,parametric,0,600,33,g025:E004 g053:E004 g076:E002,g025:E004 g053:E004 g076:E002,3,3
+2,370,"mean trend, no filter",,mean,0,600,31,,g025:E004 g076:E002,0,2
+2,371,default,,parametric,0,599,27,,g031:E003,0,1
+2,371,"mean trend, no filter",,mean,0,599,27,,g031:E003 g069:E005,0,2
+2,372,default,,parametric,0,600,37,,g031:E006 g081:E003,0,2
+2,372,"mean trend, no filter",,mean,0,600,28,,g031:E006,0,1
+2,373,default,,parametric,0,600,34,,,0,0
+2,373,"mean trend, no filter",,mean,0,600,32,,,0,0
+2,374,default,,parametric,0,600,25,,g006:E002 g040:E003,0,2
+2,374,"mean trend, no filter",,mean,0,600,25,,,0,0
+2,375,default,,parametric,0,600,32,,,0,0
+2,375,"mean trend, no filter",,mean,0,600,30,,,0,0
+2,376,default,,parametric,0,600,38,g009:E001 g049:E003 g060:E005,g009:E001 g049:E003 g060:E005 g074:E003 g090:E003,3,5
+2,376,"mean trend, no filter",,mean,0,600,37,g009:E001 g049:E003 g060:E005 g090:E003,g009:E001 g049:E003 g060:E005 g074:E003 g090:E003,4,5
+2,377,default,,parametric,0,600,43,,,0,0
+2,377,"mean trend, no filter",,mean,0,600,42,,,0,0
+2,378,default,,parametric,0,599,28,g079:E004 g079:E005,g079:E004 g079:E005 g086:E006,1,2
+2,378,"mean trend, no filter",,mean,0,599,25,g079:E004 g079:E005,g079:E004 g079:E005 g086:E006,1,1
+2,379,default,,parametric,0,599,24,g009:E002,g009:E002 g076:E005,1,2
+2,379,"mean trend, no filter",,mean,0,599,28,g009:E002,g009:E002,1,1
+2,380,default,,parametric,0,600,32,,,0,0
+2,380,"mean trend, no filter",,mean,0,600,32,,g004:E004 g011:E003 g070:E003,0,1
+2,381,default,,parametric,0,600,26,,,0,0
+2,381,"mean trend, no filter",,mean,0,600,26,,,0,0
+2,382,default,,parametric,0,600,23,,,0,0
+2,382,"mean trend, no filter",,mean,0,600,25,,,0,0
+2,383,default,,parametric,0,600,29,,g047:E004,0,1
+2,383,"mean trend, no filter",,mean,0,600,31,,g047:E004,0,1
+2,384,default,,parametric,0,600,30,,,0,0
+2,384,"mean trend, no filter",,mean,0,600,28,,,0,0
+2,385,default,,parametric,0,600,16,,,0,0
+2,385,"mean trend, no filter",,mean,0,600,15,,,0,0
+2,386,default,,parametric,0,599,24,,g097:E005,0,1
+2,386,"mean trend, no filter",,mean,0,599,26,,g067:E002 g097:E005,0,1
+2,387,default,,parametric,0,600,33,,,0,0
+2,387,"mean trend, no filter",,mean,0,600,29,,,0,0
+2,388,default,,parametric,0,600,15,,,0,0
+2,388,"mean trend, no filter",,mean,0,600,13,,,0,0
+2,389,default,,parametric,0,600,21,,,0,0
+2,389,"mean trend, no filter",,mean,0,600,20,,,0,0
+2,390,default,,parametric,0,600,30,,,0,0
+2,390,"mean trend, no filter",,mean,0,600,31,,,0,0
+2,391,default,,parametric,0,600,25,,,0,0
+2,391,"mean trend, no filter",,mean,0,600,25,,,0,0
+2,392,default,,parametric,0,600,43,g015:E006 g076:E001,g015:E006 g076:E001,2,2
+2,392,"mean trend, no filter",,mean,0,600,41,g015:E006 g076:E001,g015:E006 g076:E001,2,2
+2,393,default,,parametric,0,599,28,,,0,0
+2,393,"mean trend, no filter",,mean,0,599,32,,g064:E001,0,1
+2,394,default,,parametric,0,600,41,g028:E004,g028:E004 g039:E002 g039:E006,1,2
+2,394,"mean trend, no filter",,mean,0,600,39,,g028:E004 g053:E004,0,2
+2,395,default,,parametric,0,600,32,,g007:E004 g041:E006,0,2
+2,395,"mean trend, no filter",,mean,0,600,27,g007:E004 g041:E006,g007:E004 g041:E006,1,2
+2,396,default,,parametric,0,600,17,,,0,0
+2,396,"mean trend, no filter",,mean,0,600,13,,,0,0
+2,397,default,,parametric,0,600,36,,,0,0
+2,397,"mean trend, no filter",,mean,0,600,36,,,0,0
+2,398,default,,parametric,0,600,33,,,0,0
+2,398,"mean trend, no filter",,mean,0,600,33,,,0,0
+2,399,default,,parametric,0,600,26,,,0,0
+2,399,"mean trend, no filter",,mean,0,600,30,,,0,0
+2,400,default,,parametric,0,600,21,,,0,0
+2,400,"mean trend, no filter",,mean,0,600,23,,g030:E002,0,1
+2,401,default,,parametric,0,600,22,,,0,0
+2,401,"mean trend, no filter",,mean,0,600,23,,,0,0
+2,402,default,,parametric,0,600,27,,,0,0
+2,402,"mean trend, no filter",,mean,0,600,24,,,0,0
+2,403,default,,parametric,0,600,25,,,0,0
+2,403,"mean trend, no filter",,mean,0,600,27,,,0,0
+2,404,default,,parametric,0,600,58,g009:E003 g055:E002 g079:E005 g098:E006,g009:E003 g015:E002 g017:E003 g055:E002 g062:E002 g079:E005 g087:E004 g098:E006,3,8
+2,404,"mean trend, no filter",,mean,0,600,58,g055:E002 g098:E006,g009:E003 g015:E002 g017:E003 g055:E002 g062:E002 g079:E005 g087:E004 g098:E006,2,8
+2,405,default,,parametric,0,600,38,g011:E005 g031:E002,g011:E005 g031:E002,2,2
+2,405,"mean trend, no filter",,mean,0,600,32,g011:E005 g031:E002,g011:E005 g031:E002,2,2
+2,406,default,,parametric,0,600,31,,,0,0
+2,406,"mean trend, no filter",,mean,0,600,32,,g068:E004,0,1
+2,407,default,,parametric,0,600,35,,g073:E006,0,1
+2,407,"mean trend, no filter",,mean,0,600,34,,,0,0
+2,408,default,,parametric,0,600,35,g062:E002,g062:E002,1,1
+2,408,"mean trend, no filter",,mean,0,600,33,g062:E002,g062:E002,1,1
+2,409,default,,parametric,0,600,21,,,0,0
+2,409,"mean trend, no filter",,mean,0,600,23,,,0,0
+2,410,default,,parametric,0,600,52,,,0,0
+2,410,"mean trend, no filter",,mean,0,600,46,,,0,0
+2,411,default,,parametric,0,600,23,,,0,0
+2,411,"mean trend, no filter",,mean,0,600,27,,,0,0
+2,412,default,,parametric,0,600,32,,g057:E005 g079:E002,0,2
+2,412,"mean trend, no filter",,mean,0,600,30,,g057:E005 g062:E005,0,2
+2,413,default,,parametric,0,600,56,g015:E003 g040:E005 g075:E004 g089:E005 g095:E002,g015:E003 g040:E005 g051:E002 g075:E004 g089:E005 g095:E002,3,6
+2,413,"mean trend, no filter",,mean,0,600,52,g015:E003 g040:E005 g051:E002 g075:E004 g089:E005 g095:E002,g015:E003 g040:E005 g051:E002 g075:E004 g089:E005 g095:E002,1,6
+2,414,default,,parametric,0,600,40,,g068:E001 g095:E006,0,1
+2,414,"mean trend, no filter",,mean,0,600,38,g095:E006,g068:E001 g095:E006,1,2
+2,415,default,,parametric,0,600,25,,,0,0
+2,415,"mean trend, no filter",,mean,0,600,23,,,0,0
+2,416,default,,parametric,0,600,25,g039:E005,g039:E005,1,1
+2,416,"mean trend, no filter",,mean,0,600,20,g039:E005,g039:E005,1,1
+2,417,default,,parametric,0,600,32,,g049:E002 g070:E002 g070:E005,0,0
+2,417,"mean trend, no filter",,mean,0,600,29,,g070:E002 g070:E005,0,0
+2,418,default,,parametric,0,600,31,,,0,0
+2,418,"mean trend, no filter",,mean,0,600,26,,,0,0
+2,419,default,,parametric,0,600,26,,,0,0
+2,419,"mean trend, no filter",,mean,0,600,29,,,0,0
+2,420,default,,parametric,0,600,33,,,0,0
+2,420,"mean trend, no filter",,mean,0,600,34,,,0,0
+2,421,default,,parametric,0,600,24,,,0,0
+2,421,"mean trend, no filter",,mean,0,600,28,,,0,0
+2,422,default,,parametric,0,600,36,,,0,0
+2,422,"mean trend, no filter",,mean,0,600,36,,,0,0
+2,423,default,,parametric,0,600,35,,,0,0
+2,423,"mean trend, no filter",,mean,0,600,30,,,0,0
+2,424,default,,parametric,0,600,23,g071:E001,g071:E001,1,1
+2,424,"mean trend, no filter",,mean,0,600,24,,g071:E001,0,1
+2,425,default,,parametric,0,600,31,g023:E006 g086:E004,g023:E006 g086:E004 g089:E003 g089:E004,2,3
+2,425,"mean trend, no filter",,mean,0,600,42,g019:E006 g023:E006 g077:E005 g086:E004 g089:E003 g089:E004,g019:E006 g023:E006 g077:E005 g078:E003 g086:E004 g089:E003 g089:E004,5,5
+2,426,default,,parametric,0,600,25,g063:E004,g063:E004,1,1
+2,426,"mean trend, no filter",,mean,0,600,26,g063:E004,g063:E004,1,1
+2,427,default,,parametric,0,600,27,g084:E003 g084:E005,g084:E003 g084:E005,1,1
+2,427,"mean trend, no filter",,mean,0,600,29,g084:E003 g084:E005,g084:E003 g084:E005,1,1
+2,428,default,,parametric,0,600,22,,,0,0
+2,428,"mean trend, no filter",,mean,0,600,20,,,0,0
+2,429,default,,parametric,0,600,28,,,0,0
+2,429,"mean trend, no filter",,mean,0,600,31,,,0,0
+2,430,default,,parametric,0,600,23,,,0,0
+2,430,"mean trend, no filter",,mean,0,600,26,,,0,0
+2,431,default,,parametric,0,600,51,g025:E001 g038:E003 g056:E005 g076:E001,g025:E001 g025:E002 g038:E003 g056:E005 g076:E001,3,4
+2,431,"mean trend, no filter",,mean,0,600,44,g025:E001 g038:E003 g056:E005 g076:E001,g025:E001 g038:E003 g056:E005 g076:E001,3,4
+2,432,default,,parametric,0,600,38,,,0,0
+2,432,"mean trend, no filter",,mean,0,600,40,,,0,0
+2,433,default,,parametric,0,600,20,g058:E004,g058:E004,1,1
+2,433,"mean trend, no filter",,mean,0,600,21,g058:E004,g058:E004,1,1
+2,434,default,,parametric,0,600,25,,,0,0
+2,434,"mean trend, no filter",,mean,0,600,23,,,0,0
+2,435,default,,parametric,0,600,31,,g064:E002,0,1
+2,435,"mean trend, no filter",,mean,0,600,31,,,0,0
+2,436,default,,parametric,0,600,22,g093:E006,g093:E006,1,1
+2,436,"mean trend, no filter",,mean,0,600,25,g093:E006,g093:E006,1,1
+2,437,default,,parametric,0,600,26,,,0,0
+2,437,"mean trend, no filter",,mean,0,600,26,,,0,0
+2,438,default,,parametric,0,600,22,,g083:E003,0,1
+2,438,"mean trend, no filter",,mean,0,600,23,g083:E003,g065:E002 g083:E003,1,2
+2,439,default,,parametric,0,600,30,g006:E002 g097:E004 g097:E006,g006:E002 g028:E005 g086:E003 g086:E005 g097:E004 g097:E006,2,4
+2,439,"mean trend, no filter",,mean,0,600,31,g006:E002,g006:E002 g097:E004 g097:E006,1,2
+2,440,default,,parametric,0,600,30,,,0,0
+2,440,"mean trend, no filter",,mean,0,600,36,,,0,0
+2,441,default,,parametric,0,600,25,,g021:E001 g021:E004 g098:E002 g099:E003,0,1
+2,441,"mean trend, no filter",,mean,0,600,29,,g021:E001 g021:E004 g098:E002,0,1
+2,442,default,,parametric,0,600,29,,,0,0
+2,442,"mean trend, no filter",,mean,0,600,24,,,0,0
+2,443,default,,parametric,0,600,29,,,0,0
+2,443,"mean trend, no filter",,mean,0,600,28,,,0,0
+2,444,default,,parametric,0,600,26,,,0,0
+2,444,"mean trend, no filter",,mean,0,600,25,,,0,0
+2,445,default,,parametric,0,600,28,,g096:E003,0,1
+2,445,"mean trend, no filter",,mean,0,600,29,,,0,0
+2,446,default,,parametric,0,600,31,,,0,0
+2,446,"mean trend, no filter",,mean,0,600,30,,,0,0
+2,447,default,,parametric,0,600,26,,,0,0
+2,447,"mean trend, no filter",,mean,0,600,25,,,0,0
+2,448,default,,parametric,0,600,35,,,0,0
+2,448,"mean trend, no filter",,mean,0,600,30,,g035:E002,0,1
+2,449,default,,parametric,0,599,37,,,0,0
+2,449,"mean trend, no filter",,mean,0,599,30,,,0,0
+2,450,default,,parametric,0,600,27,g018:E004 g029:E003 g064:E001,g018:E004 g029:E003 g064:E001,3,3
+2,450,"mean trend, no filter",,mean,0,600,23,g018:E004 g029:E003 g064:E001,g018:E004 g022:E005 g029:E003 g064:E001,3,4
+2,451,default,,parametric,0,600,30,,,0,0
+2,451,"mean trend, no filter",,mean,0,600,33,,,0,0
+2,452,default,,parametric,0,599,46,,,0,0
+2,452,"mean trend, no filter",,mean,0,599,42,,,0,0
+2,453,default,,parametric,0,600,22,g023:E004,g023:E004,1,1
+2,453,"mean trend, no filter",,mean,0,600,25,,,0,0
+2,454,default,,parametric,0,600,38,,,0,0
+2,454,"mean trend, no filter",,mean,0,600,37,,,0,0
+2,455,default,,parametric,0,600,34,g072:E005 g082:E006,g072:E005 g082:E006,2,2
+2,455,"mean trend, no filter",,mean,0,600,52,g050:E006 g072:E005 g082:E003 g082:E006,g050:E006 g072:E005 g082:E003 g082:E006 g099:E002,3,3
+2,456,default,,parametric,0,600,20,,,0,0
+2,456,"mean trend, no filter",,mean,0,600,20,,,0,0
+2,457,default,,parametric,0,600,26,,,0,0
+2,457,"mean trend, no filter",,mean,0,600,19,,,0,0
+2,458,default,,parametric,0,600,21,,,0,0
+2,458,"mean trend, no filter",,mean,0,600,21,,,0,0
+2,459,default,,parametric,0,600,20,,,0,0
+2,459,"mean trend, no filter",,mean,0,600,20,,,0,0
+2,460,default,,parametric,0,600,29,g092:E002,g092:E002,1,1
+2,460,"mean trend, no filter",,mean,0,600,27,g092:E002,g092:E002,1,1
+2,461,default,,parametric,0,600,29,g032:E002 g048:E002,g032:E002 g048:E002,2,2
+2,461,"mean trend, no filter",,mean,0,600,32,g032:E002,g032:E002 g048:E002,1,2
+2,462,default,,parametric,0,599,20,,,0,0
+2,462,"mean trend, no filter",,mean,0,599,22,,,0,0
+2,463,default,,parametric,0,600,35,g055:E005 g055:E006,g002:E004 g055:E004 g055:E005 g055:E006,1,1
+2,463,"mean trend, no filter",,mean,0,600,32,g055:E005 g055:E006,g055:E005 g055:E006,1,1
+2,464,default,,parametric,0,600,34,,,0,0
+2,464,"mean trend, no filter",,mean,0,600,35,,,0,0
+2,465,default,,parametric,0,600,19,,,0,0
+2,465,"mean trend, no filter",,mean,0,600,21,,,0,0
+2,466,default,,parametric,0,600,26,,,0,0
+2,466,"mean trend, no filter",,mean,0,600,31,,,0,0
+2,467,default,,parametric,0,600,30,g081:E003,g081:E003,1,1
+2,467,"mean trend, no filter",,mean,0,600,30,g081:E003,g081:E003,1,1
+2,468,default,,parametric,0,600,50,,g018:E001 g018:E002,0,0
+2,468,"mean trend, no filter",,mean,0,600,47,,,0,0
+2,469,default,,parametric,0,600,34,,g070:E003,0,1
+2,469,"mean trend, no filter",,mean,0,600,31,,,0,0
+2,470,default,,parametric,0,600,27,,,0,0
+2,470,"mean trend, no filter",,mean,0,600,28,,,0,0
+2,471,default,,parametric,0,599,23,,,0,0
+2,471,"mean trend, no filter",,mean,0,599,22,,,0,0
+2,472,default,,parametric,0,600,36,,,0,0
+2,472,"mean trend, no filter",,mean,0,600,38,,,0,0
+2,473,default,,parametric,0,600,33,,,0,0
+2,473,"mean trend, no filter",,mean,0,600,29,,,0,0
+2,474,default,,mean,1,600,22,,,0,0
+2,474,"mean trend, no filter",,mean,0,600,22,,,0,0
+2,475,default,,parametric,0,600,20,,,0,0
+2,475,"mean trend, no filter",,mean,0,600,24,,g031:E004,0,1
+2,476,default,,parametric,0,600,26,g036:E004,g036:E004,1,1
+2,476,"mean trend, no filter",,mean,0,600,30,g036:E004,g036:E004,1,1
+2,477,default,,parametric,0,600,34,,,0,0
+2,477,"mean trend, no filter",,mean,0,600,34,,,0,0
+2,478,default,,parametric,0,600,25,g089:E003 g089:E005,g032:E005 g089:E003 g089:E005,1,1
+2,478,"mean trend, no filter",,mean,0,600,22,,g089:E003 g089:E005,0,1
+2,479,default,,parametric,0,600,34,,g006:E006 g009:E006,0,1
+2,479,"mean trend, no filter",,mean,0,600,32,,g006:E006 g009:E006,0,1
+2,480,default,,parametric,0,600,33,,,0,0
+2,480,"mean trend, no filter",,mean,0,600,34,,,0,0
+2,481,default,,parametric,0,599,22,,,0,0
+2,481,"mean trend, no filter",,mean,0,599,21,,,0,0
+2,482,default,,parametric,0,600,33,,g029:E005 g041:E002,0,2
+2,482,"mean trend, no filter",,mean,0,600,31,,,0,0
+2,483,default,,parametric,0,600,26,g076:E004,g076:E004,1,1
+2,483,"mean trend, no filter",,mean,0,600,24,g076:E004,g076:E004,1,1
+2,484,default,,parametric,0,600,30,,,0,0
+2,484,"mean trend, no filter",,mean,0,600,28,,,0,0
+2,485,default,,parametric,0,600,28,,,0,0
+2,485,"mean trend, no filter",,mean,0,600,32,,,0,0
+2,486,default,,parametric,0,600,33,,,0,0
+2,486,"mean trend, no filter",,mean,0,600,29,,,0,0
+2,487,default,,parametric,0,600,34,,g006:E002,0,1
+2,487,"mean trend, no filter",,mean,0,600,30,g006:E002,g006:E002 g017:E005 g040:E001,1,3
+2,488,default,,parametric,0,598,39,g026:E004 g096:E002,g026:E004 g034:E004 g096:E002,2,3
+2,488,"mean trend, no filter",,mean,0,598,33,g026:E004 g096:E002,g026:E004 g096:E002,2,2
+2,489,default,,parametric,0,600,36,,,0,0
+2,489,"mean trend, no filter",,mean,0,600,38,,,0,0
+2,490,default,,parametric,0,599,48,,,0,0
+2,490,"mean trend, no filter",,mean,0,599,46,,,0,0
+2,491,default,,parametric,0,600,36,g032:E002,g032:E002,1,1
+2,491,"mean trend, no filter",,mean,0,600,35,g032:E002,g032:E002,1,1
+2,492,default,,parametric,0,600,34,,,0,0
+2,492,"mean trend, no filter",,mean,0,600,34,,,0,0
+2,493,default,,parametric,0,600,34,,,0,0
+2,493,"mean trend, no filter",,mean,0,600,35,,,0,0
+2,494,default,,parametric,0,600,45,g061:E003,g061:E003,1,1
+2,494,"mean trend, no filter",,mean,0,600,46,g033:E002 g061:E003,g033:E002 g061:E003,2,2
+2,495,default,,parametric,0,600,13,,,0,0
+2,495,"mean trend, no filter",,mean,0,600,11,,,0,0
+2,496,default,,parametric,0,600,34,,,0,0
+2,496,"mean trend, no filter",,mean,0,600,46,g055:E001 g061:E001,g055:E001 g061:E001 g083:E003,2,3
+2,497,default,,parametric,0,600,34,,,0,0
+2,497,"mean trend, no filter",,mean,0,600,34,,,0,0
+2,498,default,,parametric,0,600,25,g075:E005,g075:E005,1,1
+2,498,"mean trend, no filter",,mean,0,600,23,g075:E005,g075:E005,1,1
+2,499,default,,parametric,0,600,45,,,0,0
+2,499,"mean trend, no filter",,mean,0,600,41,,,0,0
+2,500,default,,parametric,0,600,27,,,0,0
+2,500,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,1,default,,parametric,0,600,37,,g009:E003 g026:E002 g037:E005 g061:E002 g062:E004,0,4
+3,1,"mean trend, no filter",,mean,0,600,35,,,0,0
+3,2,default,,parametric,0,600,37,,,0,0
+3,2,"mean trend, no filter",,mean,0,600,36,,,0,0
+3,3,default,,parametric,0,600,36,,g018:E002,0,1
+3,3,"mean trend, no filter",,mean,0,600,32,,,0,0
+3,4,default,,parametric,0,600,33,,,0,0
+3,4,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,5,default,,parametric,0,600,31,g083:E001,g083:E001,1,1
+3,5,"mean trend, no filter",,mean,0,600,21,g083:E001,g083:E001,1,1
+3,6,default,,parametric,0,600,20,,,0,0
+3,6,"mean trend, no filter",,mean,0,600,19,,,0,0
+3,7,default,,parametric,0,600,37,g024:E003,g024:E003 g069:E002,1,2
+3,7,"mean trend, no filter",,mean,0,600,38,g024:E003 g069:E002,g024:E003 g069:E002,2,2
+3,8,default,,parametric,0,600,33,g083:E004,g054:E003 g083:E004,1,2
+3,8,"mean trend, no filter",,mean,0,600,35,g083:E004,g083:E004,1,1
+3,9,default,,parametric,0,600,38,,,0,0
+3,9,"mean trend, no filter",,mean,0,600,36,,,0,0
+3,10,default,,parametric,0,600,33,g064:E002,g064:E002,1,1
+3,10,"mean trend, no filter",,mean,0,600,28,g064:E002,g064:E002,1,1
+3,11,default,,parametric,0,600,24,,,0,0
+3,11,"mean trend, no filter",,mean,0,600,21,,,0,0
+3,12,default,,parametric,0,600,30,,,0,0
+3,12,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,13,default,,parametric,0,600,40,,,0,0
+3,13,"mean trend, no filter",,mean,0,600,35,,,0,0
+3,14,default,,parametric,0,600,18,,,0,0
+3,14,"mean trend, no filter",,mean,0,600,21,,,0,0
+3,15,default,,parametric,0,600,38,g053:E001,g053:E001,1,1
+3,15,"mean trend, no filter",,mean,0,600,35,,,0,0
+3,16,default,,parametric,0,600,37,g003:E005,g003:E005,1,1
+3,16,"mean trend, no filter",,mean,0,600,35,g003:E005,g003:E005,1,1
+3,17,default,,parametric,0,600,39,,,0,0
+3,17,"mean trend, no filter",,mean,0,600,36,,,0,0
+3,18,default,,parametric,0,600,27,,,0,0
+3,18,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,19,default,,parametric,0,600,38,,g053:E001 g056:E004 g065:E002,0,2
+3,19,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,20,default,,parametric,0,600,31,,,0,0
+3,20,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,21,default,,parametric,0,600,31,,,0,0
+3,21,"mean trend, no filter",,mean,0,600,31,,,0,0
+3,22,default,,parametric,0,599,25,g089:E005,g089:E005,1,1
+3,22,"mean trend, no filter",,mean,0,599,26,g089:E005,g089:E005,1,1
+3,23,default,,parametric,0,600,28,,,0,0
+3,23,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,24,default,,parametric,0,600,42,g021:E001,g021:E001 g041:E006,1,2
+3,24,"mean trend, no filter",,mean,0,600,40,g021:E001,g021:E001 g041:E006,1,2
+3,25,default,,parametric,0,600,41,,g015:E002 g015:E003 g024:E006 g026:E006 g095:E006,0,3
+3,25,"mean trend, no filter",,mean,0,600,43,,g015:E002 g015:E003 g024:E006 g026:E006 g095:E006,0,3
+3,26,default,,parametric,0,600,21,g036:E003,g036:E003,1,1
+3,26,"mean trend, no filter",,mean,0,600,16,g036:E003,g036:E003,1,1
+3,27,default,,parametric,0,600,26,,,0,0
+3,27,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,28,default,,parametric,0,600,25,g057:E006,g057:E006,1,1
+3,28,"mean trend, no filter",,mean,0,600,20,g057:E006,g057:E006,1,1
+3,29,default,,parametric,0,599,32,,,0,0
+3,29,"mean trend, no filter",,mean,0,599,34,,,0,0
+3,30,default,,parametric,0,599,36,,,0,0
+3,30,"mean trend, no filter",,mean,0,599,29,,,0,0
+3,31,default,,parametric,0,600,19,g080:E005,g080:E005,1,1
+3,31,"mean trend, no filter",,mean,0,600,22,,g080:E005,0,1
+3,32,default,,parametric,0,600,41,g007:E004 g043:E004,g001:E001 g007:E004 g043:E004,1,3
+3,32,"mean trend, no filter",,mean,0,600,34,,,0,0
+3,33,default,,parametric,0,600,36,,,0,0
+3,33,"mean trend, no filter",,mean,0,600,34,,,0,0
+3,34,default,,parametric,0,600,29,,,0,0
+3,34,"mean trend, no filter",,mean,0,600,21,,,0,0
+3,35,default,,parametric,0,600,37,,,0,0
+3,35,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,36,default,,parametric,0,600,33,g077:E002,g077:E002,1,1
+3,36,"mean trend, no filter",,mean,0,600,33,,g077:E002,0,1
+3,37,default,,parametric,0,600,40,g000:E002 g032:E004 g044:E006 g055:E006 g075:E001 g093:E006,g000:E002 g032:E004 g044:E006 g055:E006 g075:E001 g093:E006,6,6
+3,37,"mean trend, no filter",,mean,0,600,35,g000:E002 g032:E004 g044:E006 g075:E001 g093:E006,g000:E002 g032:E004 g044:E006 g055:E006 g075:E001 g093:E006,5,6
+3,38,default,,parametric,0,600,39,,,0,0
+3,38,"mean trend, no filter",,mean,0,600,39,,,0,0
+3,39,default,,parametric,0,600,31,g086:E005,g086:E002 g086:E005,1,1
+3,39,"mean trend, no filter",,mean,0,600,25,g086:E005,g086:E005,1,1
+3,40,default,,parametric,0,600,33,,,0,0
+3,40,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,41,default,,parametric,0,600,38,g014:E005 g048:E004 g088:E002,g014:E005 g023:E006 g028:E004 g048:E004 g088:E002,3,5
+3,41,"mean trend, no filter",,mean,0,600,37,g014:E005 g048:E004 g088:E002,g014:E005 g023:E006 g048:E004 g088:E002,2,4
+3,42,default,,parametric,0,600,39,,,0,0
+3,42,"mean trend, no filter",,mean,0,600,37,,,0,0
+3,43,default,,parametric,0,600,26,,,0,0
+3,43,"mean trend, no filter",,mean,0,600,26,,,0,0
+3,44,default,,parametric,0,600,32,,,0,0
+3,44,"mean trend, no filter",,mean,0,600,30,,g029:E005,0,1
+3,45,default,,parametric,0,600,35,,,0,0
+3,45,"mean trend, no filter",,mean,0,600,37,,,0,0
+3,46,default,,parametric,0,600,37,,,0,0
+3,46,"mean trend, no filter",,mean,0,600,34,,,0,0
+3,47,default,,parametric,0,600,25,,,0,0
+3,47,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,48,default,,parametric,0,600,39,,g058:E001,0,1
+3,48,"mean trend, no filter",,mean,0,600,38,,g058:E001,0,1
+3,49,default,,parametric,0,600,37,,,0,0
+3,49,"mean trend, no filter",,mean,0,600,34,,,0,0
+3,50,default,,parametric,0,600,23,,,0,0
+3,50,"mean trend, no filter",,mean,0,600,20,,,0,0
+3,51,default,,parametric,0,600,24,g011:E004,g011:E004,1,1
+3,51,"mean trend, no filter",,mean,0,600,22,,g011:E004,0,1
+3,52,default,,parametric,0,600,31,g053:E005,g053:E005,1,1
+3,52,"mean trend, no filter",,mean,0,600,29,g053:E005,g053:E005,1,1
+3,53,default,,parametric,0,600,34,,,0,0
+3,53,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,54,default,,parametric,0,600,38,,,0,0
+3,54,"mean trend, no filter",,mean,0,600,37,,,0,0
+3,55,default,,parametric,0,600,32,,,0,0
+3,55,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,56,default,,parametric,0,600,27,,,0,0
+3,56,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,57,default,,parametric,0,600,28,,g064:E004,0,1
+3,57,"mean trend, no filter",,mean,0,600,21,,,0,0
+3,58,default,,parametric,0,600,30,g010:E004 g089:E004 g093:E002,g010:E004 g089:E004 g093:E002,3,3
+3,58,"mean trend, no filter",,mean,0,600,30,g010:E004 g089:E004 g093:E002,g010:E004 g089:E004 g093:E002,3,3
+3,59,default,,parametric,0,600,28,,,0,0
+3,59,"mean trend, no filter",,mean,0,600,26,,,0,0
+3,60,default,,parametric,0,600,36,,,0,0
+3,60,"mean trend, no filter",,mean,0,600,36,,,0,0
+3,61,default,,parametric,0,600,28,,,0,0
+3,61,"mean trend, no filter",,mean,0,600,20,,,0,0
+3,62,default,,parametric,0,599,17,,,0,0
+3,62,"mean trend, no filter",,mean,0,599,17,,,0,0
+3,63,default,,parametric,0,600,30,,,0,0
+3,63,"mean trend, no filter",,mean,0,600,28,,,0,0
+3,64,default,,parametric,0,600,28,,,0,0
+3,64,"mean trend, no filter",,mean,0,600,26,,g030:E005,0,1
+3,65,default,,parametric,0,600,37,,,0,0
+3,65,"mean trend, no filter",,mean,0,600,38,,,0,0
+3,66,default,,parametric,0,600,29,g031:E001,g031:E001,1,1
+3,66,"mean trend, no filter",,mean,0,600,25,,g031:E001,0,1
+3,67,default,,parametric,0,599,36,,,0,0
+3,67,"mean trend, no filter",,mean,0,599,37,,,0,0
+3,68,default,,parametric,0,600,29,,,0,0
+3,68,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,69,default,,parametric,0,600,28,g097:E003,g097:E003,1,1
+3,69,"mean trend, no filter",,mean,0,600,29,g097:E003,g097:E003,1,1
+3,70,default,,parametric,0,600,37,g054:E006,g054:E006,1,1
+3,70,"mean trend, no filter",,mean,0,600,37,,g054:E006,0,1
+3,71,default,,parametric,0,600,35,,g046:E003,0,1
+3,71,"mean trend, no filter",,mean,0,600,35,,,0,0
+3,72,default,,parametric,0,600,38,,g030:E003 g097:E002,0,2
+3,72,"mean trend, no filter",,mean,0,600,32,,g030:E003,0,1
+3,73,default,,parametric,0,600,34,,,0,0
+3,73,"mean trend, no filter",,mean,0,600,36,,,0,0
+3,74,default,,parametric,0,600,21,,,0,0
+3,74,"mean trend, no filter",,mean,0,600,18,,,0,0
+3,75,default,,parametric,0,600,28,,,0,0
+3,75,"mean trend, no filter",,mean,0,600,28,,,0,0
+3,76,default,,parametric,0,600,24,,,0,0
+3,76,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,77,default,,parametric,0,600,26,,,0,0
+3,77,"mean trend, no filter",,mean,0,600,26,,,0,0
+3,78,default,,parametric,0,600,29,,g027:E005,0,1
+3,78,"mean trend, no filter",,mean,0,600,28,,,0,0
+3,79,default,,parametric,0,600,27,g009:E001,g009:E001,1,1
+3,79,"mean trend, no filter",,mean,0,600,23,g009:E001,g009:E001,1,1
+3,80,default,,parametric,0,600,27,g011:E001,g011:E001,1,1
+3,80,"mean trend, no filter",,mean,0,600,21,g011:E001,g011:E001,1,1
+3,81,default,,parametric,0,600,45,,,0,0
+3,81,"mean trend, no filter",,mean,0,600,45,,,0,0
+3,82,default,,parametric,0,600,39,,g081:E001,0,1
+3,82,"mean trend, no filter",,mean,0,600,37,,,0,0
+3,83,default,,parametric,0,600,42,,g026:E001,0,1
+3,83,"mean trend, no filter",,mean,0,600,34,,,0,0
+3,84,default,,parametric,0,600,36,,,0,0
+3,84,"mean trend, no filter",,mean,0,600,35,,,0,0
+3,85,default,,parametric,0,600,9,,,0,0
+3,85,"mean trend, no filter",,mean,0,600,11,,,0,0
+3,86,default,,parametric,0,600,33,g091:E005,g091:E005,1,1
+3,86,"mean trend, no filter",,mean,0,600,32,,g091:E005,0,1
+3,87,default,,parametric,0,600,17,g093:E004,g093:E004,1,1
+3,87,"mean trend, no filter",,mean,0,600,20,,,0,0
+3,88,default,,parametric,0,600,37,g016:E004 g016:E005,g016:E004 g016:E005,1,1
+3,88,"mean trend, no filter",,mean,0,600,30,g016:E004 g016:E005 g081:E003,g016:E004 g016:E005 g049:E004 g081:E003,2,3
+3,89,default,,parametric,0,600,39,g000:E001,g000:E001,1,1
+3,89,"mean trend, no filter",,mean,0,600,36,g000:E001,g000:E001 g078:E003,1,2
+3,90,default,,parametric,0,600,43,g018:E001,g001:E006 g018:E001 g036:E001,1,3
+3,90,"mean trend, no filter",,mean,0,600,41,g018:E001,g018:E001,1,1
+3,91,default,,parametric,0,600,25,,,0,0
+3,91,"mean trend, no filter",,mean,0,600,23,,,0,0
+3,92,default,,parametric,0,600,54,g020:E001,g015:E004 g020:E001 g027:E005 g088:E006,1,5
+3,92,"mean trend, no filter",,mean,0,600,48,,g015:E004 g020:E001 g027:E005 g088:E006,0,3
+3,93,default,,parametric,0,600,37,,g044:E004,0,1
+3,93,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,94,default,,parametric,0,600,42,g046:E002 g046:E006,g046:E002 g046:E006,1,1
+3,94,"mean trend, no filter",,mean,0,600,38,g046:E002 g046:E006,g046:E002 g046:E006,1,1
+3,95,default,,parametric,0,600,30,,,0,0
+3,95,"mean trend, no filter",,mean,0,600,28,,,0,0
+3,96,default,,parametric,0,600,40,,,0,0
+3,96,"mean trend, no filter",,mean,0,600,33,,,0,0
+3,97,default,,parametric,0,600,26,,,0,0
+3,97,"mean trend, no filter",,mean,0,600,26,,,0,0
+3,98,default,,parametric,0,600,23,,,0,0
+3,98,"mean trend, no filter",,mean,0,600,24,,,0,0
+3,99,default,,parametric,0,600,33,,,0,0
+3,99,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,100,default,,parametric,0,600,34,,,0,0
+3,100,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,101,default,,parametric,0,600,34,,,0,0
+3,101,"mean trend, no filter",,mean,0,600,32,,,0,0
+3,102,default,,parametric,0,599,36,g049:E006,g049:E006 g056:E003,1,2
+3,102,"mean trend, no filter",,mean,0,599,35,g049:E006,g049:E006,1,1
+3,103,default,,parametric,0,600,34,,,0,0
+3,103,"mean trend, no filter",,mean,0,600,32,,,0,0
+3,104,default,,parametric,0,600,36,,,0,0
+3,104,"mean trend, no filter",,mean,0,600,33,,,0,0
+3,105,default,,parametric,0,600,33,,,0,0
+3,105,"mean trend, no filter",,mean,0,600,34,,,0,0
+3,106,default,,parametric,0,600,35,,,0,0
+3,106,"mean trend, no filter",,mean,0,600,31,,,0,0
+3,107,default,,parametric,0,600,40,g035:E004 g039:E005 g039:E006 g073:E005 g078:E003 g090:E004,g035:E004 g039:E005 g039:E006 g073:E005 g078:E003 g090:E004,3,5
+3,107,"mean trend, no filter",,mean,0,600,35,g073:E005 g090:E004,g039:E005 g039:E006 g073:E005 g090:E004,1,3
+3,108,default,,parametric,0,600,28,,g043:E006 g080:E001,0,2
+3,108,"mean trend, no filter",,mean,0,600,25,,g043:E006 g080:E001,0,2
+3,109,default,,parametric,0,600,48,,g077:E005,0,1
+3,109,"mean trend, no filter",,mean,0,600,47,,,0,0
+3,110,default,,parametric,0,600,31,,,0,0
+3,110,"mean trend, no filter",,mean,0,600,31,,,0,0
+3,111,default,,parametric,0,600,35,g007:E006 g060:E004,g007:E006 g060:E004,1,2
+3,111,"mean trend, no filter",,mean,0,600,34,,g007:E006 g060:E004,0,1
+3,112,default,,parametric,0,600,33,g080:E006,g080:E006,1,1
+3,112,"mean trend, no filter",,mean,0,600,30,g080:E006,g080:E006,1,1
+3,113,default,,parametric,0,600,35,g010:E002,g010:E002,1,1
+3,113,"mean trend, no filter",,mean,0,600,37,g010:E002,g010:E002,1,1
+3,114,default,,parametric,0,600,34,,,0,0
+3,114,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,115,default,,parametric,0,599,22,g013:E003,g013:E003 g030:E004,1,2
+3,115,"mean trend, no filter",,mean,0,599,20,g013:E003,g013:E003,1,1
+3,116,default,,parametric,0,600,38,,,0,0
+3,116,"mean trend, no filter",,mean,0,600,34,,,0,0
+3,117,default,,parametric,0,600,33,g076:E005,g060:E005 g076:E005 g097:E001,1,3
+3,117,"mean trend, no filter",,mean,0,600,33,g076:E005,g060:E005 g076:E005 g097:E001,1,3
+3,118,default,,parametric,0,600,33,g082:E002,g082:E002,1,1
+3,118,"mean trend, no filter",,mean,0,600,31,g082:E002,g082:E002,1,1
+3,119,default,,parametric,0,600,34,,,0,0
+3,119,"mean trend, no filter",,mean,0,600,33,,,0,0
+3,120,default,,parametric,0,600,30,,,0,0
+3,120,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,121,default,,parametric,0,600,32,,,0,0
+3,121,"mean trend, no filter",,mean,0,600,32,,,0,0
+3,122,default,,parametric,0,600,30,,,0,0
+3,122,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,123,default,,parametric,0,600,32,,,0,0
+3,123,"mean trend, no filter",,mean,0,600,32,,,0,0
+3,124,default,,parametric,0,600,44,,,0,0
+3,124,"mean trend, no filter",,mean,0,600,40,,,0,0
+3,125,default,,parametric,0,599,47,,,0,0
+3,125,"mean trend, no filter",,mean,0,599,41,g029:E006,g029:E006,1,1
+3,126,default,,parametric,0,599,39,,,0,0
+3,126,"mean trend, no filter",,mean,0,599,38,,,0,0
+3,127,default,,parametric,0,600,36,,,0,0
+3,127,"mean trend, no filter",,mean,0,600,31,,,0,0
+3,128,default,,parametric,0,600,20,,,0,0
+3,128,"mean trend, no filter",,mean,0,600,17,,,0,0
+3,129,default,,parametric,0,600,30,,,0,0
+3,129,"mean trend, no filter",,mean,0,600,28,,,0,0
+3,130,default,,parametric,0,600,18,g047:E001,g047:E001,1,1
+3,130,"mean trend, no filter",,mean,0,600,19,g047:E001,g047:E001,1,1
+3,131,default,,parametric,0,600,32,,g031:E004 g071:E004 g077:E005,0,2
+3,131,"mean trend, no filter",,mean,0,600,34,,,0,0
+3,132,default,,parametric,0,600,25,,,0,0
+3,132,"mean trend, no filter",,mean,0,600,22,,,0,0
+3,133,default,,parametric,0,600,44,g019:E003 g028:E005,g019:E003 g028:E004 g028:E005 g055:E003 g097:E005,2,3
+3,133,"mean trend, no filter",,mean,0,600,40,g019:E003 g028:E005,g019:E003 g028:E004 g028:E005 g055:E003 g097:E005,2,4
+3,134,default,,parametric,0,600,39,,,0,0
+3,134,"mean trend, no filter",,mean,0,600,39,,,0,0
+3,135,default,,parametric,0,600,26,,,0,0
+3,135,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,136,default,,parametric,0,600,30,g060:E004,g060:E004,1,1
+3,136,"mean trend, no filter",,mean,0,600,28,g060:E004,g060:E004,1,1
+3,137,default,,parametric,0,600,38,,,0,0
+3,137,"mean trend, no filter",,mean,0,600,35,,,0,0
+3,138,default,,parametric,0,600,32,,,0,0
+3,138,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,139,default,,parametric,0,600,29,,,0,0
+3,139,"mean trend, no filter",,mean,0,600,26,,,0,0
+3,140,default,,parametric,0,600,35,g052:E005 g091:E006 g095:E005,g052:E005 g091:E006 g095:E005,3,3
+3,140,"mean trend, no filter",,mean,0,600,24,g052:E005,g052:E005,1,1
+3,141,default,,parametric,0,600,36,g013:E001,g013:E001,1,1
+3,141,"mean trend, no filter",,mean,0,600,35,g013:E001,g013:E001,1,1
+3,142,default,,parametric,0,600,26,g034:E004,g034:E004,1,1
+3,142,"mean trend, no filter",,mean,0,600,25,g034:E004,g034:E004,1,1
+3,143,default,,parametric,0,600,31,,g025:E001 g054:E006 g057:E002 g080:E004,0,3
+3,143,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,144,default,,parametric,0,600,39,,,0,0
+3,144,"mean trend, no filter",,mean,0,600,41,,,0,0
+3,145,default,,parametric,0,600,23,,,0,0
+3,145,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,146,default,,parametric,0,600,43,g015:E004,g015:E004,1,1
+3,146,"mean trend, no filter",,mean,0,600,35,g015:E004,g015:E004,1,1
+3,147,default,,parametric,0,600,43,,g016:E003 g037:E003 g037:E004 g046:E003 g046:E004 g049:E001 g068:E005,0,3
+3,147,"mean trend, no filter",,mean,0,600,38,g046:E004 g049:E001 g068:E005,g037:E003 g046:E003 g046:E004 g049:E001 g068:E005,2,4
+3,148,default,,parametric,0,600,30,,,0,0
+3,148,"mean trend, no filter",,mean,0,600,33,,,0,0
+3,149,default,,parametric,0,600,36,,g043:E005,0,1
+3,149,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,150,default,,parametric,0,600,40,,,0,0
+3,150,"mean trend, no filter",,mean,0,600,34,,,0,0
+3,151,default,,parametric,0,600,34,,,0,0
+3,151,"mean trend, no filter",,mean,0,600,36,,,0,0
+3,152,default,,parametric,0,600,44,,,0,0
+3,152,"mean trend, no filter",,mean,0,600,42,,,0,0
+3,153,default,,parametric,0,600,34,g069:E001,g069:E001,1,1
+3,153,"mean trend, no filter",,mean,0,600,25,g069:E001,g069:E001,1,1
+3,154,default,,parametric,0,600,32,g046:E004,g046:E004,1,1
+3,154,"mean trend, no filter",,mean,0,600,31,g046:E004,g046:E004,1,1
+3,155,default,,parametric,0,600,47,,,0,0
+3,155,"mean trend, no filter",,mean,0,600,40,,,0,0
+3,156,default,,parametric,0,600,31,,,0,0
+3,156,"mean trend, no filter",,mean,0,600,33,,,0,0
+3,157,default,,parametric,0,600,30,,,0,0
+3,157,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,158,default,,parametric,0,599,53,,g057:E005 g080:E004,0,2
+3,158,"mean trend, no filter",,mean,0,599,47,,g057:E005 g080:E004,0,2
+3,159,default,,parametric,0,600,27,,,0,0
+3,159,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,160,default,,parametric,0,600,21,g037:E005,g037:E005,1,1
+3,160,"mean trend, no filter",,mean,0,600,19,g037:E005,g037:E005,1,1
+3,161,default,,parametric,0,600,44,,,0,0
+3,161,"mean trend, no filter",,mean,0,600,45,,,0,0
+3,162,default,,parametric,0,600,26,,,0,0
+3,162,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,163,default,,parametric,0,599,43,,,0,0
+3,163,"mean trend, no filter",,mean,0,599,41,,,0,0
+3,164,default,,parametric,0,599,36,g021:E002 g070:E006,g021:E002 g070:E006,2,2
+3,164,"mean trend, no filter",,mean,0,599,37,,,0,0
+3,165,default,,parametric,0,600,27,,,0,0
+3,165,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,166,default,,parametric,0,600,25,,,0,0
+3,166,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,167,default,,parametric,0,600,28,,,0,0
+3,167,"mean trend, no filter",,mean,0,600,26,,,0,0
+3,168,default,,parametric,0,600,47,g070:E001 g083:E003,g055:E002 g070:E001 g070:E002 g083:E003 g089:E004,2,2
+3,168,"mean trend, no filter",,mean,0,600,46,g070:E001 g083:E003,g070:E001 g083:E003,2,2
+3,169,default,,parametric,0,600,27,,,0,0
+3,169,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,170,default,,parametric,0,600,41,g037:E004,g006:E005 g037:E004 g044:E002 g088:E005,1,4
+3,170,"mean trend, no filter",,mean,0,600,40,g037:E004,g037:E004 g044:E002 g067:E001,1,3
+3,171,default,,parametric,0,600,46,g016:E005,g016:E005 g067:E004,1,2
+3,171,"mean trend, no filter",,mean,0,600,43,g016:E005,g016:E005 g067:E004,1,2
+3,172,default,,parametric,0,600,30,,g022:E004,0,1
+3,172,"mean trend, no filter",,mean,0,600,27,g022:E004,g022:E004 g081:E005,1,2
+3,173,default,,parametric,0,600,32,,g093:E001,0,1
+3,173,"mean trend, no filter",,mean,0,600,30,,g093:E001,0,1
+3,174,default,,parametric,0,600,28,,,0,0
+3,174,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,175,default,,parametric,0,600,32,,,0,0
+3,175,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,176,default,,parametric,0,600,32,,,0,0
+3,176,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,177,default,,parametric,0,600,32,,,0,0
+3,177,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,178,default,,parametric,0,600,40,,,0,0
+3,178,"mean trend, no filter",,mean,0,600,40,,,0,0
+3,179,default,,parametric,0,600,41,,g053:E005 g074:E001 g074:E003,0,1
+3,179,"mean trend, no filter",,mean,0,600,42,,,0,0
+3,180,default,,parametric,0,600,29,,,0,0
+3,180,"mean trend, no filter",,mean,0,600,23,,,0,0
+3,181,default,,parametric,0,600,37,,,0,0
+3,181,"mean trend, no filter",,mean,0,600,35,,,0,0
+3,182,default,,parametric,0,600,35,g028:E003,g028:E003,1,1
+3,182,"mean trend, no filter",,mean,0,600,34,,g028:E003 g057:E004,0,2
+3,183,default,,parametric,0,600,38,,,0,0
+3,183,"mean trend, no filter",,mean,0,600,35,,,0,0
+3,184,default,,parametric,0,600,36,,,0,0
+3,184,"mean trend, no filter",,mean,0,600,37,,,0,0
+3,185,default,,parametric,0,600,32,g001:E003,g001:E003,1,1
+3,185,"mean trend, no filter",,mean,0,600,26,g001:E003,g001:E003,1,1
+3,186,default,,parametric,0,600,31,,,0,0
+3,186,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,187,default,,parametric,0,600,28,,,0,0
+3,187,"mean trend, no filter",,mean,0,600,20,,,0,0
+3,188,default,,parametric,0,599,39,,,0,0
+3,188,"mean trend, no filter",,mean,0,599,34,,,0,0
+3,189,default,,parametric,0,600,31,g095:E001,g095:E001,1,1
+3,189,"mean trend, no filter",,mean,0,600,30,g095:E001,g095:E001,1,1
+3,190,default,,parametric,0,600,31,,g005:E006 g013:E002 g081:E006,0,2
+3,190,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,191,default,,parametric,0,600,46,g007:E001,g007:E001 g007:E003 g018:E006 g098:E002,1,1
+3,191,"mean trend, no filter",,mean,0,600,42,,g007:E001,0,1
+3,192,default,,parametric,0,600,33,g076:E003,g076:E003,1,1
+3,192,"mean trend, no filter",,mean,0,600,32,g076:E003,g076:E003,1,1
+3,193,default,,parametric,0,600,33,g038:E006 g082:E006,g038:E006 g076:E002 g082:E006,2,3
+3,193,"mean trend, no filter",,mean,0,600,30,g038:E006,g038:E006 g076:E002 g082:E006,1,3
+3,194,default,,parametric,0,600,29,,,0,0
+3,194,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,195,default,,parametric,0,600,39,g011:E003,g011:E003,1,1
+3,195,"mean trend, no filter",,mean,0,600,28,g011:E003,g011:E003,1,1
+3,196,default,,parametric,0,600,35,,,0,0
+3,196,"mean trend, no filter",,mean,0,600,34,,,0,0
+3,197,default,,parametric,0,600,37,g007:E003,g007:E003,1,1
+3,197,"mean trend, no filter",,mean,0,600,28,g007:E003,g007:E003,1,1
+3,198,default,,parametric,0,600,37,g067:E005,g067:E005,1,1
+3,198,"mean trend, no filter",,mean,0,600,37,g067:E005,g067:E005,1,1
+3,199,default,,parametric,0,600,47,g019:E001 g021:E006 g051:E003,g019:E001 g021:E006 g051:E003,3,3
+3,199,"mean trend, no filter",,mean,0,600,44,g019:E001 g021:E006 g051:E003,g019:E001 g021:E006 g051:E003,3,3
+3,200,default,,parametric,0,600,38,,g045:E001,0,1
+3,200,"mean trend, no filter",,mean,0,600,36,,,0,0
+3,201,default,,parametric,0,600,39,,,0,0
+3,201,"mean trend, no filter",,mean,0,600,41,,,0,0
+3,202,default,,parametric,0,600,28,,,0,0
+3,202,"mean trend, no filter",,mean,0,600,26,,,0,0
+3,203,default,,parametric,0,600,37,,,0,0
+3,203,"mean trend, no filter",,mean,0,600,38,,,0,0
+3,204,default,,parametric,0,600,32,,,0,0
+3,204,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,205,default,,parametric,0,600,39,,,0,0
+3,205,"mean trend, no filter",,mean,0,600,34,,,0,0
+3,206,default,,parametric,0,600,40,,,0,0
+3,206,"mean trend, no filter",,mean,0,600,40,,,0,0
+3,207,default,,parametric,0,600,28,g058:E004,g058:E004,1,1
+3,207,"mean trend, no filter",,mean,0,600,23,g058:E004,g058:E004,1,1
+3,208,default,,parametric,0,600,29,,,0,0
+3,208,"mean trend, no filter",,mean,0,600,21,,,0,0
+3,209,default,,parametric,0,600,27,,,0,0
+3,209,"mean trend, no filter",,mean,0,600,21,,,0,0
+3,210,default,,parametric,0,600,28,,,0,0
+3,210,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,211,default,,parametric,0,600,35,,,0,0
+3,211,"mean trend, no filter",,mean,0,600,34,,,0,0
+3,212,default,,parametric,0,600,39,,g019:E002,0,1
+3,212,"mean trend, no filter",,mean,0,600,40,,g019:E002,0,1
+3,213,default,,parametric,0,600,36,,,0,0
+3,213,"mean trend, no filter",,mean,0,600,38,,,0,0
+3,214,default,,parametric,0,600,36,g016:E001 g016:E006,g016:E001 g016:E006,1,1
+3,214,"mean trend, no filter",,mean,0,600,29,g016:E001,g016:E001 g016:E006,1,1
+3,215,default,,parametric,0,600,21,,,0,0
+3,215,"mean trend, no filter",,mean,0,600,22,,,0,0
+3,216,default,,parametric,0,600,45,,,0,0
+3,216,"mean trend, no filter",,mean,0,600,44,,,0,0
+3,217,default,,parametric,0,600,40,,g065:E001,0,1
+3,217,"mean trend, no filter",,mean,0,600,40,,g043:E002 g062:E002 g065:E001 g095:E002,0,2
+3,218,default,,parametric,0,600,39,,,0,0
+3,218,"mean trend, no filter",,mean,0,600,35,,,0,0
+3,219,default,,parametric,0,600,27,,,0,0
+3,219,"mean trend, no filter",,mean,0,600,28,,,0,0
+3,220,default,,parametric,0,600,33,,,0,0
+3,220,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,221,default,,parametric,0,600,32,,,0,0
+3,221,"mean trend, no filter",,mean,0,600,33,,,0,0
+3,222,default,,parametric,0,600,26,,,0,0
+3,222,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,223,default,,parametric,0,600,26,g071:E005,g071:E005,1,1
+3,223,"mean trend, no filter",,mean,0,600,21,g071:E005,g070:E001 g071:E005,1,2
+3,224,default,,parametric,0,600,23,,g015:E003,0,1
+3,224,"mean trend, no filter",,mean,0,600,24,,g015:E003,0,1
+3,225,default,,parametric,0,600,41,g091:E006,g091:E006,1,1
+3,225,"mean trend, no filter",,mean,0,600,41,g091:E006,g091:E006,1,1
+3,226,default,,parametric,0,600,39,g065:E002,g001:E001 g052:E003 g065:E002,1,3
+3,226,"mean trend, no filter",,mean,0,600,37,g065:E002,g065:E002,1,1
+3,227,default,,parametric,0,600,42,,,0,0
+3,227,"mean trend, no filter",,mean,0,600,42,,,0,0
+3,228,default,,parametric,0,599,32,,,0,0
+3,228,"mean trend, no filter",,mean,0,599,31,,,0,0
+3,229,default,,parametric,0,600,36,g088:E001,g088:E001,1,1
+3,229,"mean trend, no filter",,mean,0,600,33,g088:E001,g088:E001,1,1
+3,230,default,,parametric,0,600,35,,,0,0
+3,230,"mean trend, no filter",,mean,0,600,33,,,0,0
+3,231,default,,parametric,0,600,32,,g089:E002,0,1
+3,231,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,232,default,,parametric,0,600,28,,,0,0
+3,232,"mean trend, no filter",,mean,0,600,28,,,0,0
+3,233,default,,parametric,0,600,34,g007:E002 g024:E001,g007:E002 g024:E001,2,2
+3,233,"mean trend, no filter",,mean,0,600,31,g007:E002 g024:E001,g007:E002 g024:E001,2,2
+3,234,default,,parametric,0,600,36,g073:E004 g087:E001 g087:E002,g073:E004 g082:E001 g087:E001 g087:E002 g087:E004,2,2
+3,234,"mean trend, no filter",,mean,0,600,35,g073:E004 g082:E001 g087:E001 g087:E002,g073:E004 g082:E001 g087:E001 g087:E002,3,3
+3,235,default,,parametric,0,600,29,,,0,0
+3,235,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,236,default,,parametric,0,600,40,,,0,0
+3,236,"mean trend, no filter",,mean,0,600,38,,,0,0
+3,237,default,,parametric,0,600,24,,,0,0
+3,237,"mean trend, no filter",,mean,0,600,20,,,0,0
+3,238,default,,parametric,0,600,29,,,0,0
+3,238,"mean trend, no filter",,mean,0,600,28,,,0,0
+3,239,default,,parametric,0,600,33,g083:E003,g083:E003,1,1
+3,239,"mean trend, no filter",,mean,0,600,28,,g083:E003,0,1
+3,240,default,,parametric,0,600,37,,,0,0
+3,240,"mean trend, no filter",,mean,0,600,33,,,0,0
+3,241,default,,parametric,0,600,41,,,0,0
+3,241,"mean trend, no filter",,mean,0,600,39,,,0,0
+3,242,default,,parametric,0,600,34,g025:E003 g045:E004,g025:E003 g045:E004,2,2
+3,242,"mean trend, no filter",,mean,0,600,26,,,0,0
+3,243,default,,parametric,0,599,38,,g032:E004 g067:E006,0,1
+3,243,"mean trend, no filter",,mean,0,599,36,g032:E004 g067:E006,g032:E004 g067:E006,2,2
+3,244,default,,parametric,0,600,24,,,0,0
+3,244,"mean trend, no filter",,mean,0,600,19,,,0,0
+3,245,default,,parametric,0,600,33,,,0,0
+3,245,"mean trend, no filter",,mean,0,600,31,,,0,0
+3,246,default,,parametric,0,600,31,g014:E005,g014:E005,1,1
+3,246,"mean trend, no filter",,mean,0,600,34,g014:E005,g014:E005,1,1
+3,247,default,,parametric,0,600,28,,,0,0
+3,247,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,248,default,,parametric,0,600,45,g014:E006 g036:E003 g036:E006,g014:E006 g036:E003 g036:E006 g041:E003 g043:E003 g052:E003,2,4
+3,248,"mean trend, no filter",,mean,0,600,46,g014:E006 g036:E003 g036:E006,g014:E006 g036:E003 g036:E006 g043:E003 g052:E003,2,4
+3,249,default,,parametric,0,600,23,,,0,0
+3,249,"mean trend, no filter",,mean,0,600,24,,,0,0
+3,250,default,,parametric,0,600,30,,,0,0
+3,250,"mean trend, no filter",,mean,0,600,26,,,0,0
+3,251,default,,parametric,0,600,35,g062:E001,g062:E001,1,1
+3,251,"mean trend, no filter",,mean,0,600,29,,g062:E001,0,1
+3,252,default,,parametric,0,600,39,,,0,0
+3,252,"mean trend, no filter",,mean,0,600,40,,,0,0
+3,253,default,,parametric,0,600,32,,,0,0
+3,253,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,254,default,,parametric,0,600,36,,,0,0
+3,254,"mean trend, no filter",,mean,0,600,33,,,0,0
+3,255,default,,parametric,0,600,29,g093:E006,g008:E006 g055:E006 g093:E006,1,3
+3,255,"mean trend, no filter",,mean,0,600,27,,g008:E006 g055:E006 g093:E006,0,2
+3,256,default,,parametric,0,600,45,g026:E004,g026:E004,1,1
+3,256,"mean trend, no filter",,mean,0,600,42,,g026:E004,0,1
+3,257,default,,parametric,0,600,29,g068:E002,g068:E002,1,1
+3,257,"mean trend, no filter",,mean,0,600,25,g068:E002,g068:E002,1,1
+3,258,default,,parametric,0,600,24,,,0,0
+3,258,"mean trend, no filter",,mean,0,600,22,,,0,0
+3,259,default,,parametric,0,600,22,,,0,0
+3,259,"mean trend, no filter",,mean,0,600,19,,,0,0
+3,260,default,,parametric,0,600,21,,,0,0
+3,260,"mean trend, no filter",,mean,0,600,18,,,0,0
+3,261,default,,parametric,0,600,30,,,0,0
+3,261,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,262,default,,parametric,0,600,43,g046:E001,g046:E001,1,1
+3,262,"mean trend, no filter",,mean,0,600,38,g046:E001,g046:E001,1,1
+3,263,default,,parametric,0,600,36,g058:E006 g064:E004,g058:E006 g064:E004,2,2
+3,263,"mean trend, no filter",,mean,0,600,32,g058:E006 g064:E004,g058:E006 g064:E004,2,2
+3,264,default,,parametric,0,600,28,,,0,0
+3,264,"mean trend, no filter",,mean,0,600,33,,,0,0
+3,265,default,,parametric,0,600,28,,g073:E005,0,1
+3,265,"mean trend, no filter",,mean,0,600,21,,,0,0
+3,266,default,,parametric,0,600,29,,g039:E005,0,1
+3,266,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,267,default,,parametric,0,600,35,g051:E001 g075:E001,g051:E001 g075:E001,1,2
+3,267,"mean trend, no filter",,mean,0,600,33,,,0,0
+3,268,default,,parametric,0,600,36,,,0,0
+3,268,"mean trend, no filter",,mean,0,600,35,,,0,0
+3,269,default,,parametric,0,600,33,,,0,0
+3,269,"mean trend, no filter",,mean,0,600,31,,,0,0
+3,270,default,,parametric,0,600,43,,,0,0
+3,270,"mean trend, no filter",,mean,0,600,39,,,0,0
+3,271,default,,parametric,0,600,32,,,0,0
+3,271,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,272,default,,parametric,0,600,34,,,0,0
+3,272,"mean trend, no filter",,mean,0,600,28,,,0,0
+3,273,default,,parametric,0,600,32,,,0,0
+3,273,"mean trend, no filter",,mean,0,600,33,,,0,0
+3,274,default,,parametric,0,600,32,,,0,0
+3,274,"mean trend, no filter",,mean,0,600,33,,,0,0
+3,275,default,,parametric,0,600,27,g010:E006 g056:E005,g010:E006 g056:E005 g074:E001,2,3
+3,275,"mean trend, no filter",,mean,0,600,27,g010:E006 g039:E004 g056:E005,g010:E006 g039:E004 g056:E005,3,3
+3,276,default,,parametric,0,600,32,,,0,0
+3,276,"mean trend, no filter",,mean,0,600,26,,,0,0
+3,277,default,,parametric,0,600,41,g030:E002 g070:E001,g030:E002 g070:E001 g096:E001,2,3
+3,277,"mean trend, no filter",,mean,0,600,40,g030:E002 g070:E001,g030:E002 g066:E004 g070:E001 g096:E001,2,4
+3,278,default,,parametric,0,600,29,,,0,0
+3,278,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,279,default,,parametric,0,600,31,,,0,0
+3,279,"mean trend, no filter",,mean,0,600,22,,,0,0
+3,280,default,,parametric,0,600,33,g040:E004,g040:E004,1,1
+3,280,"mean trend, no filter",,mean,0,600,29,g040:E004,g040:E004,1,1
+3,281,default,,parametric,0,600,35,g032:E001,g027:E002 g032:E001,1,2
+3,281,"mean trend, no filter",,mean,0,600,26,g032:E001,g032:E001,1,1
+3,282,default,,parametric,0,600,36,,,0,0
+3,282,"mean trend, no filter",,mean,0,600,34,,,0,0
+3,283,default,,parametric,0,599,34,,,0,0
+3,283,"mean trend, no filter",,mean,0,599,34,,,0,0
+3,284,default,,parametric,0,600,31,,,0,0
+3,284,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,285,default,,parametric,0,600,29,,,0,0
+3,285,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,286,default,,parametric,0,600,42,g029:E002,g029:E002 g092:E003,1,2
+3,286,"mean trend, no filter",,mean,0,600,40,g029:E002,g029:E002,1,1
+3,287,default,,parametric,0,600,37,,,0,0
+3,287,"mean trend, no filter",,mean,0,600,35,,,0,0
+3,288,default,,parametric,0,600,28,,,0,0
+3,288,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,289,default,,parametric,0,600,32,,,0,0
+3,289,"mean trend, no filter",,mean,0,600,32,,,0,0
+3,290,default,,parametric,0,599,41,,,0,0
+3,290,"mean trend, no filter",,mean,0,599,39,,,0,0
+3,291,default,,parametric,0,600,28,,,0,0
+3,291,"mean trend, no filter",,mean,0,600,29,g021:E002,g021:E002,1,1
+3,292,default,,parametric,0,600,18,,,0,0
+3,292,"mean trend, no filter",,mean,0,600,17,,,0,0
+3,293,default,,parametric,0,599,39,g020:E004,g020:E004,1,1
+3,293,"mean trend, no filter",,mean,0,599,38,g020:E004,g020:E004,1,1
+3,294,default,,parametric,0,600,37,,,0,0
+3,294,"mean trend, no filter",,mean,0,600,39,,,0,0
+3,295,default,,parametric,0,600,24,,,0,0
+3,295,"mean trend, no filter",,mean,0,600,19,,g021:E006,0,1
+3,296,default,,parametric,0,600,39,g059:E004 g095:E001 g095:E003 g097:E003,g059:E004 g095:E001 g095:E003 g097:E003,1,3
+3,296,"mean trend, no filter",,mean,0,600,41,g059:E004,g059:E004 g095:E001 g095:E003 g097:E003,1,3
+3,297,default,,parametric,0,600,28,g010:E002,g010:E002,1,1
+3,297,"mean trend, no filter",,mean,0,600,28,,g010:E002,0,1
+3,298,default,,parametric,0,600,25,,,0,0
+3,298,"mean trend, no filter",,mean,0,600,20,,,0,0
+3,299,default,,parametric,0,600,45,,,0,0
+3,299,"mean trend, no filter",,mean,0,600,41,,,0,0
+3,300,default,,parametric,0,600,37,,,0,0
+3,300,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,301,default,,parametric,0,600,34,,,0,0
+3,301,"mean trend, no filter",,mean,0,600,31,,,0,0
+3,302,default,,parametric,0,600,30,,,0,0
+3,302,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,303,default,,parametric,0,600,27,,,0,0
+3,303,"mean trend, no filter",,mean,0,600,24,,,0,0
+3,304,default,,parametric,0,600,24,,,0,0
+3,304,"mean trend, no filter",,mean,0,600,22,,,0,0
+3,305,default,,parametric,0,599,40,,,0,0
+3,305,"mean trend, no filter",,mean,0,599,37,,,0,0
+3,306,default,,parametric,0,600,32,g091:E006,g091:E006,1,1
+3,306,"mean trend, no filter",,mean,0,600,28,,g091:E006,0,1
+3,307,default,,parametric,0,600,32,,,0,0
+3,307,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,308,default,,parametric,0,600,35,,,0,0
+3,308,"mean trend, no filter",,mean,0,600,33,,,0,0
+3,309,default,,parametric,0,600,31,,,0,0
+3,309,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,310,default,,parametric,0,600,29,,,0,0
+3,310,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,311,default,,parametric,0,600,35,,,0,0
+3,311,"mean trend, no filter",,mean,0,600,34,,,0,0
+3,312,default,,parametric,0,600,31,,g069:E003,0,1
+3,312,"mean trend, no filter",,mean,0,600,31,,,0,0
+3,313,default,,parametric,0,600,25,,,0,0
+3,313,"mean trend, no filter",,mean,0,600,23,,,0,0
+3,314,default,,parametric,0,600,32,,,0,0
+3,314,"mean trend, no filter",,mean,0,600,32,,,0,0
+3,315,default,,parametric,0,600,33,,,0,0
+3,315,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,316,default,,parametric,0,600,39,,,0,0
+3,316,"mean trend, no filter",,mean,0,600,41,,,0,0
+3,317,default,,parametric,0,600,28,,,0,0
+3,317,"mean trend, no filter",,mean,0,600,26,,g040:E003,0,1
+3,318,default,,parametric,0,600,35,g032:E005 g073:E002,g032:E005 g073:E002,2,2
+3,318,"mean trend, no filter",,mean,0,600,29,,g073:E002,0,1
+3,319,default,,parametric,0,600,34,,,0,0
+3,319,"mean trend, no filter",,mean,0,600,33,,,0,0
+3,320,default,,parametric,0,600,31,,,0,0
+3,320,"mean trend, no filter",,mean,0,600,24,,,0,0
+3,321,default,,parametric,0,600,32,g000:E005,g000:E005,1,1
+3,321,"mean trend, no filter",,mean,0,600,32,g000:E005,g000:E005,1,1
+3,322,default,,parametric,0,600,41,g047:E004,g047:E004,1,1
+3,322,"mean trend, no filter",,mean,0,600,40,g047:E004,g047:E004,1,1
+3,323,default,,parametric,0,600,30,,g022:E004 g069:E002,0,1
+3,323,"mean trend, no filter",,mean,0,600,28,,g022:E004 g069:E002,0,1
+3,324,default,,parametric,0,600,41,,g006:E001 g062:E003 g064:E006 g069:E002,0,4
+3,324,"mean trend, no filter",,mean,0,600,36,,g006:E001 g062:E003 g064:E006 g069:E002,0,3
+3,325,default,,parametric,0,600,33,,,0,0
+3,325,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,326,default,,parametric,0,600,35,g026:E005,g026:E005,1,1
+3,326,"mean trend, no filter",,mean,0,600,33,g026:E005,g026:E005,1,1
+3,327,default,,parametric,0,600,24,,,0,0
+3,327,"mean trend, no filter",,mean,0,600,23,,,0,0
+3,328,default,,parametric,0,600,32,g061:E002,g033:E001 g061:E002,1,2
+3,328,"mean trend, no filter",,mean,0,600,29,g061:E002,g033:E001 g061:E002,1,2
+3,329,default,,parametric,0,600,35,g036:E003 g095:E005,g036:E003 g095:E005,2,2
+3,329,"mean trend, no filter",,mean,0,600,38,g016:E004 g035:E001 g036:E003 g095:E005,g016:E004 g035:E001 g036:E003 g041:E004 g095:E005,4,5
+3,330,default,,parametric,0,600,22,,,0,0
+3,330,"mean trend, no filter",,mean,0,600,21,,,0,0
+3,331,default,,parametric,0,600,32,,,0,0
+3,331,"mean trend, no filter",,mean,0,600,30,,g093:E006,0,1
+3,332,default,,parametric,0,600,43,,,0,0
+3,332,"mean trend, no filter",,mean,0,600,40,,g082:E002,0,1
+3,333,default,,parametric,0,600,31,g072:E006,g059:E006 g072:E002 g072:E004 g072:E006 g092:E005,1,1
+3,333,"mean trend, no filter",,mean,0,600,29,g072:E006,g072:E006,1,1
+3,334,default,,parametric,0,600,35,,,0,0
+3,334,"mean trend, no filter",,mean,0,600,34,,,0,0
+3,335,default,,parametric,0,599,29,,,0,0
+3,335,"mean trend, no filter",,mean,0,599,30,,,0,0
+3,336,default,,parametric,0,600,29,,,0,0
+3,336,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,337,default,,parametric,0,600,48,g066:E005,g031:E006 g066:E005 g084:E004 g087:E003,1,4
+3,337,"mean trend, no filter",,mean,0,600,45,g066:E005 g087:E003,g066:E005 g087:E003,2,2
+3,338,default,,parametric,0,600,32,,g075:E002,0,1
+3,338,"mean trend, no filter",,mean,0,600,26,,,0,0
+3,339,default,,parametric,0,600,30,,g015:E001 g022:E002,0,2
+3,339,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,340,default,,parametric,0,600,40,,,0,0
+3,340,"mean trend, no filter",,mean,0,600,41,,,0,0
+3,341,default,,parametric,0,600,31,,,0,0
+3,341,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,342,default,,parametric,0,600,27,,,0,0
+3,342,"mean trend, no filter",,mean,0,600,20,,,0,0
+3,343,default,,parametric,0,600,29,g035:E004,g035:E004,1,1
+3,343,"mean trend, no filter",,mean,0,600,29,g035:E004,g035:E004,1,1
+3,344,default,,parametric,0,600,48,g000:E005 g003:E002 g006:E003 g082:E001,g000:E005 g003:E002 g006:E003 g082:E001,3,4
+3,344,"mean trend, no filter",,mean,0,600,45,g000:E005 g082:E001,g000:E005 g003:E002 g006:E003 g082:E001,2,4
+3,345,default,,parametric,0,600,46,,,0,0
+3,345,"mean trend, no filter",,mean,0,600,39,,,0,0
+3,346,default,,parametric,0,600,28,,,0,0
+3,346,"mean trend, no filter",,mean,0,600,26,,,0,0
+3,347,default,,parametric,0,600,29,,g031:E006,0,1
+3,347,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,348,default,,parametric,0,600,41,,,0,0
+3,348,"mean trend, no filter",,mean,0,600,39,,,0,0
+3,349,default,,parametric,0,600,22,g019:E006,g019:E006,1,1
+3,349,"mean trend, no filter",,mean,0,600,20,g019:E006,g019:E006,1,1
+3,350,default,,parametric,0,600,37,g095:E004,g095:E004,1,1
+3,350,"mean trend, no filter",,mean,0,600,38,g095:E004,g095:E004,1,1
+3,351,default,,parametric,0,600,24,,,0,0
+3,351,"mean trend, no filter",,mean,0,600,24,,,0,0
+3,352,default,,parametric,0,600,48,,,0,0
+3,352,"mean trend, no filter",,mean,0,600,47,,,0,0
+3,353,default,,parametric,0,600,26,g086:E003,g086:E003,1,1
+3,353,"mean trend, no filter",,mean,0,600,24,g086:E003,g086:E003,1,1
+3,354,default,,parametric,0,600,24,g014:E005,g014:E005 g079:E001,1,2
+3,354,"mean trend, no filter",,mean,0,600,25,g014:E005,g014:E005 g079:E001,1,2
+3,355,default,,parametric,0,600,39,,g018:E004,0,1
+3,355,"mean trend, no filter",,mean,0,600,37,g018:E004,g018:E004,1,1
+3,356,default,,parametric,0,600,36,,,0,0
+3,356,"mean trend, no filter",,mean,0,600,31,,,0,0
+3,357,default,,parametric,0,600,31,,,0,0
+3,357,"mean trend, no filter",,mean,0,600,24,,,0,0
+3,358,default,,parametric,0,600,29,,,0,0
+3,358,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,359,default,,parametric,0,600,26,,,0,0
+3,359,"mean trend, no filter",,mean,0,600,22,,,0,0
+3,360,default,,parametric,0,600,28,,,0,0
+3,360,"mean trend, no filter",,mean,0,600,28,,,0,0
+3,361,default,,parametric,0,600,33,,,0,0
+3,361,"mean trend, no filter",,mean,0,600,32,,,0,0
+3,362,default,,parametric,0,600,40,,,0,0
+3,362,"mean trend, no filter",,mean,0,600,42,,,0,0
+3,363,default,,parametric,0,600,24,,,0,0
+3,363,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,364,default,,parametric,0,600,35,,,0,0
+3,364,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,365,default,,parametric,0,600,29,g076:E006,g076:E006,1,1
+3,365,"mean trend, no filter",,mean,0,600,33,g076:E006,g076:E006,1,1
+3,366,default,,parametric,0,600,33,,g063:E002 g089:E006,0,1
+3,366,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,367,default,,parametric,0,600,33,g025:E004 g034:E001 g084:E001,g025:E004 g034:E001 g084:E001,2,3
+3,367,"mean trend, no filter",,mean,0,600,37,g034:E001,g025:E004 g034:E001 g084:E001,1,3
+3,368,default,,parametric,0,600,31,,,0,0
+3,368,"mean trend, no filter",,mean,0,600,31,,,0,0
+3,369,default,,parametric,0,600,33,,,0,0
+3,369,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,370,default,,parametric,0,600,33,,g007:E002,0,1
+3,370,"mean trend, no filter",,mean,0,600,31,,,0,0
+3,371,default,,parametric,0,600,49,,g066:E003,0,1
+3,371,"mean trend, no filter",,mean,0,600,46,,,0,0
+3,372,default,,parametric,0,600,31,g036:E002 g058:E004,g036:E002 g058:E004,2,2
+3,372,"mean trend, no filter",,mean,0,600,30,g036:E002 g058:E004,g036:E002 g058:E004,2,2
+3,373,default,,parametric,0,600,32,,,0,0
+3,373,"mean trend, no filter",,mean,0,600,26,,,0,0
+3,374,default,,parametric,0,600,28,,,0,0
+3,374,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,375,default,,parametric,0,600,33,g024:E002,g024:E002,1,1
+3,375,"mean trend, no filter",,mean,0,600,33,g024:E002,g024:E002,1,1
+3,376,default,,parametric,0,600,45,g047:E006 g049:E002 g051:E005 g054:E001 g067:E002 g084:E003,g004:E003 g047:E006 g049:E002 g051:E005 g054:E001 g067:E002 g084:E003,5,7
+3,376,"mean trend, no filter",,mean,0,600,44,g047:E006 g049:E002 g051:E005 g054:E001 g084:E003,g004:E003 g047:E006 g049:E002 g051:E005 g054:E001 g067:E002 g084:E003,4,7
+3,377,default,,parametric,0,600,24,,,0,0
+3,377,"mean trend, no filter",,mean,0,600,24,,,0,0
+3,378,default,,parametric,0,600,38,,,0,0
+3,378,"mean trend, no filter",,mean,0,600,36,,,0,0
+3,379,default,,parametric,0,600,37,,g034:E004,0,1
+3,379,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,380,default,,parametric,0,599,33,g083:E004,g083:E004,1,1
+3,380,"mean trend, no filter",,mean,0,599,33,g083:E004,g083:E004,1,1
+3,381,default,,parametric,0,600,44,,g016:E006,0,1
+3,381,"mean trend, no filter",,mean,0,600,44,,g016:E006,0,1
+3,382,default,,parametric,0,600,33,g033:E003 g044:E003,g031:E006 g033:E003 g044:E003,2,3
+3,382,"mean trend, no filter",,mean,0,600,27,g033:E003 g044:E003,g033:E003 g044:E003,2,2
+3,383,default,,parametric,0,600,28,,,0,0
+3,383,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,384,default,,parametric,0,600,37,,,0,0
+3,384,"mean trend, no filter",,mean,0,600,36,,,0,0
+3,385,default,,parametric,0,600,32,,,0,0
+3,385,"mean trend, no filter",,mean,0,600,26,,,0,0
+3,386,default,,parametric,0,600,24,,,0,0
+3,386,"mean trend, no filter",,mean,0,600,22,,,0,0
+3,387,default,,parametric,0,600,41,g016:E005 g052:E005,g016:E005 g052:E005,2,2
+3,387,"mean trend, no filter",,mean,0,600,34,,g016:E005 g052:E005,0,2
+3,388,default,,parametric,0,600,28,,,0,0
+3,388,"mean trend, no filter",,mean,0,600,28,,,0,0
+3,389,default,,parametric,0,600,43,g003:E006,g001:E001 g003:E006,1,2
+3,389,"mean trend, no filter",,mean,0,600,40,g003:E006,g001:E001 g003:E006,1,2
+3,390,default,,parametric,0,600,50,g009:E004 g015:E004,g009:E004 g015:E004,2,2
+3,390,"mean trend, no filter",,mean,0,600,47,g015:E004,g009:E004 g015:E004,1,2
+3,391,default,,parametric,0,600,40,,,0,0
+3,391,"mean trend, no filter",,mean,0,600,39,,,0,0
+3,392,default,,parametric,0,600,31,g010:E002 g058:E006,g010:E002 g058:E006,2,2
+3,392,"mean trend, no filter",,mean,0,600,28,g010:E002 g058:E006,g010:E002 g058:E006,2,2
+3,393,default,,parametric,0,600,47,g009:E005 g069:E005,g009:E005 g048:E004 g069:E005,2,3
+3,393,"mean trend, no filter",,mean,0,600,42,g009:E005 g069:E005,g009:E005 g069:E005,2,2
+3,394,default,,parametric,0,600,23,,,0,0
+3,394,"mean trend, no filter",,mean,0,600,18,g074:E001,g074:E001,1,1
+3,395,default,,parametric,0,600,26,,,0,0
+3,395,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,396,default,,parametric,0,600,41,,,0,0
+3,396,"mean trend, no filter",,mean,0,600,39,,,0,0
+3,397,default,,parametric,0,600,35,,,0,0
+3,397,"mean trend, no filter",,mean,0,600,35,,,0,0
+3,398,default,,parametric,0,600,34,g015:E001 g042:E001 g086:E006,g010:E003 g015:E001 g020:E006 g042:E001 g050:E002 g067:E001 g067:E003 g070:E004 g078:E002 g086:E004 g086:E006,2,5
+3,398,"mean trend, no filter",,mean,0,600,30,g042:E001,g042:E001,1,1
+3,399,default,,parametric,0,600,30,,g078:E002 g078:E005 g086:E002,0,0
+3,399,"mean trend, no filter",,mean,0,600,28,,g086:E002,0,1
+3,400,default,,parametric,0,600,49,g054:E002,g008:E004 g010:E004 g054:E002,1,3
+3,400,"mean trend, no filter",,mean,0,600,42,g054:E002,g054:E002,1,1
+3,401,default,,parametric,0,600,37,,,0,0
+3,401,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,402,default,,parametric,0,600,53,g067:E006,g067:E006,1,1
+3,402,"mean trend, no filter",,mean,0,600,49,,g067:E006,0,1
+3,403,default,,parametric,0,600,37,,,0,0
+3,403,"mean trend, no filter",,mean,0,600,33,,,0,0
+3,404,default,,parametric,0,600,37,g054:E002 g062:E001,g054:E002 g062:E001,2,2
+3,404,"mean trend, no filter",,mean,0,600,35,g054:E002 g062:E001,g054:E002 g062:E001,2,2
+3,405,default,,parametric,0,600,31,,,0,0
+3,405,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,406,default,,parametric,0,600,35,,,0,0
+3,406,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,407,default,,parametric,0,600,25,,,0,0
+3,407,"mean trend, no filter",,mean,0,600,21,,,0,0
+3,408,default,,parametric,0,600,28,,,0,0
+3,408,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,409,default,,parametric,0,599,23,,g049:E005,0,1
+3,409,"mean trend, no filter",,mean,0,599,20,g049:E005,g049:E005,1,1
+3,410,default,,parametric,0,600,39,g056:E003,g056:E003 g071:E002,1,2
+3,410,"mean trend, no filter",,mean,0,600,32,,,0,0
+3,411,default,,parametric,0,600,25,,,0,0
+3,411,"mean trend, no filter",,mean,0,600,26,,,0,0
+3,412,default,,parametric,0,600,26,,,0,0
+3,412,"mean trend, no filter",,mean,0,600,28,,,0,0
+3,413,default,,parametric,0,600,21,,,0,0
+3,413,"mean trend, no filter",,mean,0,600,21,,,0,0
+3,414,default,,parametric,0,600,29,,,0,0
+3,414,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,415,default,,parametric,0,600,28,g001:E004,g001:E004,1,1
+3,415,"mean trend, no filter",,mean,0,600,27,g001:E004,g001:E004,1,1
+3,416,default,,parametric,0,600,38,g016:E005,g016:E005 g057:E002 g070:E006,1,3
+3,416,"mean trend, no filter",,mean,0,600,32,g016:E005,g016:E005,1,1
+3,417,default,,parametric,0,600,25,,,0,0
+3,417,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,418,default,,parametric,0,600,33,g026:E005 g033:E005,g026:E005 g033:E005,2,2
+3,418,"mean trend, no filter",,mean,0,600,35,g026:E005 g033:E005,g026:E005 g033:E005,2,2
+3,419,default,,parametric,0,600,26,,,0,0
+3,419,"mean trend, no filter",,mean,0,600,28,,,0,0
+3,420,default,,parametric,0,600,38,,,0,0
+3,420,"mean trend, no filter",,mean,0,600,38,,,0,0
+3,421,default,,parametric,0,600,33,,,0,0
+3,421,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,422,default,,parametric,0,600,25,,,0,0
+3,422,"mean trend, no filter",,mean,0,600,21,,,0,0
+3,423,default,,parametric,0,600,29,,,0,0
+3,423,"mean trend, no filter",,mean,0,600,26,,g029:E003,0,1
+3,424,default,,parametric,0,600,30,g027:E001,g027:E001,1,1
+3,424,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,425,default,,parametric,0,599,38,g009:E005 g061:E006,g009:E005 g061:E006,1,2
+3,425,"mean trend, no filter",,mean,0,599,38,g009:E005 g061:E006,g009:E005 g061:E006,1,2
+3,426,default,,parametric,0,600,40,g048:E001 g098:E006,g014:E005 g048:E001 g098:E006,2,3
+3,426,"mean trend, no filter",,mean,0,600,39,g048:E001 g098:E006,g014:E005 g048:E001 g098:E006,1,3
+3,427,default,,parametric,0,600,29,,,0,0
+3,427,"mean trend, no filter",,mean,0,600,28,,,0,0
+3,428,default,,parametric,0,600,25,,,0,0
+3,428,"mean trend, no filter",,mean,0,600,26,,,0,0
+3,429,default,,parametric,0,600,36,g004:E006 g012:E002,g004:E006 g012:E002,2,2
+3,429,"mean trend, no filter",,mean,0,600,35,,g004:E006 g012:E002,0,2
+3,430,default,,parametric,0,600,39,,,0,0
+3,430,"mean trend, no filter",,mean,0,600,36,,,0,0
+3,431,default,,parametric,0,600,41,g042:E006 g070:E004 g093:E002 g093:E006,g042:E006 g070:E004 g093:E002 g093:E006,2,3
+3,431,"mean trend, no filter",,mean,0,600,40,g042:E006 g070:E004 g093:E002 g093:E006,g042:E006 g070:E004 g093:E002 g093:E006,3,3
+3,432,default,,parametric,0,600,24,,,0,0
+3,432,"mean trend, no filter",,mean,0,600,22,,,0,0
+3,433,default,,parametric,0,600,28,,,0,0
+3,433,"mean trend, no filter",,mean,0,600,28,,,0,0
+3,434,default,,parametric,0,600,25,,,0,0
+3,434,"mean trend, no filter",,mean,0,600,19,,,0,0
+3,435,default,,parametric,0,600,21,,,0,0
+3,435,"mean trend, no filter",,mean,0,600,19,,,0,0
+3,436,default,,parametric,0,600,33,,g015:E005,0,1
+3,436,"mean trend, no filter",,mean,0,600,31,,,0,0
+3,437,default,,parametric,0,600,35,,,0,0
+3,437,"mean trend, no filter",,mean,0,600,36,,,0,0
+3,438,default,,parametric,0,600,33,,,0,0
+3,438,"mean trend, no filter",,mean,0,600,32,,,0,0
+3,439,default,,parametric,0,600,41,,,0,0
+3,439,"mean trend, no filter",,mean,0,600,41,,,0,0
+3,440,default,,parametric,0,600,48,g026:E001 g026:E005 g051:E006 g080:E001,g026:E001 g026:E005 g051:E006 g080:E001,2,3
+3,440,"mean trend, no filter",,mean,0,600,45,g026:E001 g026:E005 g051:E006 g080:E001,g026:E001 g026:E005 g051:E006 g080:E001,2,3
+3,441,default,,parametric,0,600,34,,g059:E006,0,1
+3,441,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,442,default,,parametric,0,600,40,g064:E006,g064:E006,1,1
+3,442,"mean trend, no filter",,mean,0,600,34,g064:E006,g053:E001 g064:E006,1,2
+3,443,default,,parametric,0,600,25,,,0,0
+3,443,"mean trend, no filter",,mean,0,600,24,,,0,0
+3,444,default,,parametric,0,600,36,,,0,0
+3,444,"mean trend, no filter",,mean,0,600,35,,,0,0
+3,445,default,,parametric,0,600,30,,,0,0
+3,445,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,446,default,,parametric,0,600,37,g026:E002 g026:E003,g026:E002 g026:E003,1,1
+3,446,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,447,default,,parametric,0,600,40,,,0,0
+3,447,"mean trend, no filter",,mean,0,600,37,,g004:E004 g029:E006 g078:E001,0,2
+3,448,default,,parametric,0,600,29,g020:E001 g052:E004,g020:E001 g052:E004 g060:E003,2,3
+3,448,"mean trend, no filter",,mean,0,600,31,g020:E001 g052:E004 g060:E003,g020:E001 g052:E004 g060:E003,2,3
+3,449,default,,parametric,0,600,30,g039:E002,g039:E002 g076:E003,1,2
+3,449,"mean trend, no filter",,mean,0,600,33,,,0,0
+3,450,default,,parametric,0,600,35,,,0,0
+3,450,"mean trend, no filter",,mean,0,600,29,,,0,0
+3,451,default,,parametric,0,600,34,,,0,0
+3,451,"mean trend, no filter",,mean,0,600,34,,,0,0
+3,452,default,,parametric,0,600,26,g073:E003,g073:E003 g084:E004,1,2
+3,452,"mean trend, no filter",,mean,0,600,25,,g073:E003 g084:E004,0,1
+3,453,default,,parametric,0,600,51,g088:E005,g049:E004 g088:E005,1,2
+3,453,"mean trend, no filter",,mean,0,600,51,g088:E005,g049:E004 g088:E005,1,2
+3,454,default,,parametric,0,599,23,g097:E002,g097:E002,1,1
+3,454,"mean trend, no filter",,mean,0,599,21,,,0,0
+3,455,default,,parametric,0,600,32,,,0,0
+3,455,"mean trend, no filter",,mean,0,600,34,,,0,0
+3,456,default,,parametric,0,600,21,,,0,0
+3,456,"mean trend, no filter",,mean,0,600,20,,,0,0
+3,457,default,,parametric,0,600,24,,,0,0
+3,457,"mean trend, no filter",,mean,0,600,24,,,0,0
+3,458,default,,parametric,0,600,38,,,0,0
+3,458,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,459,default,,parametric,0,600,34,,,0,0
+3,459,"mean trend, no filter",,mean,0,600,34,,,0,0
+3,460,default,,parametric,0,599,46,,,0,0
+3,460,"mean trend, no filter",,mean,0,599,42,,,0,0
+3,461,default,,parametric,0,600,37,g000:E001 g079:E005 g086:E002,g000:E001 g029:E001 g079:E005 g086:E002,1,3
+3,461,"mean trend, no filter",,mean,0,600,33,g000:E001,g000:E001,1,1
+3,462,default,,parametric,0,600,29,,,0,0
+3,462,"mean trend, no filter",,mean,0,600,26,,,0,0
+3,463,default,,parametric,0,600,38,g017:E002,g017:E002,1,1
+3,463,"mean trend, no filter",,mean,0,600,34,,g017:E002,0,1
+3,464,default,,parametric,0,600,24,,,0,0
+3,464,"mean trend, no filter",,mean,0,600,21,,,0,0
+3,465,default,,parametric,0,600,36,,,0,0
+3,465,"mean trend, no filter",,mean,0,600,35,,,0,0
+3,466,default,,parametric,0,600,42,g048:E006,g048:E006,1,1
+3,466,"mean trend, no filter",,mean,0,600,39,g048:E006,g048:E006,1,1
+3,467,default,,parametric,0,600,31,,,0,0
+3,467,"mean trend, no filter",,mean,0,600,23,,,0,0
+3,468,default,,parametric,0,600,34,,g017:E002 g024:E004,0,1
+3,468,"mean trend, no filter",,mean,0,600,31,,,0,0
+3,469,default,,parametric,0,600,27,,,0,0
+3,469,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,470,default,,parametric,0,600,28,,g027:E003 g029:E003,0,1
+3,470,"mean trend, no filter",,mean,0,600,31,,g027:E003 g029:E003,0,2
+3,471,default,,parametric,0,600,29,,,0,0
+3,471,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,472,default,,parametric,0,600,29,,,0,0
+3,472,"mean trend, no filter",,mean,0,600,28,,,0,0
+3,473,default,,parametric,0,600,46,,,0,0
+3,473,"mean trend, no filter",,mean,0,600,42,,,0,0
+3,474,default,,parametric,0,600,30,,,0,0
+3,474,"mean trend, no filter",,mean,0,600,25,,,0,0
+3,475,default,,parametric,0,600,27,,,0,0
+3,475,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,476,default,,parametric,0,600,34,,,0,0
+3,476,"mean trend, no filter",,mean,0,600,28,,,0,0
+3,477,default,,parametric,0,600,29,g045:E003,g045:E003,1,1
+3,477,"mean trend, no filter",,mean,0,600,29,g045:E003,g045:E003,1,1
+3,478,default,,parametric,0,600,40,g019:E001 g089:E005,g019:E001 g089:E005,2,2
+3,478,"mean trend, no filter",,mean,0,600,33,g019:E001 g089:E005,g019:E001 g089:E005,2,2
+3,479,default,,parametric,0,600,36,g064:E002,g000:E005 g064:E002,1,2
+3,479,"mean trend, no filter",,mean,0,600,32,,,0,0
+3,480,default,,parametric,0,600,32,g016:E003 g033:E001,g016:E003 g033:E001,2,2
+3,480,"mean trend, no filter",,mean,0,600,33,g016:E003 g033:E001,g016:E003 g033:E001,2,2
+3,481,default,,parametric,0,599,38,,,0,0
+3,481,"mean trend, no filter",,mean,0,599,36,,,0,0
+3,482,default,,parametric,0,600,31,g015:E006,g015:E006,1,1
+3,482,"mean trend, no filter",,mean,0,600,29,g015:E006,g015:E006,1,1
+3,483,default,,parametric,0,600,35,,,0,0
+3,483,"mean trend, no filter",,mean,0,600,34,g005:E005,g005:E005,1,1
+3,484,default,,parametric,0,600,31,,,0,0
+3,484,"mean trend, no filter",,mean,0,600,30,,,0,0
+3,485,default,,parametric,0,600,41,,,0,0
+3,485,"mean trend, no filter",,mean,0,600,39,,,0,0
+3,486,default,,parametric,0,599,29,,,0,0
+3,486,"mean trend, no filter",,mean,0,599,32,,,0,0
+3,487,default,,parametric,0,599,27,,,0,0
+3,487,"mean trend, no filter",,mean,0,599,21,,,0,0
+3,488,default,,parametric,0,600,36,,g063:E001,0,1
+3,488,"mean trend, no filter",,mean,0,600,40,,,0,0
+3,489,default,,parametric,0,600,49,,,0,0
+3,489,"mean trend, no filter",,mean,0,600,45,,,0,0
+3,490,default,,parametric,0,600,32,,,0,0
+3,490,"mean trend, no filter",,mean,0,600,33,,,0,0
+3,491,default,,parametric,0,600,28,,,0,0
+3,491,"mean trend, no filter",,mean,0,600,26,,,0,0
+3,492,default,,parametric,0,600,31,,g083:E003,0,1
+3,492,"mean trend, no filter",,mean,0,600,27,,,0,0
+3,493,default,,parametric,0,600,27,,,0,0
+3,493,"mean trend, no filter",,mean,0,600,24,,,0,0
+3,494,default,,parametric,0,599,35,g021:E003,g021:E003,1,1
+3,494,"mean trend, no filter",,mean,0,599,31,g021:E003,g021:E003,1,1
+3,495,default,,parametric,0,600,33,g025:E002 g025:E005,g025:E002 g025:E005 g035:E005 g053:E006,1,1
+3,495,"mean trend, no filter",,mean,0,600,32,g025:E002 g025:E005 g053:E006,g025:E002 g025:E005 g035:E005 g053:E006,1,2
+3,496,default,,parametric,0,600,37,g063:E004,g063:E004,1,1
+3,496,"mean trend, no filter",,mean,0,600,38,g063:E004,g063:E004,1,1
+3,497,default,,parametric,0,600,41,,,0,0
+3,497,"mean trend, no filter",,mean,0,600,32,g035:E003,g035:E003,1,1
+3,498,default,,parametric,0,600,32,g089:E005,g089:E005,1,1
+3,498,"mean trend, no filter",,mean,0,600,26,,g089:E005,0,1
+3,499,default,,parametric,0,600,22,,,0,0
+3,499,"mean trend, no filter",,mean,0,600,23,,,0,0
+3,500,default,,parametric,0,600,34,,,0,0
+3,500,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,1,default,,parametric,0,600,29,,,0,0
+5,1,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,2,default,,parametric,0,600,35,g002:E006 g043:E005,g002:E006 g043:E005,1,2
+5,2,"mean trend, no filter",,mean,0,600,35,g002:E006 g043:E005,g002:E006 g043:E005,1,2
+5,3,default,,parametric,0,600,40,,g037:E004,0,1
+5,3,"mean trend, no filter",,mean,0,600,40,,g037:E004,0,1
+5,4,default,,parametric,0,600,36,g080:E005,g080:E005,1,1
+5,4,"mean trend, no filter",,mean,0,600,35,g080:E005,g080:E005,1,1
+5,5,default,,parametric,0,600,38,,g002:E003,0,1
+5,5,"mean trend, no filter",,mean,0,600,34,,,0,0
+5,6,default,,parametric,0,600,37,,,0,0
+5,6,"mean trend, no filter",,mean,0,600,33,,,0,0
+5,7,default,,parametric,0,600,46,,,0,0
+5,7,"mean trend, no filter",,mean,0,600,43,,,0,0
+5,8,default,,parametric,0,600,27,,,0,0
+5,8,"mean trend, no filter",,mean,0,600,25,,,0,0
+5,9,default,,parametric,0,600,32,,,0,0
+5,9,"mean trend, no filter",,mean,0,600,32,,,0,0
+5,10,default,,parametric,0,600,31,,,0,0
+5,10,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,11,default,,parametric,0,600,38,,,0,0
+5,11,"mean trend, no filter",,mean,0,600,34,,,0,0
+5,12,default,,parametric,0,600,36,g070:E001,g070:E001,1,1
+5,12,"mean trend, no filter",,mean,0,600,35,,,0,0
+5,13,default,,parametric,0,600,23,,,0,0
+5,13,"mean trend, no filter",,mean,0,600,23,,,0,0
+5,14,default,,parametric,0,600,42,g084:E006,g011:E001 g084:E006,1,2
+5,14,"mean trend, no filter",,mean,0,600,36,g084:E006,g084:E006,1,1
+5,15,default,,parametric,0,600,27,,,0,0
+5,15,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,16,default,,parametric,0,600,27,,,0,0
+5,16,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,17,default,,parametric,0,600,33,g086:E001,g086:E001,1,1
+5,17,"mean trend, no filter",,mean,0,600,27,,g086:E001,0,1
+5,18,default,,parametric,0,600,26,g048:E005 g053:E003,g048:E005 g053:E003 g053:E004,2,2
+5,18,"mean trend, no filter",,mean,0,600,26,g048:E005 g053:E003 g058:E005,g048:E005 g053:E003 g053:E004 g058:E005 g075:E005,3,4
+5,19,default,,parametric,0,600,45,g034:E006,g034:E006,1,1
+5,19,"mean trend, no filter",,mean,0,600,41,g034:E006,g034:E006,1,1
+5,20,default,,parametric,0,600,29,g038:E006,g038:E006,1,1
+5,20,"mean trend, no filter",,mean,0,600,30,g038:E006,g038:E006,1,1
+5,21,default,,parametric,0,600,32,,,0,0
+5,21,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,22,default,,parametric,0,600,32,,g019:E002,0,1
+5,22,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,23,default,,parametric,0,600,30,,,0,0
+5,23,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,24,default,,parametric,0,600,31,,,0,0
+5,24,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,25,default,,parametric,0,600,41,,g012:E002 g070:E004,0,2
+5,25,"mean trend, no filter",,mean,0,600,34,,,0,0
+5,26,default,,parametric,0,600,33,,,0,0
+5,26,"mean trend, no filter",,mean,0,600,37,,,0,0
+5,27,default,,parametric,0,600,28,,g035:E005 g095:E002,0,1
+5,27,"mean trend, no filter",,mean,0,600,21,,,0,0
+5,28,default,,parametric,0,600,34,,,0,0
+5,28,"mean trend, no filter",,mean,0,600,33,,,0,0
+5,29,default,,parametric,0,600,40,,,0,0
+5,29,"mean trend, no filter",,mean,0,600,33,,,0,0
+5,30,default,,parametric,0,600,29,,,0,0
+5,30,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,31,default,,parametric,0,600,37,g067:E004,g067:E004,1,1
+5,31,"mean trend, no filter",,mean,0,600,32,,g067:E004,0,1
+5,32,default,,parametric,0,600,33,,g048:E003,0,1
+5,32,"mean trend, no filter",,mean,0,600,33,,,0,0
+5,33,default,,parametric,0,600,40,,,0,0
+5,33,"mean trend, no filter",,mean,0,600,36,,,0,0
+5,34,default,,parametric,0,600,35,,,0,0
+5,34,"mean trend, no filter",,mean,0,600,35,,g095:E006,0,1
+5,35,default,,parametric,0,600,35,,,0,0
+5,35,"mean trend, no filter",,mean,0,600,34,,,0,0
+5,36,default,,parametric,0,600,23,,,0,0
+5,36,"mean trend, no filter",,mean,0,600,23,,,0,0
+5,37,default,,parametric,0,600,23,,,0,0
+5,37,"mean trend, no filter",,mean,0,600,24,,,0,0
+5,38,default,,parametric,0,600,33,,,0,0
+5,38,"mean trend, no filter",,mean,0,600,30,,,0,0
+5,39,default,,parametric,0,600,28,,,0,0
+5,39,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,40,default,,parametric,0,600,35,g000:E005,g000:E005,1,1
+5,40,"mean trend, no filter",,mean,0,600,33,g000:E005,g000:E005,1,1
+5,41,default,,parametric,0,600,29,g023:E002,g023:E002,1,1
+5,41,"mean trend, no filter",,mean,0,600,23,g023:E002,g023:E002,1,1
+5,42,default,,parametric,0,600,28,,g024:E004,0,1
+5,42,"mean trend, no filter",,mean,0,600,27,,g024:E004,0,1
+5,43,default,,parametric,0,600,37,,,0,0
+5,43,"mean trend, no filter",,mean,0,600,36,,,0,0
+5,44,default,,parametric,0,600,27,,,0,0
+5,44,"mean trend, no filter",,mean,0,600,26,,,0,0
+5,45,default,,parametric,0,600,27,,,0,0
+5,45,"mean trend, no filter",,mean,0,600,23,,,0,0
+5,46,default,,parametric,0,600,40,,,0,0
+5,46,"mean trend, no filter",,mean,0,600,40,,,0,0
+5,47,default,,parametric,0,600,26,,,0,0
+5,47,"mean trend, no filter",,mean,0,600,26,,,0,0
+5,48,default,,parametric,0,600,33,,,0,0
+5,48,"mean trend, no filter",,mean,0,600,32,,,0,0
+5,49,default,,parametric,0,600,36,,,0,0
+5,49,"mean trend, no filter",,mean,0,600,37,,,0,0
+5,50,default,,parametric,0,600,26,,,0,0
+5,50,"mean trend, no filter",,mean,0,600,23,,,0,0
+5,51,default,,parametric,0,600,27,,g072:E004,0,1
+5,51,"mean trend, no filter",,mean,0,600,25,g072:E004,g072:E004,1,1
+5,52,default,,parametric,0,600,25,,,0,0
+5,52,"mean trend, no filter",,mean,0,600,25,,,0,0
+5,53,default,,parametric,0,600,47,g055:E003,g055:E003,1,1
+5,53,"mean trend, no filter",,mean,0,600,42,g055:E003,g055:E003,1,1
+5,54,default,,parametric,0,600,21,,,0,0
+5,54,"mean trend, no filter",,mean,0,600,18,,,0,0
+5,55,default,,parametric,0,600,26,,,0,0
+5,55,"mean trend, no filter",,mean,0,600,24,,,0,0
+5,56,default,,parametric,0,600,22,,,0,0
+5,56,"mean trend, no filter",,mean,0,600,22,,,0,0
+5,57,default,,parametric,0,600,37,,,0,0
+5,57,"mean trend, no filter",,mean,0,600,39,,,0,0
+5,58,default,,parametric,0,600,30,,,0,0
+5,58,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,59,default,,parametric,0,600,34,,,0,0
+5,59,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,60,default,,parametric,0,600,32,g037:E001,g037:E001,1,1
+5,60,"mean trend, no filter",,mean,0,600,30,g037:E001,g037:E001,1,1
+5,61,default,,parametric,0,600,39,,,0,0
+5,61,"mean trend, no filter",,mean,0,600,37,,,0,0
+5,62,default,,parametric,0,600,34,,,0,0
+5,62,"mean trend, no filter",,mean,0,600,35,,,0,0
+5,63,default,,parametric,0,600,31,,,0,0
+5,63,"mean trend, no filter",,mean,0,600,32,,,0,0
+5,64,default,,parametric,0,600,39,g003:E006,g003:E006,1,1
+5,64,"mean trend, no filter",,mean,0,600,40,g003:E006,g003:E006,1,1
+5,65,default,,parametric,0,600,29,,,0,0
+5,65,"mean trend, no filter",,mean,0,600,26,,,0,0
+5,66,default,,parametric,0,600,38,,,0,0
+5,66,"mean trend, no filter",,mean,0,600,42,,,0,0
+5,67,default,,parametric,0,600,50,g064:E004,g050:E003 g064:E004,1,2
+5,67,"mean trend, no filter",,mean,0,600,41,g064:E004,g064:E004,1,1
+5,68,default,,parametric,0,600,27,,,0,0
+5,68,"mean trend, no filter",,mean,0,600,26,,,0,0
+5,69,default,,parametric,0,600,33,,,0,0
+5,69,"mean trend, no filter",,mean,0,600,33,g041:E006,g041:E006,1,1
+5,70,default,,parametric,0,600,33,,,0,0
+5,70,"mean trend, no filter",,mean,0,600,32,,,0,0
+5,71,default,,parametric,0,600,30,,,0,0
+5,71,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,72,default,,parametric,0,600,30,,,0,0
+5,72,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,73,default,,parametric,0,600,21,,,0,0
+5,73,"mean trend, no filter",,mean,0,600,23,,g066:E002,0,1
+5,74,default,,parametric,0,600,32,,,0,0
+5,74,"mean trend, no filter",,mean,0,600,30,,,0,0
+5,75,default,,parametric,0,600,33,,,0,0
+5,75,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,76,default,,parametric,0,600,25,,,0,0
+5,76,"mean trend, no filter",,mean,0,600,24,,,0,0
+5,77,default,,parametric,0,600,36,,,0,0
+5,77,"mean trend, no filter",,mean,0,600,36,,,0,0
+5,78,default,,parametric,0,600,29,,,0,0
+5,78,"mean trend, no filter",,mean,0,600,26,,,0,0
+5,79,default,,parametric,0,600,20,,,0,0
+5,79,"mean trend, no filter",,mean,0,600,19,,,0,0
+5,80,default,,parametric,0,600,42,g069:E005,g069:E005 g085:E006,1,2
+5,80,"mean trend, no filter",,mean,0,600,42,g069:E005,g069:E005 g085:E006,1,2
+5,81,default,,parametric,0,600,56,,g044:E003,0,1
+5,81,"mean trend, no filter",,mean,0,600,51,,,0,0
+5,82,default,,parametric,0,600,31,,g072:E001,0,1
+5,82,"mean trend, no filter",,mean,0,600,33,,g072:E001,0,1
+5,83,default,,parametric,0,600,36,g037:E002 g044:E002,g037:E002 g044:E002,2,2
+5,83,"mean trend, no filter",,mean,0,600,33,g044:E002,g037:E002 g044:E002,1,2
+5,84,default,,parametric,0,600,36,,g003:E002,0,1
+5,84,"mean trend, no filter",,mean,0,600,33,,g003:E002,0,1
+5,85,default,,parametric,0,600,38,,,0,0
+5,85,"mean trend, no filter",,mean,0,600,36,,,0,0
+5,86,default,,parametric,0,600,33,,,0,0
+5,86,"mean trend, no filter",,mean,0,600,26,,,0,0
+5,87,default,,parametric,0,600,33,,,0,0
+5,87,"mean trend, no filter",,mean,0,600,34,,,0,0
+5,88,default,,parametric,0,600,38,,,0,0
+5,88,"mean trend, no filter",,mean,0,600,38,,,0,0
+5,89,default,,parametric,0,600,41,,,0,0
+5,89,"mean trend, no filter",,mean,0,600,39,,,0,0
+5,90,default,,parametric,0,600,24,,,0,0
+5,90,"mean trend, no filter",,mean,0,600,24,,,0,0
+5,91,default,,parametric,0,600,36,,,0,0
+5,91,"mean trend, no filter",,mean,0,600,34,,,0,0
+5,92,default,,parametric,0,600,42,,,0,0
+5,92,"mean trend, no filter",,mean,0,600,44,,,0,0
+5,93,default,,parametric,0,600,28,,,0,0
+5,93,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,94,default,,parametric,0,600,32,g033:E001,g033:E001,1,1
+5,94,"mean trend, no filter",,mean,0,600,34,,g033:E001,0,1
+5,95,default,,parametric,0,600,28,,,0,0
+5,95,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,96,default,,parametric,0,600,31,,,0,0
+5,96,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,97,default,,parametric,0,600,26,,,0,0
+5,97,"mean trend, no filter",,mean,0,600,27,,g062:E002,0,1
+5,98,default,,parametric,0,599,39,,,0,0
+5,98,"mean trend, no filter",,mean,0,599,31,,,0,0
+5,99,default,,parametric,0,600,34,,,0,0
+5,99,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,100,default,,parametric,0,600,28,g023:E001,g023:E001,1,1
+5,100,"mean trend, no filter",,mean,0,600,27,g023:E001,g023:E001,1,1
+5,101,default,,parametric,0,600,40,,,0,0
+5,101,"mean trend, no filter",,mean,0,600,38,,,0,0
+5,102,default,,parametric,0,600,29,,,0,0
+5,102,"mean trend, no filter",,mean,0,600,31,,g098:E002,0,1
+5,103,default,,parametric,0,600,36,,,0,0
+5,103,"mean trend, no filter",,mean,0,600,30,,,0,0
+5,104,default,,parametric,0,600,29,,,0,0
+5,104,"mean trend, no filter",,mean,0,600,30,,,0,0
+5,105,default,,parametric,0,599,32,g002:E006,g002:E006,1,1
+5,105,"mean trend, no filter",,mean,0,599,34,,g002:E006,0,1
+5,106,default,,parametric,0,600,26,,,0,0
+5,106,"mean trend, no filter",,mean,0,600,24,,,0,0
+5,107,default,,parametric,0,600,40,,g039:E003,0,1
+5,107,"mean trend, no filter",,mean,0,600,37,,,0,0
+5,108,default,,parametric,0,600,32,g075:E002 g097:E001 g097:E003,g075:E002 g097:E001 g097:E003,2,2
+5,108,"mean trend, no filter",,mean,0,600,30,g075:E002 g097:E001 g097:E003,g075:E002 g097:E001 g097:E003,1,2
+5,109,default,,parametric,0,600,25,,,0,0
+5,109,"mean trend, no filter",,mean,0,600,25,,,0,0
+5,110,default,,parametric,0,600,41,g076:E002,g047:E004 g076:E002,1,2
+5,110,"mean trend, no filter",,mean,0,600,35,g076:E002,g076:E002,1,1
+5,111,default,,parametric,0,600,50,,g053:E002,0,1
+5,111,"mean trend, no filter",,mean,0,600,48,,,0,0
+5,112,default,,parametric,0,600,17,,,0,0
+5,112,"mean trend, no filter",,mean,0,600,14,,,0,0
+5,113,default,,parametric,0,600,39,,,0,0
+5,113,"mean trend, no filter",,mean,0,600,38,,,0,0
+5,114,default,,parametric,0,600,38,,,0,0
+5,114,"mean trend, no filter",,mean,0,600,38,,,0,0
+5,115,default,,parametric,0,600,30,,,0,0
+5,115,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,116,default,,parametric,0,600,38,g021:E004 g035:E003,g021:E004 g035:E003,1,2
+5,116,"mean trend, no filter",,mean,0,600,36,g021:E004 g035:E003,g021:E004 g035:E003,2,2
+5,117,default,,parametric,0,600,28,,,0,0
+5,117,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,118,default,,parametric,0,600,31,,,0,0
+5,118,"mean trend, no filter",,mean,0,600,33,,,0,0
+5,119,default,,parametric,0,600,41,,g033:E005,0,1
+5,119,"mean trend, no filter",,mean,0,600,40,,,0,0
+5,120,default,,parametric,0,600,45,g045:E005,g027:E005 g045:E005 g078:E004,1,2
+5,120,"mean trend, no filter",,mean,0,600,38,g045:E005,g045:E005,1,1
+5,121,default,,parametric,0,600,30,,,0,0
+5,121,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,122,default,,parametric,0,600,22,,,0,0
+5,122,"mean trend, no filter",,mean,0,600,22,,,0,0
+5,123,default,,parametric,0,600,31,g001:E006 g014:E003 g014:E006 g057:E003 g089:E001,g000:E001 g001:E006 g014:E003 g014:E006 g057:E003 g089:E001,4,5
+5,123,"mean trend, no filter",,mean,0,600,33,g001:E006 g014:E003 g014:E006 g057:E003 g089:E001,g001:E006 g014:E003 g014:E006 g057:E003 g089:E001,4,4
+5,124,default,,parametric,0,600,38,,,0,0
+5,124,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,125,default,,parametric,0,600,28,,,0,0
+5,125,"mean trend, no filter",,mean,0,600,29,g082:E002,g082:E002,1,1
+5,126,default,,parametric,0,600,36,,,0,0
+5,126,"mean trend, no filter",,mean,0,600,34,,,0,0
+5,127,default,,parametric,0,600,40,g048:E005,g048:E002 g048:E005 g082:E003,1,1
+5,127,"mean trend, no filter",,mean,0,600,37,,g048:E005,0,1
+5,128,default,,parametric,0,600,25,,,0,0
+5,128,"mean trend, no filter",,mean,0,600,24,,,0,0
+5,129,default,,parametric,0,600,34,,,0,0
+5,129,"mean trend, no filter",,mean,0,600,32,,,0,0
+5,130,default,,parametric,0,600,30,,,0,0
+5,130,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,131,default,,parametric,0,600,29,g005:E005 g049:E005,g000:E004 g005:E005 g049:E005,1,3
+5,131,"mean trend, no filter",,mean,0,600,24,,g005:E005 g049:E005 g057:E002,0,3
+5,132,default,,parametric,0,600,31,,,0,0
+5,132,"mean trend, no filter",,mean,0,600,26,,,0,0
+5,133,default,,parametric,0,600,29,,,0,0
+5,133,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,134,default,,parametric,0,600,22,,,0,0
+5,134,"mean trend, no filter",,mean,0,600,22,,,0,0
+5,135,default,,parametric,0,600,34,,g047:E001 g085:E002,0,2
+5,135,"mean trend, no filter",,mean,0,600,34,g085:E002,g047:E001 g085:E002,1,2
+5,136,default,,parametric,0,600,29,g000:E003 g023:E005 g039:E004,g000:E003 g023:E005 g034:E001 g039:E004,3,4
+5,136,"mean trend, no filter",,mean,0,600,28,g023:E005,g000:E003 g023:E005 g034:E001 g039:E004,1,4
+5,137,default,,parametric,0,600,35,,,0,0
+5,137,"mean trend, no filter",,mean,0,600,32,,,0,0
+5,138,default,,parametric,0,600,34,,,0,0
+5,138,"mean trend, no filter",,mean,0,600,30,,g042:E003 g042:E004,0,0
+5,139,default,,parametric,0,600,32,,,0,0
+5,139,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,140,default,,parametric,0,600,37,,,0,0
+5,140,"mean trend, no filter",,mean,0,600,38,,,0,0
+5,141,default,,parametric,0,600,26,,,0,0
+5,141,"mean trend, no filter",,mean,0,600,25,,,0,0
+5,142,default,,parametric,0,600,31,,,0,0
+5,142,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,143,default,,parametric,0,600,23,,,0,0
+5,143,"mean trend, no filter",,mean,0,600,25,,,0,0
+5,144,default,,parametric,0,600,22,,,0,0
+5,144,"mean trend, no filter",,mean,0,600,21,,,0,0
+5,145,default,,parametric,0,600,22,,,0,0
+5,145,"mean trend, no filter",,mean,0,600,24,,,0,0
+5,146,default,,parametric,0,600,28,,,0,0
+5,146,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,147,default,,parametric,0,600,47,g037:E005,g037:E005,1,1
+5,147,"mean trend, no filter",,mean,0,600,40,g037:E005,g037:E005,1,1
+5,148,default,,parametric,0,600,24,,,0,0
+5,148,"mean trend, no filter",,mean,0,600,21,,,0,0
+5,149,default,,parametric,0,600,27,,g017:E003,0,1
+5,149,"mean trend, no filter",,mean,0,600,24,,g017:E003 g088:E001,0,2
+5,150,default,,parametric,0,600,37,g043:E004,g027:E002 g028:E005 g028:E006 g043:E004,1,3
+5,150,"mean trend, no filter",,mean,0,600,33,g043:E004,g027:E002 g028:E005 g028:E006 g043:E004,1,2
+5,151,default,,parametric,0,600,32,,,0,0
+5,151,"mean trend, no filter",,mean,0,600,35,,,0,0
+5,152,default,,parametric,0,600,31,,g048:E001,0,1
+5,152,"mean trend, no filter",,mean,0,600,28,,g048:E001 g049:E006,0,2
+5,153,default,,parametric,0,600,33,g032:E001,g032:E001 g066:E003,1,2
+5,153,"mean trend, no filter",,mean,0,600,31,g032:E001,g032:E001 g066:E003,1,2
+5,154,default,,parametric,0,600,34,,,0,0
+5,154,"mean trend, no filter",,mean,0,600,34,,,0,0
+5,155,default,,parametric,0,600,30,,,0,0
+5,155,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,156,default,,parametric,0,600,35,,,0,0
+5,156,"mean trend, no filter",,mean,0,600,34,,g068:E004,0,1
+5,157,default,,parametric,0,600,30,g008:E006,g008:E006 g081:E003 g088:E006,1,3
+5,157,"mean trend, no filter",,mean,0,600,30,g008:E006,g008:E006,1,1
+5,158,default,,parametric,0,600,32,,g009:E005 g079:E001 g084:E002,0,3
+5,158,"mean trend, no filter",,mean,0,600,32,,g009:E005 g079:E001,0,2
+5,159,default,,parametric,0,600,36,,,0,0
+5,159,"mean trend, no filter",,mean,0,600,34,,,0,0
+5,160,default,,parametric,0,600,36,,,0,0
+5,160,"mean trend, no filter",,mean,0,600,33,,,0,0
+5,161,default,,parametric,0,600,38,g043:E006 g077:E003 g081:E005,g043:E006 g077:E003 g081:E005,2,3
+5,161,"mean trend, no filter",,mean,0,600,35,g043:E006 g077:E003,g043:E006 g077:E003 g081:E005,1,3
+5,162,default,,parametric,0,600,48,,,0,0
+5,162,"mean trend, no filter",,mean,0,600,46,,,0,0
+5,163,default,,parametric,0,600,33,,,0,0
+5,163,"mean trend, no filter",,mean,0,600,32,,,0,0
+5,164,default,,parametric,0,600,39,g025:E002,g025:E002,1,1
+5,164,"mean trend, no filter",,mean,0,600,36,,g025:E002,0,1
+5,165,default,,parametric,0,600,32,,g071:E004 g098:E005,0,1
+5,165,"mean trend, no filter",,mean,0,600,33,,g071:E004 g098:E005,0,2
+5,166,default,,parametric,0,600,35,,,0,0
+5,166,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,167,default,,parametric,0,600,27,,,0,0
+5,167,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,168,default,,parametric,0,600,28,,,0,0
+5,168,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,169,default,,parametric,0,600,40,,,0,0
+5,169,"mean trend, no filter",,mean,0,600,33,,,0,0
+5,170,default,,parametric,0,600,41,g008:E001 g013:E006 g022:E002 g031:E006 g071:E004 g077:E002 g077:E004,g008:E001 g013:E006 g022:E002 g031:E006 g048:E003 g071:E004 g077:E002 g077:E004,6,7
+5,170,"mean trend, no filter",,mean,0,600,38,g008:E001 g013:E006 g022:E002 g031:E006 g071:E004 g077:E002 g077:E004,g008:E001 g013:E006 g022:E002 g031:E006 g070:E006 g071:E004 g077:E002 g077:E004,5,6
+5,171,default,,parametric,0,600,30,,g094:E002,0,1
+5,171,"mean trend, no filter",,mean,0,600,28,,g094:E002,0,1
+5,172,default,,parametric,0,600,24,,,0,0
+5,172,"mean trend, no filter",,mean,0,600,24,,,0,0
+5,173,default,,parametric,0,600,34,,,0,0
+5,173,"mean trend, no filter",,mean,0,600,35,,,0,0
+5,174,default,,parametric,0,600,23,,,0,0
+5,174,"mean trend, no filter",,mean,0,600,20,,,0,0
+5,175,default,,parametric,0,600,22,g013:E002 g046:E001 g074:E006,g013:E002 g046:E001 g074:E006,2,3
+5,175,"mean trend, no filter",,mean,0,600,23,g013:E002 g074:E006,g013:E002 g046:E001 g074:E006,2,3
+5,176,default,,parametric,0,600,42,,,0,0
+5,176,"mean trend, no filter",,mean,0,600,37,,,0,0
+5,177,default,,parametric,0,600,29,g050:E005 g075:E002,g050:E005 g075:E002,2,2
+5,177,"mean trend, no filter",,mean,0,600,28,,g050:E005 g075:E002,0,2
+5,178,default,,parametric,0,600,32,,,0,0
+5,178,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,179,default,,parametric,0,600,31,,,0,0
+5,179,"mean trend, no filter",,mean,0,600,24,,,0,0
+5,180,default,,parametric,0,600,39,,,0,0
+5,180,"mean trend, no filter",,mean,0,600,39,,,0,0
+5,181,default,,parametric,0,600,23,,,0,0
+5,181,"mean trend, no filter",,mean,0,600,24,,,0,0
+5,182,default,,parametric,0,600,39,g012:E003 g054:E001,g012:E003 g023:E001 g054:E001,2,3
+5,182,"mean trend, no filter",,mean,0,600,35,g012:E003 g054:E001,g012:E003 g054:E001,2,2
+5,183,default,,parametric,0,600,29,g073:E004,g073:E004,1,1
+5,183,"mean trend, no filter",,mean,0,600,26,g073:E004,g073:E004,1,1
+5,184,default,,parametric,0,600,29,,,0,0
+5,184,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,185,default,,parametric,0,600,26,,,0,0
+5,185,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,186,default,,parametric,0,600,25,,,0,0
+5,186,"mean trend, no filter",,mean,0,600,23,,,0,0
+5,187,default,,parametric,0,600,28,,,0,0
+5,187,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,188,default,,parametric,0,600,27,g090:E005,g090:E005,1,1
+5,188,"mean trend, no filter",,mean,0,600,27,g090:E005,g090:E005,1,1
+5,189,default,,parametric,0,600,33,,g073:E005,0,1
+5,189,"mean trend, no filter",,mean,0,600,30,,g073:E005,0,1
+5,190,default,,parametric,0,600,37,,g049:E003 g049:E004,0,1
+5,190,"mean trend, no filter",,mean,0,600,33,,g049:E003 g049:E004,0,0
+5,191,default,,parametric,0,600,36,,,0,0
+5,191,"mean trend, no filter",,mean,0,600,35,,,0,0
+5,192,default,,parametric,0,600,37,,,0,0
+5,192,"mean trend, no filter",,mean,0,600,36,,,0,0
+5,193,default,,parametric,0,600,30,g073:E002,g073:E002,1,1
+5,193,"mean trend, no filter",,mean,0,600,29,,g073:E002,0,1
+5,194,default,,parametric,0,600,41,,,0,0
+5,194,"mean trend, no filter",,mean,0,600,37,,,0,0
+5,195,default,,parametric,0,600,42,,,0,0
+5,195,"mean trend, no filter",,mean,0,600,37,,,0,0
+5,196,default,,parametric,0,600,29,g098:E001,g002:E001 g098:E001,1,2
+5,196,"mean trend, no filter",,mean,0,600,30,g098:E001,g002:E001 g098:E001,1,2
+5,197,default,,parametric,0,600,26,,,0,0
+5,197,"mean trend, no filter",,mean,0,600,21,,,0,0
+5,198,default,,parametric,0,600,36,,,0,0
+5,198,"mean trend, no filter",,mean,0,600,34,,,0,0
+5,199,default,,parametric,0,600,29,,,0,0
+5,199,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,200,default,,parametric,0,600,29,,,0,0
+5,200,"mean trend, no filter",,mean,0,600,26,,,0,0
+5,201,default,,parametric,0,600,30,,,0,0
+5,201,"mean trend, no filter",,mean,0,600,33,,,0,0
+5,202,default,,parametric,0,600,31,,,0,0
+5,202,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,203,default,,parametric,0,600,22,,,0,0
+5,203,"mean trend, no filter",,mean,0,600,24,,,0,0
+5,204,default,,parametric,0,600,25,,,0,0
+5,204,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,205,default,,parametric,0,600,31,,g052:E005,0,1
+5,205,"mean trend, no filter",,mean,0,600,33,,g052:E005,0,1
+5,206,default,,parametric,0,600,39,,g094:E005,0,1
+5,206,"mean trend, no filter",,mean,0,600,41,,,0,0
+5,207,default,,parametric,0,600,29,,,0,0
+5,207,"mean trend, no filter",,mean,0,600,24,,g035:E003,0,1
+5,208,default,,parametric,0,600,35,,,0,0
+5,208,"mean trend, no filter",,mean,0,600,36,,,0,0
+5,209,default,,parametric,0,600,36,g098:E005,g098:E005,1,1
+5,209,"mean trend, no filter",,mean,0,600,39,g098:E005,g098:E005,1,1
+5,210,default,,parametric,0,600,27,,,0,0
+5,210,"mean trend, no filter",,mean,0,600,25,,,0,0
+5,211,default,,parametric,0,600,29,,,0,0
+5,211,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,212,default,,parametric,0,600,33,,,0,0
+5,212,"mean trend, no filter",,mean,0,600,33,,,0,0
+5,213,default,,parametric,0,600,26,g062:E002,g038:E001 g062:E002,1,2
+5,213,"mean trend, no filter",,mean,0,600,24,g062:E002,g038:E001 g062:E002,1,2
+5,214,default,,parametric,0,600,36,g018:E006 g093:E003,g017:E005 g018:E006 g028:E002 g083:E004 g093:E003,2,5
+5,214,"mean trend, no filter",,mean,0,600,29,g018:E006 g083:E004 g093:E003,g018:E006 g028:E002 g083:E004 g093:E003,3,4
+5,215,default,,parametric,0,600,33,,,0,0
+5,215,"mean trend, no filter",,mean,0,600,33,,g036:E005,0,1
+5,216,default,,parametric,0,600,38,g093:E004,g093:E004,1,1
+5,216,"mean trend, no filter",,mean,0,600,34,g074:E003 g093:E004,g074:E003 g093:E004,1,2
+5,217,default,,parametric,0,600,37,,g072:E004,0,1
+5,217,"mean trend, no filter",,mean,0,600,33,,,0,0
+5,218,default,,parametric,0,600,31,,,0,0
+5,218,"mean trend, no filter",,mean,0,600,37,,,0,0
+5,219,default,,parametric,0,600,26,,,0,0
+5,219,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,220,default,,parametric,0,600,36,,,0,0
+5,220,"mean trend, no filter",,mean,0,600,38,,,0,0
+5,221,default,,parametric,0,600,32,,,0,0
+5,221,"mean trend, no filter",,mean,0,600,25,,,0,0
+5,222,default,,parametric,0,600,33,,,0,0
+5,222,"mean trend, no filter",,mean,0,600,34,,,0,0
+5,223,default,,parametric,0,600,36,,g027:E002 g027:E003 g059:E001,0,0
+5,223,"mean trend, no filter",,mean,0,600,39,,,0,0
+5,224,default,,parametric,0,600,32,g006:E001 g025:E002 g025:E003,g006:E001 g025:E002 g025:E003 g080:E005,1,2
+5,224,"mean trend, no filter",,mean,0,600,29,g025:E002 g025:E003,g006:E001 g025:E002 g025:E003,1,2
+5,225,default,,parametric,0,600,28,g034:E004,g016:E001 g034:E004,1,2
+5,225,"mean trend, no filter",,mean,0,600,25,,g034:E004,0,1
+5,226,default,,parametric,0,600,33,,,0,0
+5,226,"mean trend, no filter",,mean,0,600,34,,,0,0
+5,227,default,,parametric,0,600,44,,g004:E004 g084:E004,0,1
+5,227,"mean trend, no filter",,mean,0,600,43,,,0,0
+5,228,default,,parametric,0,600,27,,,0,0
+5,228,"mean trend, no filter",,mean,0,600,23,,,0,0
+5,229,default,,parametric,0,600,34,,,0,0
+5,229,"mean trend, no filter",,mean,0,600,35,,,0,0
+5,230,default,,parametric,0,600,38,g084:E004,g084:E004,1,1
+5,230,"mean trend, no filter",,mean,0,600,39,,g024:E001 g077:E001 g077:E006 g084:E004,0,1
+5,231,default,,parametric,0,600,36,,,0,0
+5,231,"mean trend, no filter",,mean,0,600,37,,g081:E001,0,1
+5,232,default,,parametric,0,600,26,,g056:E004,0,1
+5,232,"mean trend, no filter",,mean,0,600,26,,,0,0
+5,233,default,,parametric,0,600,33,,g038:E001,0,1
+5,233,"mean trend, no filter",,mean,0,600,30,,,0,0
+5,234,default,,parametric,0,600,34,g012:E004 g016:E003,g012:E004 g016:E003 g057:E004,2,3
+5,234,"mean trend, no filter",,mean,0,600,31,g016:E003,g012:E004 g016:E003,1,2
+5,235,default,,parametric,0,600,34,,,0,0
+5,235,"mean trend, no filter",,mean,0,600,30,,,0,0
+5,236,default,,parametric,0,600,32,,,0,0
+5,236,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,237,default,,parametric,0,600,41,,,0,0
+5,237,"mean trend, no filter",,mean,0,600,36,,,0,0
+5,238,default,,parametric,0,600,37,,,0,0
+5,238,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,239,default,,parametric,0,600,18,,g031:E006,0,1
+5,239,"mean trend, no filter",,mean,0,600,19,g031:E006,g031:E006,1,1
+5,240,default,,parametric,0,600,32,,,0,0
+5,240,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,241,default,,parametric,0,600,37,,,0,0
+5,241,"mean trend, no filter",,mean,0,600,35,,,0,0
+5,242,default,,parametric,0,600,39,,g057:E003 g082:E006,0,1
+5,242,"mean trend, no filter",,mean,0,600,41,,,0,0
+5,243,default,,parametric,0,600,38,,,0,0
+5,243,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,244,default,,parametric,0,600,33,g011:E003 g047:E005 g091:E005,g011:E003 g047:E005 g091:E005,3,3
+5,244,"mean trend, no filter",,mean,0,600,33,g011:E003 g047:E005 g091:E005,g011:E003 g047:E005 g091:E005,3,3
+5,245,default,,parametric,0,600,32,,,0,0
+5,245,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,246,default,,parametric,0,600,30,,,0,0
+5,246,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,247,default,,parametric,0,600,42,g036:E004,g036:E004,1,1
+5,247,"mean trend, no filter",,mean,0,600,43,g036:E004,g036:E004,1,1
+5,248,default,,parametric,0,600,25,,,0,0
+5,248,"mean trend, no filter",,mean,0,600,24,,,0,0
+5,249,default,,parametric,0,600,36,g051:E004 g055:E004 g089:E005,g008:E001 g051:E004 g055:E004 g089:E005,3,4
+5,249,"mean trend, no filter",,mean,0,600,32,g051:E004 g055:E004 g089:E005,g051:E004 g055:E004 g089:E005,3,3
+5,250,default,,parametric,0,600,40,,,0,0
+5,250,"mean trend, no filter",,mean,0,600,38,,,0,0
+5,251,default,,parametric,0,600,36,,g099:E005,0,1
+5,251,"mean trend, no filter",,mean,0,600,36,,,0,0
+5,252,default,,parametric,0,600,23,,g043:E004 g084:E001,0,1
+5,252,"mean trend, no filter",,mean,0,600,26,,,0,0
+5,253,default,,parametric,0,600,27,,,0,0
+5,253,"mean trend, no filter",,mean,0,600,25,,,0,0
+5,254,default,,parametric,0,600,32,,,0,0
+5,254,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,255,default,,parametric,0,600,34,,,0,0
+5,255,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,256,default,,parametric,0,599,43,g006:E005,g006:E005,1,1
+5,256,"mean trend, no filter",,mean,0,599,42,g006:E005,g006:E005 g021:E006,1,2
+5,257,default,,parametric,0,600,24,,,0,0
+5,257,"mean trend, no filter",,mean,0,600,23,,,0,0
+5,258,default,,parametric,0,600,21,,,0,0
+5,258,"mean trend, no filter",,mean,0,600,23,,,0,0
+5,259,default,,parametric,0,600,30,,,0,0
+5,259,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,260,default,,parametric,0,600,32,,,0,0
+5,260,"mean trend, no filter",,mean,0,600,34,,,0,0
+5,261,default,,parametric,0,600,26,,,0,0
+5,261,"mean trend, no filter",,mean,0,600,22,,,0,0
+5,262,default,,parametric,0,600,39,,,0,0
+5,262,"mean trend, no filter",,mean,0,600,40,,,0,0
+5,263,default,,parametric,0,600,30,g006:E005,g006:E005,1,1
+5,263,"mean trend, no filter",,mean,0,600,28,g006:E005,g006:E005,1,1
+5,264,default,,parametric,0,600,43,,,0,0
+5,264,"mean trend, no filter",,mean,0,600,36,,,0,0
+5,265,default,,parametric,0,600,35,,,0,0
+5,265,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,266,default,,parametric,0,600,39,,,0,0
+5,266,"mean trend, no filter",,mean,0,600,36,,,0,0
+5,267,default,,parametric,0,600,36,g095:E005,g095:E005,1,1
+5,267,"mean trend, no filter",,mean,0,600,35,,g095:E005,0,1
+5,268,default,,parametric,0,600,31,,,0,0
+5,268,"mean trend, no filter",,mean,0,600,30,,,0,0
+5,269,default,,parametric,0,600,31,,,0,0
+5,269,"mean trend, no filter",,mean,0,600,30,,,0,0
+5,270,default,,parametric,0,600,45,,g077:E005,0,1
+5,270,"mean trend, no filter",,mean,0,600,35,,,0,0
+5,271,default,,parametric,0,600,40,,g081:E004 g089:E004,0,2
+5,271,"mean trend, no filter",,mean,0,600,38,g081:E004,g081:E004 g089:E004,1,2
+5,272,default,,parametric,0,600,35,,,0,0
+5,272,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,273,default,,parametric,0,600,37,,,0,0
+5,273,"mean trend, no filter",,mean,0,600,35,,,0,0
+5,274,default,,parametric,0,600,35,,,0,0
+5,274,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,275,default,,parametric,0,600,29,,,0,0
+5,275,"mean trend, no filter",,mean,0,600,25,,,0,0
+5,276,default,,parametric,0,600,34,,,0,0
+5,276,"mean trend, no filter",,mean,0,600,35,,,0,0
+5,277,default,,parametric,0,600,26,g023:E002,g023:E002 g074:E002,1,2
+5,277,"mean trend, no filter",,mean,0,600,25,g023:E002,g023:E002,1,1
+5,278,default,,parametric,0,600,37,,,0,0
+5,278,"mean trend, no filter",,mean,0,600,35,,,0,0
+5,279,default,,parametric,0,600,39,,,0,0
+5,279,"mean trend, no filter",,mean,0,600,34,,,0,0
+5,280,default,,parametric,0,600,40,,g007:E004,0,1
+5,280,"mean trend, no filter",,mean,0,600,34,,,0,0
+5,281,default,,parametric,0,600,33,g091:E004,g012:E003 g091:E003 g091:E004,1,1
+5,281,"mean trend, no filter",,mean,0,600,34,g091:E004,g012:E003 g044:E005 g091:E003 g091:E004,1,2
+5,282,default,,parametric,0,600,30,g005:E001,g005:E001,1,1
+5,282,"mean trend, no filter",,mean,0,600,28,g005:E001,g005:E001,1,1
+5,283,default,,parametric,0,600,37,,,0,0
+5,283,"mean trend, no filter",,mean,0,600,35,,,0,0
+5,284,default,,parametric,0,600,40,g023:E001 g047:E001,g023:E001 g047:E001,2,2
+5,284,"mean trend, no filter",,mean,0,600,43,g023:E001 g047:E001,g023:E001 g047:E001 g087:E001,2,3
+5,285,default,,parametric,0,600,33,,,0,0
+5,285,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,286,default,,parametric,0,600,42,g007:E003 g092:E005,g007:E003 g092:E005,2,2
+5,286,"mean trend, no filter",,mean,0,600,43,g007:E003 g092:E005,g007:E003 g092:E005,2,2
+5,287,default,,parametric,0,600,28,g092:E001,g011:E006 g092:E001,1,2
+5,287,"mean trend, no filter",,mean,0,600,26,g092:E001,g092:E001,1,1
+5,288,default,,parametric,0,600,31,g020:E002,g020:E002,1,1
+5,288,"mean trend, no filter",,mean,0,600,28,g020:E002,g020:E002 g079:E005,1,2
+5,289,default,,parametric,0,600,31,,g057:E003,0,1
+5,289,"mean trend, no filter",,mean,0,600,30,g057:E003,g057:E003,1,1
+5,290,default,,parametric,0,600,33,,g013:E001,0,1
+5,290,"mean trend, no filter",,mean,0,600,33,g013:E001,g013:E001,1,1
+5,291,default,,parametric,0,600,35,,,0,0
+5,291,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,292,default,,parametric,0,600,23,,,0,0
+5,292,"mean trend, no filter",,mean,0,600,23,,,0,0
+5,293,default,,parametric,0,600,36,,,0,0
+5,293,"mean trend, no filter",,mean,0,600,35,,,0,0
+5,294,default,,parametric,0,600,32,g007:E001 g053:E003 g090:E001 g090:E006,g007:E001 g007:E004 g053:E001 g053:E003 g090:E001 g090:E003 g090:E006,3,3
+5,294,"mean trend, no filter",,mean,0,600,27,g090:E001,g007:E001 g053:E003 g090:E001 g090:E006,1,3
+5,295,default,,parametric,0,600,22,,,0,0
+5,295,"mean trend, no filter",,mean,0,600,25,,,0,0
+5,296,default,,parametric,0,600,41,g056:E002,g056:E002,1,1
+5,296,"mean trend, no filter",,mean,0,600,40,g056:E002,g056:E002,1,1
+5,297,default,,parametric,0,600,25,g042:E005,g042:E005,1,1
+5,297,"mean trend, no filter",,mean,0,600,24,g042:E005,g042:E005,1,1
+5,298,default,,parametric,0,600,20,,,0,0
+5,298,"mean trend, no filter",,mean,0,600,21,,,0,0
+5,299,default,,parametric,0,600,38,,g097:E001,0,1
+5,299,"mean trend, no filter",,mean,0,600,36,,,0,0
+5,300,default,,parametric,0,600,39,,g039:E004,0,1
+5,300,"mean trend, no filter",,mean,0,600,38,g039:E004,g039:E004,1,1
+5,301,default,,parametric,0,600,33,g049:E006 g070:E006 g084:E004,g049:E006 g070:E006 g084:E004,3,3
+5,301,"mean trend, no filter",,mean,0,600,32,,g049:E006 g070:E006 g084:E004,0,3
+5,302,default,,parametric,0,600,25,,,0,0
+5,302,"mean trend, no filter",,mean,0,600,23,,,0,0
+5,303,default,,parametric,0,600,38,,g022:E006,0,1
+5,303,"mean trend, no filter",,mean,0,600,42,g022:E006,g022:E006,1,1
+5,304,default,,parametric,0,600,30,g016:E001,g016:E001,1,1
+5,304,"mean trend, no filter",,mean,0,600,31,g016:E001,g016:E001,1,1
+5,305,default,,parametric,0,600,28,,,0,0
+5,305,"mean trend, no filter",,mean,0,600,26,,,0,0
+5,306,default,,parametric,0,600,34,,,0,0
+5,306,"mean trend, no filter",,mean,0,600,32,,,0,0
+5,307,default,,parametric,0,600,31,,,0,0
+5,307,"mean trend, no filter",,mean,0,600,30,,,0,0
+5,308,default,,parametric,0,600,38,,,0,0
+5,308,"mean trend, no filter",,mean,0,600,37,,,0,0
+5,309,default,,parametric,0,600,29,,,0,0
+5,309,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,310,default,,parametric,0,600,38,,,0,0
+5,310,"mean trend, no filter",,mean,0,600,37,,,0,0
+5,311,default,,parametric,0,600,41,,,0,0
+5,311,"mean trend, no filter",,mean,0,600,41,,,0,0
+5,312,default,,parametric,0,600,32,,,0,0
+5,312,"mean trend, no filter",,mean,0,600,33,,,0,0
+5,313,default,,parametric,0,600,33,,,0,0
+5,313,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,314,default,,parametric,0,600,33,,g005:E001 g005:E002 g053:E002 g079:E002,0,1
+5,314,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,315,default,,parametric,0,600,39,,,0,0
+5,315,"mean trend, no filter",,mean,0,600,38,,,0,0
+5,316,default,,parametric,0,600,31,,,0,0
+5,316,"mean trend, no filter",,mean,0,600,22,,,0,0
+5,317,default,,parametric,0,600,34,,,0,0
+5,317,"mean trend, no filter",,mean,0,600,33,,,0,0
+5,318,default,,parametric,0,600,31,,g044:E005,0,1
+5,318,"mean trend, no filter",,mean,0,600,26,,,0,0
+5,319,default,,parametric,0,600,30,g043:E005 g066:E004,g043:E005 g066:E004,2,2
+5,319,"mean trend, no filter",,mean,0,600,27,g043:E005 g055:E004 g066:E004 g079:E003,g043:E005 g055:E004 g066:E004 g079:E003,4,4
+5,320,default,,parametric,0,600,34,g050:E005 g086:E003,g008:E002 g026:E004 g050:E005 g086:E003,2,4
+5,320,"mean trend, no filter",,mean,0,600,35,g050:E005 g086:E003,g008:E002 g026:E004 g050:E005 g086:E003,2,4
+5,321,default,,parametric,0,600,35,,,0,0
+5,321,"mean trend, no filter",,mean,0,600,36,,,0,0
+5,322,default,,parametric,0,600,36,,g004:E003 g005:E006 g068:E005,0,1
+5,322,"mean trend, no filter",,mean,0,600,37,,,0,0
+5,323,default,,parametric,0,600,45,,g020:E001,0,1
+5,323,"mean trend, no filter",,mean,0,600,43,,,0,0
+5,324,default,,parametric,0,600,33,,,0,0
+5,324,"mean trend, no filter",,mean,0,600,32,,,0,0
+5,325,default,,parametric,0,600,27,,,0,0
+5,325,"mean trend, no filter",,mean,0,600,25,,,0,0
+5,326,default,,parametric,0,600,27,,,0,0
+5,326,"mean trend, no filter",,mean,0,600,23,,,0,0
+5,327,default,,parametric,0,600,28,,,0,0
+5,327,"mean trend, no filter",,mean,0,600,33,,,0,0
+5,328,default,,parametric,0,600,25,,,0,0
+5,328,"mean trend, no filter",,mean,0,600,24,,,0,0
+5,329,default,,parametric,0,600,40,g000:E005,g000:E005,1,1
+5,329,"mean trend, no filter",,mean,0,600,39,g000:E005,g000:E005,1,1
+5,330,default,,parametric,0,600,34,,,0,0
+5,330,"mean trend, no filter",,mean,0,600,33,,,0,0
+5,331,default,,parametric,0,600,33,g058:E004,g058:E004,1,1
+5,331,"mean trend, no filter",,mean,0,600,33,,g058:E004,0,1
+5,332,default,,parametric,0,600,48,,,0,0
+5,332,"mean trend, no filter",,mean,0,600,34,,,0,0
+5,333,default,,parametric,0,600,37,,,0,0
+5,333,"mean trend, no filter",,mean,0,600,34,,,0,0
+5,334,default,,parametric,0,599,34,,g011:E003 g011:E006 g021:E004,0,1
+5,334,"mean trend, no filter",,mean,0,599,33,,,0,0
+5,335,default,,parametric,0,600,35,,,0,0
+5,335,"mean trend, no filter",,mean,0,600,35,,g092:E004,0,1
+5,336,default,,parametric,0,600,25,,,0,0
+5,336,"mean trend, no filter",,mean,0,600,24,,,0,0
+5,337,default,,mean,1,600,35,g065:E003,g065:E003,1,1
+5,337,"mean trend, no filter",,mean,0,600,35,g065:E003,g065:E003,1,1
+5,338,default,,parametric,0,600,28,,,0,0
+5,338,"mean trend, no filter",,mean,0,600,25,,,0,0
+5,339,default,,parametric,0,600,34,g069:E003,g069:E003,1,1
+5,339,"mean trend, no filter",,mean,0,600,28,g069:E003,g069:E003,1,1
+5,340,default,,parametric,0,600,31,,g038:E005,0,1
+5,340,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,341,default,,parametric,0,600,23,,,0,0
+5,341,"mean trend, no filter",,mean,0,600,20,,,0,0
+5,342,default,,parametric,0,600,22,,,0,0
+5,342,"mean trend, no filter",,mean,0,600,26,,,0,0
+5,343,default,,parametric,0,600,52,,,0,0
+5,343,"mean trend, no filter",,mean,0,600,50,,,0,0
+5,344,default,,parametric,0,600,30,g099:E006,g099:E006,1,1
+5,344,"mean trend, no filter",,mean,0,600,27,g099:E006,g099:E006,1,1
+5,345,default,,parametric,0,600,29,,,0,0
+5,345,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,346,default,,parametric,0,600,28,,,0,0
+5,346,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,347,default,,parametric,0,600,38,,,0,0
+5,347,"mean trend, no filter",,mean,0,600,30,,,0,0
+5,348,default,,parametric,0,600,31,g066:E001,g066:E001,1,1
+5,348,"mean trend, no filter",,mean,0,600,27,g066:E001,g066:E001,1,1
+5,349,default,,parametric,0,600,34,,,0,0
+5,349,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,350,default,,parametric,0,600,28,,,0,0
+5,350,"mean trend, no filter",,mean,0,600,25,,,0,0
+5,351,default,,parametric,0,600,39,,,0,0
+5,351,"mean trend, no filter",,mean,0,600,35,,,0,0
+5,352,default,,parametric,0,600,38,,g010:E003 g033:E004 g047:E005 g055:E001 g085:E001,0,4
+5,352,"mean trend, no filter",,mean,0,600,28,,g010:E003 g047:E005 g055:E001,0,2
+5,353,default,,parametric,0,600,44,g084:E001,g084:E001,1,1
+5,353,"mean trend, no filter",,mean,0,600,40,g084:E001,g084:E001,1,1
+5,354,default,,parametric,0,600,29,,,0,0
+5,354,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,355,default,,parametric,0,600,27,,,0,0
+5,355,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,356,default,,parametric,0,600,38,,,0,0
+5,356,"mean trend, no filter",,mean,0,600,37,,,0,0
+5,357,default,,parametric,0,600,36,g039:E001,g039:E001,1,1
+5,357,"mean trend, no filter",,mean,0,600,33,g039:E001,g039:E001,1,1
+5,358,default,,parametric,0,600,37,,,0,0
+5,358,"mean trend, no filter",,mean,0,600,34,,,0,0
+5,359,default,,parametric,0,600,28,g033:E001 g066:E003 g077:E006,g033:E001 g033:E004 g066:E003 g077:E006,3,3
+5,359,"mean trend, no filter",,mean,0,600,29,g033:E001 g066:E003 g077:E006,g033:E001 g066:E003 g077:E006,3,3
+5,360,default,,parametric,0,600,32,,,0,0
+5,360,"mean trend, no filter",,mean,0,600,33,,,0,0
+5,361,default,,parametric,0,600,24,,,0,0
+5,361,"mean trend, no filter",,mean,0,600,24,,,0,0
+5,362,default,,parametric,0,600,47,g013:E004,g013:E004 g051:E002,1,2
+5,362,"mean trend, no filter",,mean,0,600,34,g013:E004,g013:E004,1,1
+5,363,default,,parametric,0,600,29,,,0,0
+5,363,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,364,default,,parametric,0,600,35,g092:E004,g092:E004,1,1
+5,364,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,365,default,,parametric,0,599,32,,,0,0
+5,365,"mean trend, no filter",,mean,0,599,31,,,0,0
+5,366,default,,parametric,0,600,39,,,0,0
+5,366,"mean trend, no filter",,mean,0,600,33,,,0,0
+5,367,default,,parametric,0,600,32,g060:E003 g084:E004 g097:E005,g060:E003 g084:E004 g097:E005,3,3
+5,367,"mean trend, no filter",,mean,0,600,31,g084:E004 g097:E005,g060:E003 g084:E004 g097:E005,2,3
+5,368,default,,parametric,0,600,29,,,0,0
+5,368,"mean trend, no filter",,mean,0,600,25,,,0,0
+5,369,default,,parametric,0,600,26,,,0,0
+5,369,"mean trend, no filter",,mean,0,600,24,,,0,0
+5,370,default,,parametric,0,600,37,g006:E005 g017:E004 g019:E005 g022:E002 g036:E001 g064:E004 g066:E006 g078:E002,g006:E005 g017:E004 g019:E005 g022:E002 g036:E001 g042:E004 g064:E004 g066:E006 g078:E002 g089:E006 g095:E003,4,11
+5,370,"mean trend, no filter",,mean,0,600,35,,g064:E004 g078:E002,0,2
+5,371,default,,parametric,0,600,30,g007:E006,g007:E006,1,1
+5,371,"mean trend, no filter",,mean,0,600,31,,g007:E006 g042:E005,0,2
+5,372,default,,parametric,0,600,25,,,0,0
+5,372,"mean trend, no filter",,mean,0,600,23,,,0,0
+5,373,default,,parametric,0,599,26,g021:E005,g021:E005 g073:E005,1,2
+5,373,"mean trend, no filter",,mean,0,599,23,g021:E005,g021:E005,1,1
+5,374,default,,parametric,0,600,31,,g031:E005,0,1
+5,374,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,375,default,,parametric,0,599,35,g011:E005,g011:E005 g079:E006,1,2
+5,375,"mean trend, no filter",,mean,0,599,36,g011:E005,g011:E005,1,1
+5,376,default,,parametric,0,600,29,,,0,0
+5,376,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,377,default,,parametric,0,600,32,,,0,0
+5,377,"mean trend, no filter",,mean,0,600,32,,,0,0
+5,378,default,,parametric,0,600,35,,,0,0
+5,378,"mean trend, no filter",,mean,0,600,37,,,0,0
+5,379,default,,parametric,0,600,31,,,0,0
+5,379,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,380,default,,parametric,0,600,33,,,0,0
+5,380,"mean trend, no filter",,mean,0,600,37,,,0,0
+5,381,default,,parametric,0,600,34,,,0,0
+5,381,"mean trend, no filter",,mean,0,600,36,,,0,0
+5,382,default,,parametric,0,600,33,,,0,0
+5,382,"mean trend, no filter",,mean,0,600,32,,,0,0
+5,383,default,,parametric,0,600,31,g006:E001,g006:E001,1,1
+5,383,"mean trend, no filter",,mean,0,600,28,g006:E001,g006:E001,1,1
+5,384,default,,parametric,0,600,32,g014:E001,g014:E001,1,1
+5,384,"mean trend, no filter",,mean,0,600,34,,g014:E001,0,1
+5,385,default,,parametric,0,600,39,g044:E006,g044:E006,1,1
+5,385,"mean trend, no filter",,mean,0,600,40,,g044:E006,0,1
+5,386,default,,parametric,0,600,28,,,0,0
+5,386,"mean trend, no filter",,mean,0,600,26,,,0,0
+5,387,default,,parametric,0,600,24,,,0,0
+5,387,"mean trend, no filter",,mean,0,600,22,,,0,0
+5,388,default,,parametric,0,600,36,g008:E005 g046:E005 g051:E005 g084:E002,g008:E005 g046:E005 g051:E005 g084:E002,3,4
+5,388,"mean trend, no filter",,mean,0,600,35,,g008:E005 g046:E005 g051:E005 g084:E002,0,3
+5,389,default,,parametric,0,600,25,,,0,0
+5,389,"mean trend, no filter",,mean,0,600,23,,,0,0
+5,390,default,,parametric,0,600,31,g069:E003,g069:E003,1,1
+5,390,"mean trend, no filter",,mean,0,600,30,g069:E003,g069:E003,1,1
+5,391,default,,parametric,0,600,38,,,0,0
+5,391,"mean trend, no filter",,mean,0,600,42,,,0,0
+5,392,default,,parametric,0,600,26,g053:E003,g053:E003,1,1
+5,392,"mean trend, no filter",,mean,0,600,29,g053:E003,g053:E003,1,1
+5,393,default,,parametric,0,600,31,,,0,0
+5,393,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,394,default,,parametric,0,600,27,,,0,0
+5,394,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,395,default,,parametric,0,600,24,g044:E006,g044:E006 g084:E003,1,2
+5,395,"mean trend, no filter",,mean,0,600,22,,g044:E006,0,1
+5,396,default,,parametric,0,600,30,,,0,0
+5,396,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,397,default,,parametric,0,600,38,,,0,0
+5,397,"mean trend, no filter",,mean,0,600,39,,,0,0
+5,398,default,,parametric,0,600,33,,,0,0
+5,398,"mean trend, no filter",,mean,0,600,33,,,0,0
+5,399,default,,parametric,0,600,44,,,0,0
+5,399,"mean trend, no filter",,mean,0,600,43,,,0,0
+5,400,default,,parametric,0,600,25,,,0,0
+5,400,"mean trend, no filter",,mean,0,600,30,,,0,0
+5,401,default,,parametric,0,600,28,,g005:E001,0,1
+5,401,"mean trend, no filter",,mean,0,600,26,,,0,0
+5,402,default,,parametric,0,600,40,g042:E005,g042:E005,1,1
+5,402,"mean trend, no filter",,mean,0,600,40,g042:E005,g042:E005,1,1
+5,403,default,,parametric,0,600,29,,,0,0
+5,403,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,404,default,,parametric,0,600,42,,,0,0
+5,404,"mean trend, no filter",,mean,0,600,40,,,0,0
+5,405,default,,parametric,0,600,36,,,0,0
+5,405,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,406,default,,parametric,0,600,27,,,0,0
+5,406,"mean trend, no filter",,mean,0,600,22,,,0,0
+5,407,default,,parametric,0,600,36,,,0,0
+5,407,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,408,default,,parametric,0,600,40,,,0,0
+5,408,"mean trend, no filter",,mean,0,600,39,,,0,0
+5,409,default,,parametric,0,599,44,g032:E006,g032:E006,1,1
+5,409,"mean trend, no filter",,mean,0,599,40,g032:E006,g032:E006,1,1
+5,410,default,,parametric,0,600,41,,,0,0
+5,410,"mean trend, no filter",,mean,0,600,38,,,0,0
+5,411,default,,parametric,0,600,31,,,0,0
+5,411,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,412,default,,parametric,0,599,42,g015:E005 g089:E001,g015:E005 g089:E001,2,2
+5,412,"mean trend, no filter",,mean,0,599,43,g015:E005 g089:E001,g015:E005 g089:E001,2,2
+5,413,default,,parametric,0,600,38,g066:E001,g066:E001,1,1
+5,413,"mean trend, no filter",,mean,0,600,34,,g066:E001,0,1
+5,414,default,,parametric,0,600,25,,,0,0
+5,414,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,415,default,,parametric,0,600,36,g072:E004 g092:E006,g072:E004 g073:E003 g092:E006,2,3
+5,415,"mean trend, no filter",,mean,0,600,36,g072:E004 g092:E006,g072:E004 g073:E003 g092:E006,2,3
+5,416,default,,parametric,0,600,35,,,0,0
+5,416,"mean trend, no filter",,mean,0,600,33,,,0,0
+5,417,default,,parametric,0,600,24,,,0,0
+5,417,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,418,default,,parametric,0,600,32,,,0,0
+5,418,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,419,default,,parametric,0,600,34,,,0,0
+5,419,"mean trend, no filter",,mean,0,600,32,,,0,0
+5,420,default,,parametric,0,600,35,,,0,0
+5,420,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,421,default,,parametric,0,600,26,,g046:E003,0,1
+5,421,"mean trend, no filter",,mean,0,600,25,,,0,0
+5,422,default,,parametric,0,600,36,,,0,0
+5,422,"mean trend, no filter",,mean,0,600,34,,,0,0
+5,423,default,,parametric,0,600,33,g044:E003 g057:E003 g084:E006,g044:E003 g057:E003 g084:E006,3,3
+5,423,"mean trend, no filter",,mean,0,600,33,g044:E003 g057:E003 g084:E006,g044:E003 g057:E003 g084:E006,3,3
+5,424,default,,parametric,0,600,23,,,0,0
+5,424,"mean trend, no filter",,mean,0,600,23,,,0,0
+5,425,default,,parametric,0,600,39,,,0,0
+5,425,"mean trend, no filter",,mean,0,600,38,,,0,0
+5,426,default,,parametric,0,600,47,g058:E005 g073:E003 g082:E006,g058:E005 g073:E003 g082:E006,3,3
+5,426,"mean trend, no filter",,mean,0,600,45,g058:E005 g073:E003 g082:E006,g058:E005 g073:E003 g082:E006,3,3
+5,427,default,,parametric,0,600,25,,,0,0
+5,427,"mean trend, no filter",,mean,0,600,24,,,0,0
+5,428,default,,parametric,0,600,26,,g018:E001 g089:E006,0,2
+5,428,"mean trend, no filter",,mean,0,600,27,g089:E006,g089:E006,1,1
+5,429,default,,parametric,0,600,35,,,0,0
+5,429,"mean trend, no filter",,mean,0,600,35,,,0,0
+5,430,default,,parametric,0,600,42,,g063:E004,0,1
+5,430,"mean trend, no filter",,mean,0,600,42,,,0,0
+5,431,default,,parametric,0,600,31,g052:E001,g052:E001,1,1
+5,431,"mean trend, no filter",,mean,0,600,30,g052:E001,g052:E001,1,1
+5,432,default,,parametric,0,600,39,,,0,0
+5,432,"mean trend, no filter",,mean,0,600,40,,,0,0
+5,433,default,,parametric,0,600,33,,,0,0
+5,433,"mean trend, no filter",,mean,0,600,32,,g042:E002 g054:E006,0,1
+5,434,default,,parametric,0,600,45,,,0,0
+5,434,"mean trend, no filter",,mean,0,600,37,,,0,0
+5,435,default,,parametric,0,600,26,g064:E005,g064:E005,1,1
+5,435,"mean trend, no filter",,mean,0,600,27,,g064:E005,0,1
+5,436,default,,parametric,0,600,25,,,0,0
+5,436,"mean trend, no filter",,mean,0,600,26,,,0,0
+5,437,default,,parametric,0,600,33,g028:E002,g028:E002,1,1
+5,437,"mean trend, no filter",,mean,0,600,32,g028:E002,g028:E002,1,1
+5,438,default,,parametric,0,600,43,g018:E003 g026:E004,g018:E003 g026:E004 g036:E003 g062:E005 g097:E002,2,5
+5,438,"mean trend, no filter",,mean,0,600,41,g018:E003,g018:E003 g023:E004 g026:E004 g036:E003 g062:E005 g097:E002,1,5
+5,439,default,,parametric,0,600,40,g024:E001,g024:E001 g074:E006,1,2
+5,439,"mean trend, no filter",,mean,0,600,40,,g024:E001 g074:E006,0,2
+5,440,default,,parametric,0,600,20,,,0,0
+5,440,"mean trend, no filter",,mean,0,600,20,,,0,0
+5,441,default,,parametric,0,600,34,,,0,0
+5,441,"mean trend, no filter",,mean,0,600,32,,,0,0
+5,442,default,,parametric,0,600,33,g038:E005 g068:E006,g038:E005 g068:E006,2,2
+5,442,"mean trend, no filter",,mean,0,600,31,g038:E005 g068:E006,g038:E005 g068:E006,2,2
+5,443,default,,parametric,0,600,28,,,0,0
+5,443,"mean trend, no filter",,mean,0,600,24,,,0,0
+5,444,default,,parametric,0,600,28,,,0,0
+5,444,"mean trend, no filter",,mean,0,600,26,,,0,0
+5,445,default,,parametric,0,600,27,,,0,0
+5,445,"mean trend, no filter",,mean,0,600,23,,,0,0
+5,446,default,,parametric,0,600,33,,,0,0
+5,446,"mean trend, no filter",,mean,0,600,30,,,0,0
+5,447,default,,parametric,0,600,25,,g094:E005,0,1
+5,447,"mean trend, no filter",,mean,0,600,22,,,0,0
+5,448,default,,parametric,0,600,25,,,0,0
+5,448,"mean trend, no filter",,mean,0,600,25,,,0,0
+5,449,default,,parametric,0,600,20,,,0,0
+5,449,"mean trend, no filter",,mean,0,600,18,,,0,0
+5,450,default,,parametric,0,600,32,,,0,0
+5,450,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,451,default,,parametric,0,600,28,,,0,0
+5,451,"mean trend, no filter",,mean,0,600,22,,,0,0
+5,452,default,,parametric,0,600,32,,,0,0
+5,452,"mean trend, no filter",,mean,0,600,32,,,0,0
+5,453,default,,parametric,0,599,30,,,0,0
+5,453,"mean trend, no filter",,mean,0,599,31,,,0,0
+5,454,default,,parametric,0,600,42,,,0,0
+5,454,"mean trend, no filter",,mean,0,600,40,,g019:E006 g086:E005,0,2
+5,455,default,,parametric,0,600,26,,,0,0
+5,455,"mean trend, no filter",,mean,0,600,25,,,0,0
+5,456,default,,parametric,0,600,30,g010:E001,g010:E001,1,1
+5,456,"mean trend, no filter",,mean,0,600,31,,g010:E001,0,1
+5,457,default,,parametric,0,600,30,,,0,0
+5,457,"mean trend, no filter",,mean,0,600,32,,,0,0
+5,458,default,,parametric,0,600,40,,g038:E006,0,1
+5,458,"mean trend, no filter",,mean,0,600,41,,,0,0
+5,459,default,,parametric,0,600,35,,,0,0
+5,459,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,460,default,,parametric,0,600,30,,,0,0
+5,460,"mean trend, no filter",,mean,0,600,25,,,0,0
+5,461,default,,parametric,0,600,38,,,0,0
+5,461,"mean trend, no filter",,mean,0,600,36,,,0,0
+5,462,default,,parametric,0,600,30,,g013:E001 g070:E005 g088:E005,0,1
+5,462,"mean trend, no filter",,mean,0,600,31,,g013:E001 g070:E005 g088:E005,0,2
+5,463,default,,parametric,0,600,29,,g027:E003,0,1
+5,463,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,464,default,,parametric,0,600,40,,g003:E002 g084:E005,0,1
+5,464,"mean trend, no filter",,mean,0,600,41,g003:E002,g003:E002,1,1
+5,465,default,,parametric,0,600,32,,,0,0
+5,465,"mean trend, no filter",,mean,0,600,30,,,0,0
+5,466,default,,parametric,0,600,30,,,0,0
+5,466,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,467,default,,parametric,0,600,45,,,0,0
+5,467,"mean trend, no filter",,mean,0,600,43,,,0,0
+5,468,default,,parametric,0,600,32,g052:E006 g070:E003,g052:E006 g070:E003,2,2
+5,468,"mean trend, no filter",,mean,0,600,32,g052:E006 g070:E003,g052:E006 g070:E003,2,2
+5,469,default,,parametric,0,600,25,,,0,0
+5,469,"mean trend, no filter",,mean,0,600,24,,,0,0
+5,470,default,,parametric,0,600,30,,,0,0
+5,470,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,471,default,,parametric,0,600,19,,,0,0
+5,471,"mean trend, no filter",,mean,0,600,21,,,0,0
+5,472,default,,parametric,0,600,29,,,0,0
+5,472,"mean trend, no filter",,mean,0,600,30,,,0,0
+5,473,default,,parametric,0,600,31,,,0,0
+5,473,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,474,default,,parametric,0,600,35,,,0,0
+5,474,"mean trend, no filter",,mean,0,600,27,,,0,0
+5,475,default,,parametric,0,600,34,,,0,0
+5,475,"mean trend, no filter",,mean,0,600,36,,,0,0
+5,476,default,,parametric,0,600,32,g029:E005 g029:E006 g056:E003,g029:E005 g029:E006 g056:E003,2,2
+5,476,"mean trend, no filter",,mean,0,600,31,g029:E005 g029:E006 g056:E003,g029:E005 g029:E006 g056:E003,2,2
+5,477,default,,parametric,0,600,33,,,0,0
+5,477,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,478,default,,parametric,0,600,31,,,0,0
+5,478,"mean trend, no filter",,mean,0,600,30,,,0,0
+5,479,default,,parametric,0,600,12,g046:E001,g046:E001,1,1
+5,479,"mean trend, no filter",,mean,0,600,14,g046:E001,g046:E001,1,1
+5,480,default,,parametric,0,600,33,,,0,0
+5,480,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,481,default,,parametric,0,600,27,,,0,0
+5,481,"mean trend, no filter",,mean,0,600,23,g040:E005,g040:E005,1,1
+5,482,default,,parametric,0,600,34,,,0,0
+5,482,"mean trend, no filter",,mean,0,600,31,,,0,0
+5,483,default,,parametric,0,600,27,,,0,0
+5,483,"mean trend, no filter",,mean,0,600,19,,,0,0
+5,484,default,,parametric,0,600,24,g019:E004,g019:E004,1,1
+5,484,"mean trend, no filter",,mean,0,600,28,g019:E004,g019:E004,1,1
+5,485,default,,parametric,0,600,38,,g066:E002,0,1
+5,485,"mean trend, no filter",,mean,0,600,39,g066:E002,g066:E002,1,1
+5,486,default,,parametric,0,600,31,,g092:E002,0,1
+5,486,"mean trend, no filter",,mean,0,600,30,,g092:E002,0,1
+5,487,default,,parametric,0,600,30,g091:E005,g091:E005,1,1
+5,487,"mean trend, no filter",,mean,0,600,32,g091:E005,g091:E005,1,1
+5,488,default,,parametric,0,600,45,,,0,0
+5,488,"mean trend, no filter",,mean,0,600,46,,,0,0
+5,489,default,,parametric,0,600,35,,,0,0
+5,489,"mean trend, no filter",,mean,0,600,35,,,0,0
+5,490,default,,parametric,0,600,31,g093:E005,g086:E004 g093:E005,1,2
+5,490,"mean trend, no filter",,mean,0,600,27,g093:E005,g093:E005,1,1
+5,491,default,,parametric,0,600,27,g000:E006,g000:E006,1,1
+5,491,"mean trend, no filter",,mean,0,600,26,g000:E006,g000:E006,1,1
+5,492,default,,parametric,0,600,31,,,0,0
+5,492,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,493,default,,parametric,0,600,36,,,0,0
+5,493,"mean trend, no filter",,mean,0,600,38,,,0,0
+5,494,default,,parametric,0,600,25,,,0,0
+5,494,"mean trend, no filter",,mean,0,600,25,,,0,0
+5,495,default,,parametric,0,600,41,g021:E005 g021:E006,g006:E002 g021:E005 g021:E006 g023:E002 g079:E002,1,4
+5,495,"mean trend, no filter",,mean,0,600,40,g021:E006,g006:E002 g021:E005 g021:E006 g079:E002,1,1
+5,496,default,,parametric,0,600,29,g042:E004 g096:E006,g042:E004 g096:E006,2,2
+5,496,"mean trend, no filter",,mean,0,600,27,g042:E004 g096:E006,g042:E004 g096:E006,2,2
+5,497,default,,parametric,0,600,28,,g051:E003,0,1
+5,497,"mean trend, no filter",,mean,0,600,28,,,0,0
+5,498,default,,parametric,0,600,30,,,0,0
+5,498,"mean trend, no filter",,mean,0,600,29,,,0,0
+5,499,default,,parametric,0,600,30,g026:E005,g026:E005,1,1
+5,499,"mean trend, no filter",,mean,0,600,30,g026:E005,g026:E005,1,1
+5,500,default,,parametric,0,600,25,,,0,0
+5,500,"mean trend, no filter",,mean,0,600,26,,,0,0

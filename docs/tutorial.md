@@ -199,5 +199,5 @@ output["gene_qvalue"] = output["gene_id"].map(adjusted.gene_qvalues)
 output.to_csv("exon_usage.csv")
 ```
 
-With three samples per group or fewer, do not read an adjusted p-value of 0.05 as a 5% false
+With five samples per group or fewer, as here, do not read an adjusted p-value of 0.05 as a 5% false
 discovery rate. See [small studies](support-matrix.md#small-studies).
