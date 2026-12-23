@@ -49,8 +49,8 @@ def rows(table, name):
     for size, part in table.groupby("size"):
         small = part.p_below_05.sum() / part.tested.sum() if part.tested.notna().all() else None
         yield (
-            f"| {size} against {size} | {name} | {share(part.calls_05)} | {share(part.calls_10)} | "
-            f"{share(part.genes_05)} | {part.calls_05.mean():.1f} | {part.calls_05.median():g} | "
+            f"| {size} against {size} | {name} | {share(part.calls_05)} | "
+            f"{share(part.calls_10)} | {share(part.genes_05)} | {part.calls_05.mean():.1f} | {part.calls_05.median():g} | "
             f"{part.calls_05.max():g} | {'' if small is None else f'{small:.1%}'} |"
         )
 
