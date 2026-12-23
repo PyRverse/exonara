@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+No change to results.
+
+- Errors for mismatched sample or exon labels name the first few labels. Tests
+  confirm that shuffled inputs are matched by label.
+- New pages: [how results are judged against R](docs/acceptance.md) and
+  [coming from DEXSeq in R](docs/coming-from-r.md).
+- The README and support matrix say that exons or transcripts with no reads in one
+  group, or with low fitted means, are returned as missing, with measured numbers,
+  and warn about false positives with about 3 against 3 samples or fewer.
+- The Pasilla dispersion differences and simulated seed 86101 are listed as real,
+  unexplained differences. They are larger than DEXSeq's own variation when samples
+  are reordered.
+
 ## 0.1.0rc2
 
 Packaging metadata, platform tests and a self-contained README example.
