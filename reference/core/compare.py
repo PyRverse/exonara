@@ -342,7 +342,7 @@ def markdown(report):
             lines.insert(-2, "")
         for arm, values in data["differences"].items():
             shown = " | ".join(
-                str(v) if isinstance(v, int) else f"{v:.2g}" for v in values.values()
+                f"{v:.0f}" if key.endswith("_outside") else f"{v:.2g}" for key, v in values.items()
             )
             lines.append(f"| {arm} | {shown} |")
         lines += ["", f"Statuses: {data['status']}."]

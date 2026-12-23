@@ -118,9 +118,9 @@ their [effect size is not meaningful](support-matrix.md#status-of-tested-bins).
 ## Speed
 
 On one core of a busy shared machine, the full Pasilla table of 70,463 bins and 7
-samples took 52 s with DEXSeq's defaults, against 294 s for DEXSeq itself. With the
-library type as covariate it was 67 s against 437 s. The whole comparison, which holds
-the R results as well, stayed below 250 MB of memory; the R script used 1.4 GB. These
+samples took about 53 s with DEXSeq's defaults, against 294 s for DEXSeq itself. With the
+library type as covariate it was about 70 s against 437 s. The whole comparison, which holds
+the R results as well, used about 250 MB of memory; the R script used 1.4 GB. These
 are single runs. Data with many bins that need the second optimizer are slower.
 
 ## Other Python tools

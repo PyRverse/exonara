@@ -93,7 +93,8 @@ Pasilla comparison below now passes its own limits. These differences remain:
 | --- | --- | --- |
 | Full Pasilla, raw dispersions | 19 of 52,319 outside; the largest is 9.1e-6 against 1e-8 | Not run at full size |
 | Full Pasilla, mean trend, final dispersions | 1,302 outside; one differs 30-fold (0.20 against 6.19), the others by at most 0.6% | Not run at full size |
-REOROWS
+| Seven synthetic sets of 542 to 834 bins | 0 to 3 raw dispersions outside | 1 to 7 outside in the worst of 20 orderings |
+| Nine failing simulated seeds of 72 bins | 69 to 71 outside, by at most 0.059 | 69 to 71 outside in the worst ordering, by at most 0.059 |
 | Bins with the second optimizer | Statistics of unsettled fits differ by up to several units on test data | Not run |
 
 The [known limitations](support-matrix.md#current-code) explain them. No call at FDR 0.1

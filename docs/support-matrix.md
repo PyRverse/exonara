@@ -133,8 +133,9 @@ dispersions, both tools give the same trend, prior and final dispersions.
   fail the dispersion limit**, as many as in 0.1.0rc2 but not the same ones: 86112,
   86207, 86209 and 86211 of the original seeds, and 86301, 86305, 86403, 86404 and 86405
   of the additional ones. 630 final dispersions are outside, against 565 before. The
-  largest difference is 8.2e-4 (0.080 before). No call or outlier flag differs. R itself
-  misses the same limit on REORDERTEXT.
+  largest difference is 0.059 (0.080 before). No call or outlier flag differs. **R itself
+  misses the same limit on all nine seeds** when its samples are
+  [reordered](../reference/simulation/reordered.csv), by as much as Exonara does.
 - On the full Pasilla table 19 of 52,319 raw dispersions are outside the same limit, and
   21 with the library type as covariate. This moves the trend by about 1e-6
   relative and the prior variance by 1.3e-4, which puts 1,194 final dispersions just

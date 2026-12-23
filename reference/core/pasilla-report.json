@@ -1,0 +1,378 @@
+{
+ "data": {
+  "pasilla": {
+   "bins": 70463,
+   "samples": 7,
+   "same_inputs": {
+    "statistic": {
+     "outside": 0,
+     "largest": 7.744276331322908e-10,
+     "same_missing": true,
+     "passed": true
+    },
+    "statistic, fallback optimizer": {
+     "outside": 0,
+     "largest": 0.0,
+     "same_missing": true,
+     "passed": true
+    },
+    "p-value": {
+     "outside": 0,
+     "largest": 3.551113847422016e-10,
+     "same_missing": true,
+     "passed": true
+    },
+    "trend, default": {
+     "outside": 0,
+     "largest": 1.3600232051658168e-15,
+     "same_missing": true,
+     "passed": true
+    },
+    "prior variance, default": {
+     "outside": 0,
+     "largest": 5.284661597215745e-13,
+     "same_missing": true,
+     "passed": true
+    },
+    "final dispersion, default": {
+     "outside": 0,
+     "largest": 5.543305616334537e-07,
+     "same_missing": true,
+     "passed": true
+    },
+    "outlier flags, default": {
+     "outside": 0,
+     "passed": true
+    },
+    "trend, mean": {
+     "outside": 0,
+     "largest": 2.636779683484747e-16,
+     "same_missing": true,
+     "passed": true
+    },
+    "prior variance, mean": {
+     "outside": 0,
+     "largest": 2.4158453015843406e-13,
+     "same_missing": true,
+     "passed": true
+    },
+    "final dispersion, mean": {
+     "outside": 0,
+     "largest": 2.295032175916173e-05,
+     "same_missing": true,
+     "passed": true
+    },
+    "outlier flags, mean": {
+     "outside": 0,
+     "passed": true
+    },
+    "size factors": {
+     "outside": 0,
+     "largest": 4.440892098500626e-15,
+     "same_missing": true,
+     "passed": true
+    }
+   },
+   "default": {
+    "tested bins": {
+     "python": 52319,
+     "r": 52319,
+     "passed": true
+    },
+    "missing adjusted p-values": {
+     "python": 27245,
+     "r": 27245,
+     "passed": true
+    },
+    "trend type": {
+     "python": "parametric",
+     "r": "parametric",
+     "passed": true
+    },
+    "calls at 0.1": {
+     "python": 233,
+     "r": 233,
+     "shared": 233,
+     "differing": [],
+     "passed": true
+    },
+    "calls at 0.05": {
+     "python": 198,
+     "r": 198,
+     "shared": 198,
+     "differing": [],
+     "passed": true
+    },
+    "gene calls at 0.1": {
+     "python": 157,
+     "r": 157,
+     "shared": 157,
+     "differing": [],
+     "largest": 0.002337302124405971,
+     "passed": true
+    }
+   },
+   "default_judged": true,
+   "mean": {
+    "tested bins": {
+     "python": 52319,
+     "r": 52319,
+     "passed": true
+    },
+    "missing adjusted p-values": {
+     "python": 18144,
+     "r": 18144,
+     "passed": true
+    },
+    "trend type": {
+     "python": "mean",
+     "r": "mean",
+     "passed": true
+    },
+    "calls at 0.1": {
+     "python": 201,
+     "r": 201,
+     "shared": 201,
+     "differing": [],
+     "passed": true
+    },
+    "calls at 0.05": {
+     "python": 158,
+     "r": 158,
+     "shared": 158,
+     "differing": [],
+     "passed": true
+    }
+   },
+   "differences": {
+    "default": {
+     "raw_outside": 19,
+     "raw_log_ratio": 6.818211006583228,
+     "final_outside": 1194,
+     "final_log_ratio": 0.03733893987425718,
+     "pvalue": 0.0053594800906172635,
+     "padj": 0.0001944593449983989
+    },
+    "mean": {
+     "raw_outside": 19,
+     "raw_log_ratio": 6.818211006583228,
+     "final_outside": 1302,
+     "final_log_ratio": 3.420974866808468,
+     "pvalue": 0.2136081268413368,
+     "padj": 0.0003535579911054798
+    }
+   },
+   "raw dispersions": {
+    "outside": 19,
+    "limit": 523,
+    "passed": true
+   },
+   "bins_by_fallback_optimizer": 0,
+   "status": {
+    "ok": 40056,
+    "zero_exon_or_others": 18144,
+    "zero_group": 5964,
+    "low_fitted_mean": 4737,
+    "zero_gene_sample": 1562
+   },
+   "cpu_seconds": {
+    "python": 53.4,
+    "r": 294.3
+   },
+   "passed": true
+  },
+  "pasilla-library": {
+   "bins": 70463,
+   "samples": 7,
+   "same_inputs": {
+    "statistic": {
+     "outside": 0,
+     "largest": 4.852154233958572e-10,
+     "same_missing": true,
+     "passed": true
+    },
+    "statistic, fallback optimizer": {
+     "outside": 0,
+     "largest": 0.0,
+     "same_missing": true,
+     "passed": true
+    },
+    "p-value": {
+     "outside": 0,
+     "largest": 4.543795339984058e-10,
+     "same_missing": true,
+     "passed": true
+    },
+    "trend, default": {
+     "outside": 0,
+     "largest": 1.4710455076283324e-15,
+     "same_missing": true,
+     "passed": true
+    },
+    "prior variance, default": {
+     "outside": 0,
+     "largest": 1.0391687510491465e-12,
+     "same_missing": true,
+     "passed": true
+    },
+    "final dispersion, default": {
+     "outside": 0,
+     "largest": 6.024200920051737e-07,
+     "same_missing": true,
+     "passed": true
+    },
+    "outlier flags, default": {
+     "outside": 0,
+     "passed": true
+    },
+    "trend, mean": {
+     "outside": 0,
+     "largest": 2.0816681711721685e-16,
+     "same_missing": true,
+     "passed": true
+    },
+    "prior variance, mean": {
+     "outside": 0,
+     "largest": 5.071498776487715e-13,
+     "same_missing": true,
+     "passed": true
+    },
+    "final dispersion, mean": {
+     "outside": 0,
+     "largest": 1.5132535506542921e-06,
+     "same_missing": true,
+     "passed": true
+    },
+    "outlier flags, mean": {
+     "outside": 0,
+     "passed": true
+    },
+    "size factors": {
+     "outside": 0,
+     "largest": 4.440892098500626e-15,
+     "same_missing": true,
+     "passed": true
+    }
+   },
+   "default": {
+    "tested bins": {
+     "python": 52319,
+     "r": 52319,
+     "passed": true
+    },
+    "missing adjusted p-values": {
+     "python": 26273,
+     "r": 26273,
+     "passed": true
+    },
+    "trend type": {
+     "python": "parametric",
+     "r": "parametric",
+     "passed": true
+    },
+    "calls at 0.1": {
+     "python": 424,
+     "r": 424,
+     "shared": 424,
+     "differing": [],
+     "passed": true
+    },
+    "calls at 0.05": {
+     "python": 327,
+     "r": 327,
+     "shared": 327,
+     "differing": [],
+     "passed": true
+    },
+    "gene calls at 0.1": {
+     "python": 249,
+     "r": 249,
+     "shared": 249,
+     "differing": [],
+     "largest": 0.0008535064667880565,
+     "passed": true
+    }
+   },
+   "default_judged": true,
+   "mean": {
+    "tested bins": {
+     "python": 52319,
+     "r": 52319,
+     "passed": true
+    },
+    "missing adjusted p-values": {
+     "python": 18144,
+     "r": 18144,
+     "passed": true
+    },
+    "trend type": {
+     "python": "mean",
+     "r": "mean",
+     "passed": true
+    },
+    "calls at 0.1": {
+     "python": 297,
+     "r": 297,
+     "shared": 297,
+     "differing": [],
+     "passed": true
+    },
+    "calls at 0.05": {
+     "python": 248,
+     "r": 248,
+     "shared": 248,
+     "differing": [],
+     "passed": true
+    }
+   },
+   "differences": {
+    "default": {
+     "raw_outside": 21,
+     "raw_log_ratio": 1.5751050636740338,
+     "final_outside": 17,
+     "final_log_ratio": 0.018071330956155762,
+     "pvalue": 0.0037053866414754055,
+     "padj": 0.0003156574441870452
+    },
+    "mean": {
+     "raw_outside": 21,
+     "raw_log_ratio": 1.5751050636740338,
+     "final_outside": 3,
+     "final_log_ratio": 0.0010764293045597562,
+     "pvalue": 4.82394577448475e-05,
+     "padj": 4.3162206792013436e-06
+    }
+   },
+   "raw dispersions": {
+    "outside": 21,
+    "limit": 523,
+    "passed": true
+   },
+   "bins_by_fallback_optimizer": 0,
+   "status": {
+    "ok": 39353,
+    "zero_exon_or_others": 18144,
+    "zero_group": 5964,
+    "low_fitted_mean": 5440,
+    "zero_gene_sample": 1562
+   },
+   "cpu_seconds": {
+    "python": 72.0,
+    "r": 436.6
+   },
+   "passed": true
+  }
+ },
+ "versions": {
+  "R": "4.6.1",
+  "DEXSeq": "1.58.0",
+  "DESeq2": "1.52.0",
+  "exonara": "0.1.0rc2",
+  "exonara_source_sha256": "fe24c5c8e943201d4080f545df08b2e58256a9dbf64080402a54816471936214",
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "pandas": "3.1.2"
+ },
+ "peak_memory_mb": 255
+}
