@@ -25,7 +25,8 @@ NumPy/SciPy:
 Fold changes and the figure follow DEXSeq 1.58.0 (GPL ≥3): the balancing of exons, the
 variance-stabilizing transformation and the choice of model for large genes in `R/core.R`
 and `R/coef_handling.R`, and the layout of `plotDEXSeq` in `R/visualization.R`. They were
-rewritten in closed form in `src/exonara/_usage.py`.
+rewritten in `src/exonara/_usage.py`, `src/exonara/fold_changes.py` and
+`src/exonara/plots.py`.
 
 Two parts of the DEXSeq workflow have licenses that do not allow "or later". Neither was
 used:

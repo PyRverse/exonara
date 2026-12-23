@@ -136,8 +136,9 @@ The `usage_*` columns are DEXSeq's exon usage coefficients, on its variance-stab
 scale. With more than two groups, `reference` chooses the group in the denominator. To look
 at another variable, pass it as in `estimate_fold_changes(result, samples["batch"])`.
 
-A bin without any read in one group has an infinite fold change. Look at its counts before
-you trust it.
+A bin without any read in one group has an infinite fold change. If no other bin of its gene
+is left to compare with, a bin has none at all. Look at the counts of such bins, which have
+the status `zero_group`.
 
 ## 7. Which genes are affected?
 

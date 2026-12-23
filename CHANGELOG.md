@@ -30,7 +30,8 @@ listed under "Tested bins" are tested in either case.
 
 - DEXSeq's exon fold changes: `log2_fold_change` in the result table, and
   `estimate_fold_changes` for the usage in each group, other reference groups and other
-  variables. `log2_usage_odds_ratio` stays. It is a different quantity.
+  variables. `log2_usage_odds_ratio` stays. It is a different quantity. Bins without reads in
+  a group are [treated differently](docs/acceptance.md#fold-changes) than in DEXSeq.
 - `flatten_annotation` and `python -m exonara.annotation`: DEXSeq's counting bins from an
   Ensembl or GENCODE GTF file. `read_annotation` reads such files.
 - `read_htseq` and `read_featurecounts` for count files, with errors for truncated, mixed or

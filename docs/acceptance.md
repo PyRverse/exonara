@@ -73,7 +73,8 @@ development version. The list for 0.1.0rc2 is in the
 | `one-sample-group` | Refused; each group needs two samples | Accepted |
 | `odds-ratio` | An extra column, the log2 odds of this exon against the others | Not given |
 | `converged-fold` | Exon fold changes from fits run to their optimum | Fits stop early (`tol = 0.01`), up to 0.02 log2 units away in our data |
-| `infinite-fold` | An exon without reads in one group has an infinite fold change and no weight in the level of its gene | A number of about 7 to 21 in size that depends on where the fit stopped. It shifts the other exons of the gene |
+| `infinite-fold` | An exon without reads in one group has an infinite fold change and no weight in the level of its gene | A number that depends on where the fit stopped, 1.2 to 23 in size on Pasilla and mostly above 7. It shifts the other exons of the gene |
+| `lone-exon` | No fold change or usage for an exon that is the only one of its gene with reads in every group. It could only be compared with itself, which always gives 0. Genes under the large-gene model are not affected | A number that depends on where the fits stopped. It goes to 0 with converged fits |
 | `silent-gene` | No fold change against a group in which the whole gene has no reads | A number without meaning |
 | `count-file-order` | Count files in another order are an error | The check never fails, so counts can be mixed up |
 | `gene-name-order` | Names of joined genes and transcripts are sorted | An order that changes from run to run |
@@ -138,9 +139,9 @@ start from R's raw dispersions.
 
 The [protocol](output-protocol.md) compares exon fold changes with DEXSeq as released, and
 with DEXSeq's own code run to convergence. **Against the converged code every data set
-passes**: no fold change differs by more than 5e-7, on nine synthetic runs and all
-35,211 bins of Pasilla whose genes have reads in every tested bin and group. For bins next to
-an exon without reads, the limit passes in all but one run.
+passes in genes with reads in every tested bin and group**: no fold change differs by more
+than 5e-7, on nine synthetic runs and 35,211 of the 52,319 tested bins of Pasilla. For bins
+next to an exon without reads, the limit passes in all but one run.
 
 These limits fail ([report](../reference/fold_changes/report.md)):
 
@@ -154,12 +155,28 @@ These limits fail ([report](../reference/fold_changes/report.md)):
   on Pasilla and 10 of 111 in `sparse` are missing instead. All of them are in genes
   without any read in that group, where nothing is known about usage. The protocol had
   not foreseen this case.
+- **The same bins are missing.** This fails on Pasilla, `sparse`, `two-group`, `blocked` by
+  condition and `three-group`. R gives a number for every tested bin. On Pasilla 1,061 fold
+  changes are missing only here: the 429 above and 632 of `lone-exon`. The usage is missing
+  for 1,104 and 1,167 bins, because it is also unknown in genes where every bin lacks reads in
+  some group. On the synthetic sets 1 to 21 bins are missing. No bin is missing for
+  another reason. The first version of the report judged this limit only for genes without
+  empty bins and showed it as passed. It also gave the `lone-exon` bins a fold change of 0,
+  which a review found misleading.
 - **One bin with the second model for every gene.** In `two-group` one bin is the only one of
   its gene with reads after treatment. Its fold change is infinite here and arbitrary in R.
 
-The effect of `infinite-fold` can be seen on Pasilla: 11,005 bins share a gene with an exon that
-has no reads in one group. DEXSeq's arbitrary number moves their fold changes by up to 1.3
-log2 units, by more than 0.1 in 678 bins, and changes the sign in 179.
+The effect of these choices can be seen on Pasilla. Of the 52,319 tested bins, 17,108 are in genes
+with a bin that has no reads in one group:
+
+| Bins | Exonara | DEXSeq as released |
+| ---: | --- | --- |
+| 5,042 without reads in one group, in a gene that has some | Infinite | 1.2 to 23 in size, 250 of them below 7 |
+| 429 without reads in one group, like their whole gene | Missing | A number without meaning |
+| 632 that are the only ones of their gene with reads in every group | Missing | Up to 4.6 in size, 503 above 0.1 |
+| 11,005 others | A number | Up to 1.3 away; 678 differ by more than 0.1, and 180 have another sign |
+
+In the last row Exonara agrees with DEXSeq's converged code when the empty bins are left out.
 
 ### 0.1.0rc2
 

@@ -32,9 +32,13 @@ DEXSeq. It follows **DEXSeq 1.58.0** (Bioconductor 3.23).
   [report](https://github.com/PyRverse/exonara/blob/main/reference/core/pasilla-report.md).
 - **Designs:** two or more groups, and covariates such as batch, donor or age. Numeric
   covariates are scaled automatically.
-- **Fold changes.** `log2_fold_change` is DEXSeq's exon fold change. On the full Pasilla
-  table it is within 5e-7 of DEXSeq's own code once that code is run to convergence, and
-  within 0.015 of DEXSeq as released, which stops its fits early.
+- **Fold changes.** `log2_fold_change` is DEXSeq's exon fold change. In Pasilla genes with
+  reads in every tested bin and group (35,211 of the 52,319 tested bins) it is within 5e-7
+  of DEXSeq's own code run to convergence, and within 0.015 of DEXSeq as released, which
+  stops its fits early. **The other 17,108 bins differ on purpose**, by up to 1.3 log2
+  units, or are infinite or missing where DEXSeq gives a number. They are in genes with an
+  exon that has no reads in one group. See
+  [the details](https://github.com/PyRverse/exonara/blob/main/docs/acceptance.md#fold-changes).
 - **Files and figures.** Flattened annotation from a GTF file, readers for
   `dexseq_count.py`, HTSeq and featureCounts, and `plot_deu`, the counterpart of
   `plotDEXSeq`. The [tutorial](https://github.com/PyRverse/exonara/blob/main/docs/tutorial.md)

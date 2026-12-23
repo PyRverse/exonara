@@ -58,9 +58,13 @@ table is shown. Check `result.diagnostics["status_counts"]` after every run.
 **`zero_group` is what a complete isoform switch looks like**, and it can be the
 strongest change in the data. Read it with these limits in mind:
 
-- **The size of the effect is not known.** `log2_fold_change` is infinite.
-  `log2_usage_odds_ratio` is then set by when the fitting stops, not by the data. Use only
-  its sign, and look at the counts.
+- **The size of the effect is not known.** `log2_fold_change` is infinite for the bin
+  without reads. `log2_usage_odds_ratio` is then set by when the fitting stops, not by the
+  data. Use only its sign, and look at the counts.
+- **The other bin of a switch can have no fold change.** If it is the only bin of its gene
+  with reads in every group, nothing is left to compare it with, and `log2_fold_change` is
+  missing, even with a very small p-value. It is also missing if the whole gene has no
+  reads in one of the two groups.
 - **The p-value is approximate.** The χ² distribution assumes expected counts that are
   not near zero. It is the same approximation DEXSeq makes.
 - **With few reads it often happens by chance.** Zeros in all three samples of a group

@@ -35,8 +35,8 @@ simulation for small designs.
 [The protocol](output-protocol.md) sets the limits. The results on 2026-12-23:
 
 **Fold changes.** The [report](../reference/fold_changes/report.md) covers nine synthetic runs
-and the full Pasilla table. All limits against DEXSeq's converged fits pass. Some limits
-against DEXSeq as released [fail](acceptance.md#fold-changes). On one core DEXSeq used 202 s of
+and the full Pasilla table. The limits against DEXSeq's converged fits pass, apart from one
+bin. Several limits against DEXSeq as released [fail](acceptance.md#fold-changes). On one core DEXSeq used 202 s of
 processor time for the Pasilla fold changes and Exonara 0.2 s. To repeat the synthetic part
 from the committed R results, which exits 1 because of the failed limits:
 
