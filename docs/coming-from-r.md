@@ -68,14 +68,16 @@ result.table
 ```
 
 The R code sets `fitType` and `independentFiltering` because its defaults have no
-counterpart here. Even then, the bins that Exonara leaves out have no p-value and
-do not count towards the trend.
+counterpart here. Even then, the bins that Exonara leaves out have no p-value.
+Those with no reads in one group, or in a gene with no reads in one sample, also do
+not count towards the trend. This
+[changes the dispersions and p-values of the other bins](support-matrix.md#measured-with-the-010rc2-code).
 
 ## Differences in arguments and defaults
 
 | Topic | DEXSeq 1.58.0 | Exonara 0.1.0rc2 |
 | --- | --- | --- |
-| Sample names | The sample table is used in the order given | Matched by label; a mismatch is an error that names the labels |
+| Sample names | The sample table is used in the order given | Matched by label; a mismatch is an error (after 0.1.0rc2 it names the labels) |
 | Condition | Text or factor; first level is the reference | Numbers 0 (reference) and 1 |
 | Design | Formulas, covariates, several groups | Two groups only |
 | Dispersion trend | `parametric`, or `local`, `mean`, `glmGamPoi` | Mean only |

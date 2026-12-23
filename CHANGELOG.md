@@ -10,7 +10,8 @@ No change to results.
   [coming from DEXSeq in R](docs/coming-from-r.md).
 - The README and support matrix say that exons or transcripts with no reads in one
   group, or with low fitted means, are returned as missing, with measured numbers,
-  and warn about false positives with about 3 against 3 samples or fewer.
+  and warn about false positives with about 3 against 3 samples or fewer. They also
+  show how leaving out these bins shifts the results of the others.
 - The Pasilla dispersion differences and simulated seed 86101 are listed as real,
   unexplained differences. They are larger than DEXSeq's own variation when samples
   are reordered.

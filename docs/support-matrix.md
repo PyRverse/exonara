@@ -70,12 +70,38 @@ in the same data, so its calls are not evidence of an effect.
 | Sex, 3 against 3, light count filter | 3,441 | 1,523 (44%) | 0 / 19 | 18 |
 | Swapped, 3 against 3 | 1,986 | 266 (13%) | 31 / 52 | 19 |
 | Genotype, 10 against 10 | 1,785 | 100 (6%) | 3 / 7 | 3 |
+| Genotype, 10 against 10, 250 genes | 805 | 45 (6%) | 2 / 2 | 0 |
 | Sex, 10 against 10, 250 genes | 804 | 46 (6%) | 0 / 0 | 0 |
 | Swapped, 10 against 10, 250 genes | 804 | 46 (6%) | 24 / 24 | 0 |
 
 Exonara made no call that DEXSeq did not make. The extra DEXSeq calls are not all
 true: in the swapped 3 against 3 data, 28 of its 52 calls were in swapped genes,
 against 26 of 31 for Exonara.
+
+**The bins that do get a result also differ from DEXSeq.** Bins with no reads in
+one group, and genes with no reads in one sample, are left out before the shared
+dispersion trend is computed. This moves the trend, and with it the dispersion and
+p-value of the other bins. Bins with low fitted means do count towards the trend,
+but their first dispersion estimates can differ from DEXSeq's, which moves it again.
+With the light filter, leaving the bins out of DEXSeq's own estimates lowers the
+trend from 2.192 to 1.499, and Exonara's first estimates bring it to 1.542.
+
+The table covers only bins with status `ok` and compares them with DEXSeq's mean
+trend. "Outside" means a final dispersion that differs by more than 1e-6 plus 1e-4
+relative.
+
+| Comparison | Trend, Exonara / DEXSeq | Dispersions outside | Largest dispersion difference | Largest p-value difference |
+| --- | ---: | ---: | ---: | ---: |
+| Sex, 3 against 3 | 1.271 / 1.275 | 1,664 of 1,720 | 1.8% | 0.0037 |
+| Sex, 3 against 3, light count filter | 1.542 / 2.192 | 1,918 of 1,918 | 41% | 0.12 |
+| Swapped, 3 against 3 | 1.269 / 1.275 | 1,625 of 1,720 | 1.3% | 0.0021 |
+| Genotype, 10 against 10 | 1.121 / 1.150 | 1,616 of 1,685 | 1.0% | 0.0018 |
+| Genotype, 10 against 10, 250 genes | 1.132 / 1.149 | 733 of 760 | 2.6% | 0.0038 |
+| Sex, 10 against 10, 250 genes | 1.189 / 1.208 | 734 of 758 | 1.3% | 0.0025 |
+| Swapped, 10 against 10, 250 genes | 1.188 / 1.207 | 758 of 758 | 1.2% | 0.0027 |
+
+With the light filter, half of the dispersions differ by more than 9%. Adjusted
+p-values also change because fewer bins enter the BH adjustment.
 
 One transcript had 554, 1,532 and 283 reads in one group and none in the other.
 DEXSeq gave p = 8e-13 and Exonara no result. In the Pasilla data, DEXSeq's 2nd,
@@ -132,9 +158,8 @@ and are not claimed:
 - DEXSeq's `estimateExonFoldChanges` effect sizes;
 - inference for complete separation, zero gene counts or fitted means
   below 0.5, which are reported as excluded statuses;
-- the experimental ridge Fisher solver in reference/simulation/fisher.py;
-- GTF flattening, read counting and annotation handling;
-- published PyPI distributions or tags.
+- the experimental ridge Fisher solver in reference/simulation/fisher.py; and
+- GTF flattening, read counting and annotation handling.
 
 ## Known limitations
 

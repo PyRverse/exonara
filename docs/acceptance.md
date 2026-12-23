@@ -81,8 +81,15 @@ describes 0.1.0rc2. Most entries are gaps to be closed, not improvements.
 | `match-by-name` | Sample labels must agree and are matched | Sample table is used in the order given |
 
 The four rows that give no result fail the second judgement on any data that
-contains such features. [Measured numbers](support-matrix.md#bins-returned-as-missing)
-are in the support matrix.
+contains such features. They also affect the third. `zero-group` and
+`zero-gene-sample` bins are left out of the shared dispersion trend, so the
+dispersions and p-values of the bins that are tested move too. In seven comparisons
+on human transcript counts, 94% to 100% of the tested bins had a final dispersion
+more than 1e-6 plus 1e-4 relative away from DEXSeq with the mean trend. Part of that
+shift comes from different first dispersion estimates, mostly in bins with low
+fitted means. No reordering check has been run on these data.
+[Measured numbers](support-matrix.md#bins-returned-as-missing) are in the support
+matrix.
 
 ## Real differences without an explanation in R's noise
 
