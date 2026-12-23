@@ -7,7 +7,7 @@ import pandas as pd
 from pandas.api.types import is_bool_dtype, is_numeric_dtype
 
 from exonara._design import _levels
-from exonara._labels import aligned
+from exonara._labels import aligned, first_labels
 from exonara._usage import MAX_ROWS, Usage, exon_usage, stabilize
 
 if TYPE_CHECKING:
@@ -42,6 +42,23 @@ def _groups(result: "DEUResult", by: pd.Series | None, reference: object | None)
     return numbers.to_numpy(dtype=int), [str(level) for level in levels]
 
 
+def result_table(result: "DEUResult") -> pd.DataFrame:
+    """The result table in the order of the counts, however the user has sorted it."""
+    if result.counts is None or result.condition is None:
+        raise ValueError("this result does not hold its counts; make it with test_deu")
+    index, labels = result.counts.index, result.table.index
+    if labels.equals(index):
+        return result.table
+    missing = index.difference(labels, sort=False)
+    if len(missing) or len(labels) != len(index):
+        found = f"it lacks {first_labels(list(missing))}" if len(missing) else "it has other rows"
+        raise ValueError(
+            f"result.table must have one row for every row of result.counts, but {found}; "
+            "keep the whole table there and select rows from a copy"
+        )
+    return result.table.loc[index]
+
+
 def group_usage(
     result: "DEUResult",
     by: pd.Series | None = None,
@@ -51,16 +68,15 @@ def group_usage(
 ) -> tuple[Usage, np.ndarray, list[str], np.ndarray]:
     """Usage on the log scale, the bins it belongs to, the group names and their numbers.
 
-    ``rows`` limits the work to complete genes.
+    Bins are numbered as in ``result.counts``. ``rows`` limits the work to complete genes.
     """
-    if result.counts is None or result.condition is None:
-        raise ValueError("this result does not hold its counts; make it with test_deu")
+    table = result_table(result)
     if max_rows is not None and not max_rows >= 0:
         raise ValueError("max_rows must be zero or more, or None")
     groups, levels = _groups(result, by, reference)
     # A fixed order makes the results independent of the order of the columns.
     order = sorted(range(len(groups)), key=lambda i: str(result.counts.columns[i]))
-    counts, table = result.counts.iloc[:, order], result.table
+    counts = result.counts.iloc[:, order]
     if rows is not None:
         counts, table = counts.iloc[rows], table.iloc[rows]
     data = counts.to_numpy(dtype=float).T
@@ -114,7 +130,10 @@ def estimate_fold_changes(
     -------
     One row per exon of ``result.table``. ``usage_*`` columns are on DEXSeq's
     variance-stabilized scale. ``log2fold_A_B`` compares group A with B. It is infinite if
-    the exon has no reads in one of the two, and missing for exons that were not tested.
+    the exon has no reads in one of the two groups. It is missing for exons that were not
+    tested, against a group without any read in the gene, and for an exon that is the only
+    one of its gene to have reads in every group, because nothing is left to compare it
+    with. Look at the counts and at ``zero_group`` in ``result.table.status``.
     """
     usage, used, levels, _ = group_usage(result, by, reference, max_rows)
     with np.errstate(over="ignore"):
@@ -124,9 +143,9 @@ def estimate_fold_changes(
     columns += [
         (f"log2fold_{level}_{levels[0]}", folds[i]) for i, level in enumerate(levels) if i > 0
     ]
-    output = pd.DataFrame(index=result.table.index)
+    output = pd.DataFrame(index=result.counts.index)
     for name, values in columns:
         filled = np.full(len(output), np.nan)
         filled[used] = values
         output[name] = filled
-    return output
+    return output.loc[result.table.index]

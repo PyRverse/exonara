@@ -76,12 +76,15 @@ class Usage:
 def _gene_level(
     log_means: FloatArray, alpha: FloatArray, codes: np.ndarray, n_genes: int
 ) -> FloatArray:
-    """DEXSeq's level of each gene in each group: a weighted mean of its log exon means.
+    """DEXSeq's level of the gene of each exon in each group: a mean of log exon means.
 
     The weights are the precisions 1 / (dispersion + 1 / mean) at the geometric mean over
     the groups. This mean, and with it the weight, goes to zero for an exon without reads
     in some group. If that holds for all exons of a gene, the exons with the fewest empty
     groups count, by the ratio in which their weights go to zero.
+
+    An exon that is the only one to count would be compared with itself. Its level is not
+    known, so that it gets no usage instead of a fold change of zero.
     """
     empty = np.isneginf(log_means)
     finite = np.where(empty, 0.0, log_means)
@@ -94,13 +97,16 @@ def _gene_level(
     np.maximum.at(largest, codes, log_mean)
     vanishing = np.exp(log_mean - largest[codes])
     weight = np.where(n_empty == 0, 1 / (alpha + np.exp(-log_mean)), vanishing)
-    weight = np.where(n_empty == fewest[codes], weight, 0.0)
+    counting = n_empty == fewest[codes]
+    weight = np.where(counting, weight, 0.0)
     total = np.bincount(codes, weights=weight, minlength=n_genes)
-    level = np.empty((len(log_means), n_genes))
+    level = np.empty_like(log_means)
     for i, row in enumerate(finite):
-        level[i] = np.bincount(codes, weights=weight * row, minlength=n_genes) / total
+        level[i] = (np.bincount(codes, weights=weight * row, minlength=n_genes) / total)[codes]
         # Without reads in an exon that counts, the gene has no known level in this group.
-        level[i, np.unique(codes[empty[i] & (weight > 0)])] = np.nan
+        level[i, np.isin(codes, codes[empty[i] & counting])] = np.nan
+    alone = np.bincount(codes, weights=counting, minlength=n_genes) == 1
+    level[:, counting & alone[codes]] = np.nan
     return level
 
 
@@ -135,8 +141,7 @@ def exon_usage(
     small = ~large
     if small.any():
         used, inside = np.unique(codes[small], return_inverse=True)
-        gene = _gene_level(log_means[:, small], alpha[small], inside, len(used))
-        level[:, small] = gene[:, inside]
+        level[:, small] = _gene_level(log_means[:, small], alpha[small], inside, len(used))
     known = np.isfinite(level)
     centre = np.where(known, level, 0.0).sum(axis=0) / np.maximum(known.sum(axis=0), 1)
     with np.errstate(invalid="ignore"):

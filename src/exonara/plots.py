@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 from exonara._usage import MAX_ROWS, stabilize, unstabilize
-from exonara.fold_changes import group_usage
+from exonara.fold_changes import group_usage, result_table
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -38,14 +38,14 @@ def _matplotlib() -> None:
         ) from error
 
 
-def _bins(result: "DEUResult", gene_id: str, annotation: pd.DataFrame | None):
+def _bins(table: pd.DataFrame, gene_id: str, annotation: pd.DataFrame | None):
     """Row numbers of the gene's bins and their positions, along the chromosome if known."""
-    rows = np.flatnonzero((result.table.gene_id == gene_id).to_numpy())
+    rows = np.flatnonzero((table.gene_id == gene_id).to_numpy())
     if not len(rows):
         raise ValueError(f"gene {gene_id!r} is not in the results")
     if annotation is None:
         return rows, None
-    labels = result.table.index[rows]
+    labels = table.index[rows]
     missing = labels.difference(annotation.index)
     if len(missing):
         raise ValueError(f"the annotation lacks bin {missing[0]!r}")
@@ -122,7 +122,8 @@ def _draw_values(
     single = len(values) == len(levels)
     size = 5 if n <= 40 else 3 if n <= 100 else 0
     for line, group in zip(values, groups, strict=True):
-        style = {"color": colors[group], "alpha": 1 if single else 0.7}
+        # In front of the axis, which would hide the lines at zero.
+        style = {"color": colors[group], "alpha": 1 if single else 0.7, "zorder": 3}
         label = levels[group] if group not in named else "_"
         named.add(group)
         axes.plot(
@@ -233,8 +234,8 @@ def plot_deu(
         is left out.
     show
         One or more of ``"expression"`` (fitted mean count per group), ``"usage"`` (the same
-        without changes of the whole gene) and ``"counts"`` (normalized counts, one line per
-        sample). Each gets its own panel.
+        without changes of the whole gene, with a gap where it is not known) and ``"counts"``
+        (normalized counts, one line per sample). Each gets its own panel.
     by
         Group of each sample, if not the tested condition.
     alpha
@@ -262,12 +263,13 @@ def plot_deu(
         raise ValueError(f"show must name one or more of {tuple(PANELS)}")
     if not 0 < alpha < 1:
         raise ValueError("alpha must be between 0 and 1")
-    rows, places = _bins(result, gene_id, annotation)
+    table = result_table(result)
+    rows, places = _bins(table, gene_id, annotation)
     if transcripts and places is None:
         raise ValueError("transcripts can be drawn with an annotation only")
     panels = [_values(result, rows, kind, by, max_rows) for kind in kinds]
     palette = _color_map(panels[0][2], colors)
-    padj = result.table.padj.to_numpy()[rows]
+    padj = table.padj.to_numpy()[rows]
     significant = padj < alpha
     models = _transcripts(places) if transcripts else {}
 
@@ -288,7 +290,7 @@ def plot_deu(
         _draw_values(axes, values, groups, levels, palette, trend)
         axes.set_ylabel(PANELS[kind])
         axes.set_xticks([])
-    names = [name.rpartition(":")[2] or name for name in result.table.index[rows].astype(str)]
+    names = [name.rpartition(":")[2] or name for name in table.index[rows].astype(str)]
     _label_bins(upper[-1], names, significant, width)
 
     strand = "" if places is None else f" ({places.chrom.iloc[0]}, {places.strand.iloc[0]} strand)"

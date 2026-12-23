@@ -73,10 +73,55 @@ def judge(difference, limit):
     }
 
 
+def missing_bins(ours, shipped, tested, empty, silent):
+    """Bins missing in only one of the tools, over all bins, and what is special about them."""
+    differs = ours.isna() != shipped.isna()
+    genes = pd.Series(ours.index.str.rpartition(":").get_level_values(0), index=ours.index)
+    filled = (tested & ~empty.any(axis=1)).groupby(genes).transform("sum")
+    reasons = {
+        "in genes without any read in that group": silent,
+        "in genes with no bin with reads in every group": ~silent & (filled == 0),
+        "only bin of the gene with reads in every group": ~silent & (filled == 1),
+        "for another reason": ~silent & (filled > 1),
+    }
+    found = {name: int((differs & reason).sum()) for name, reason in reasons.items()}
+    return {
+        "outside": int(differs.sum()),
+        **{name: number for name, number in found.items() if number},
+        "passed": bool(not differs.any()),
+    }
+
+
+def deliberate_differences(ours, shipped, limit, single, beside):
+    """How far the bins of genes with an empty bin are from DEXSeq as released."""
+    judged, alone = beside & limit.notna(), beside & limit.isna()
+    notes = {}
+    if single.any():
+        size = shipped[single].abs()
+        notes["R's size for bins without reads in one group, if their gene has some"] = (
+            f"{size.min():.3g} to {size.max():.3g}, {(size < 7).sum()} of {len(size)} below 7"
+        )
+    if judged.any():
+        distance = (ours - shipped).abs()[judged]
+        other = np.sign(ours[judged]) != np.sign(shipped[judged])
+        notes["bins beside empty bins, against R as released"] = (
+            f"{len(distance)} bins, largest {distance.max():.3g}, "
+            f"{(distance > 0.1).sum()} beyond 0.1, {other.sum()} with another sign"
+        )
+    if alone.any():
+        size = shipped[alone].abs()
+        notes["only bin of its gene with reads in every group"] = (
+            f"{len(size)} bins, {ours[alone].isna().sum()} missing here; R as released gives up "
+            f"to {size.max():.3g}, {(size > 0.1).sum()} beyond 0.1"
+        )
+    return notes
+
+
 def same_inputs(counts, genes, samples, table, meta):
     groups = samples[meta["by"]]
     ours = from_r_dispersions(counts, genes, samples, table, meta)
     tested, empty, affected = empty_bins(counts, genes, groups)
+    totals = counts.groupby(genes).transform("sum").T.groupby(groups).sum().T
     checks, notes = {}, {}
     failed = []
     for name in ours.columns:
@@ -88,13 +133,10 @@ def same_inputs(counts, genes, samples, table, meta):
         size = 1e-6 if name.startswith("log2fold_") else 1e-6 + 1e-6 * limit.abs()
         checks[f"{name}, limit"] = judge((ours[name] - limit).abs()[beside], size)
         notes[f"{name}, beside empty bins without a value in R"] = int(limit[beside].isna().sum())
-        missing = ours[name].isna() != shipped.isna()
-        wrong = missing & usual
-        checks[f"{name}, missing"] = {"outside": int(wrong.sum()), "passed": bool(not wrong.any())}
-        if missing[~usual].any():
-            notes[f"{name}, missing differs beside empty bins"] = int(missing[~usual].sum())
         failed += list(table.index[usual & shipped.isna()])
         if not name.startswith("log2fold_"):
+            silent = totals[name.removeprefix("usage_")] == 0
+            checks[f"{name}, missing"] = missing_bins(ours[name], shipped, tested, empty, silent)
             continue
         distance = (ours[name] - shipped).abs()[usual]
         own = (shipped - converged).abs()[usual]
@@ -108,8 +150,12 @@ def same_inputs(counts, genes, samples, table, meta):
         tail = name.removeprefix("log2fold_")
         one, two = next((a, b) for a in empty.columns for b in empty.columns if tail == f"{a}_{b}")
         single = tested & (empty[one] != empty[two])
-        totals = counts.groupby(genes).transform("sum").T.groupby(groups).sum().T
         silent = (totals[one] == 0) | (totals[two] == 0)
+        checks[f"{name}, missing"] = missing_bins(ours[name], shipped, tested, empty, silent)
+        for text, value in deliberate_differences(
+            ours[name], shipped, limit, single & ~silent, beside
+        ).items():
+            notes[f"{name}, {text}"] = value
         good = np.isinf(ours[name][single]) & (np.sign(ours[name]) == np.sign(shipped))[single]
         checks[f"{name}, no reads in one group"] = {
             "bins": int(single.sum()),

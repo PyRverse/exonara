@@ -17,6 +17,7 @@ FIXTURES = ROOT / "fold_changes" / "fixtures"
 RUNS = [
     "two-group-condition",
     "two-group-condition-0",
+    "three-group-condition-control",
     "three-group-condition-high",
     "blocked-condition",
     "blocked-batch",
@@ -24,9 +25,24 @@ RUNS = [
     "large-gene-condition",
     "large-gene-condition-every",
 ]
+
+
+def missing(*columns):
+    return {f"{column}, missing" for column in columns}
+
+
 # Limits of docs/output-protocol.md that fail, with the reason in docs/acceptance.md.
+THREE = ["usage_control", "usage_high", "usage_low"]
 FAILED = {
-    "two-group-condition": {"log2fold_treated_control, shipped in general"},
+    "two-group-condition": {
+        "log2fold_treated_control, shipped in general",
+        *missing("usage_control", "usage_treated", "log2fold_treated_control"),
+    },
+    "blocked-condition": missing("usage_control", "usage_treated", "log2fold_treated_control"),
+    "three-group-condition-control": missing(
+        *THREE, "log2fold_high_control", "log2fold_low_control"
+    ),
+    "three-group-condition-high": missing(*THREE, "log2fold_control_high", "log2fold_low_high"),
     "two-group-condition-0": {
         "log2fold_treated_control, shipped in general",
         "usage_control, limit",
@@ -36,6 +52,7 @@ FAILED = {
     "sparse-condition": {
         "log2fold_male_female, shipped in general",
         "log2fold_male_female, no reads in one group",
+        *missing("usage_female", "usage_male", "log2fold_male_female"),
     },
 }
 
@@ -52,6 +69,8 @@ def test_same_inputs_as_dexseq(name):
     checks, _ = compare.same_inputs(*run)
     failed = {check for check, found in checks.items() if found["passed"] is False}
     assert failed == FAILED.get(name, set())
+    # Every bin that is missing in one tool only belongs to one of the documented cases.
+    assert not any("for another reason" in found for found in checks.values())
 
 
 def test_fitted_expression_of_the_figure():
@@ -152,6 +171,36 @@ def test_exons_without_reads_in_one_group(max_rows):
     assert fold[1] == -np.inf and fold[2] == np.inf
     # A complete switch between two exons leaves no exon to measure the gene with.
     assert switch([[50, 0], [0, 50]], max_rows)[1].tolist() == [-np.inf, np.inf]
+
+
+def test_exon_that_only_has_itself_to_compare_with_is_missing():
+    # The first exon alone sets the level of its gene, so its fold change would always be 0.
+    assert np.isnan(switch([[50, 60, 0], [50, 0, 60]])[1, 0])
+    fold = switch([[50, 0], [50, 90]])[1]
+    assert np.isnan(fold[0]) and fold[1] == np.inf
+    # The same if it has no reads in a third group, but not with a second such exon.
+    assert np.isnan(switch([[50, 90, 0], [80, 0, 0], [0, 0, 70]])[1, 0])
+    assert np.isfinite(switch([[50, 90], [80, 60], [0, 0]])[1]).all()
+    # One read is enough to compare with. The model for large genes uses the sum of the rest.
+    assert np.isfinite(switch([[50, 1], [50, 90]])[1]).all()
+    assert switch([[50, 0], [50, 90]], 0)[1, 0] == -np.inf
+
+
+def test_sorted_result_table_gives_the_same_fold_changes(data):
+    counts, genes, samples = data
+    result = test_deu(counts, genes, samples.condition, dispersions=0.05)
+    expected = estimate_fold_changes(result)
+    result.table = result.table.sort_values("pvalue")
+    pd.testing.assert_frame_equal(
+        estimate_fold_changes(result), expected.loc[result.table.index], check_exact=True
+    )
+    whole = result.table
+    result.table = whole[whole.gene_id == genes.iloc[0]]
+    with pytest.raises(ValueError, match="it lacks .* keep the whole table"):
+        estimate_fold_changes(result)
+    result.table = pd.concat([whole, whole.iloc[:1]])
+    with pytest.raises(ValueError, match="it has other rows"):
+        estimate_fold_changes(result)
 
 
 def test_gene_without_reads_in_one_group_is_missing_there():

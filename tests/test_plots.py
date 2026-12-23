@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from exonara import plot_deu, test_deu
+from exonara import estimate_fold_changes, plot_deu, test_deu
 
 
 @pytest.fixture(scope="module")
@@ -125,6 +125,94 @@ def test_called_bins_and_gene_model(data, figure):
         "Bins", "t1", "t2"
     ]  # fmt: skip
     assert len(links.get_lines()) == 6
+
+
+@pytest.fixture
+def scattered(data):
+    """Genes at different places, with the rows of counts and annotation shuffled apart."""
+    result, annotation = data
+    kept = result.counts.sample(frac=1, random_state=3)
+    condition = result.condition
+    shuffled = test_deu(kept, annotation.gene_id.loc[kept.index], condition)
+    shift = 5000 * annotation.gene_id.str[1:].astype(int)
+    places = annotation.assign(start=annotation.start + shift, end=annotation.end + shift)
+    return shuffled, places.sample(frac=1, random_state=4)
+
+
+def test_bins_are_matched_by_label_and_ordered_by_position(scattered, figure):
+    result, places = scattered
+    plot_deu(result, "g3", places, show="counts", figure=figure)
+    top, links, model = figure.axes
+    names = [f"g3:E{i:03d}" for i in range(1, 7)]
+    assert [text.get_text() for text in top.get_xticklabels()] == [n[3:] for n in names]
+    drawn = np.array([line.get_ydata()[::4] for line in top.get_lines()[::2]])
+    normalized = result.counts.loc[names] / result.size_factors
+    np.testing.assert_allclose(drawn, normalized.to_numpy().T)
+    np.testing.assert_allclose(
+        [span(box) for box in model.patches], places.loc[names, ["start", "end"]]
+    )
+    # Each line runs from the column of a bin to the middle of its box.
+    low, high = model.get_xlim()
+    middle = places.loc[names, ["start", "end"]].mean(axis=1)
+    ends = np.array([line.get_xdata() for line in links.get_lines()])
+    np.testing.assert_allclose(ends[:, 0], (np.arange(6) + 0.5) / 6)
+    np.testing.assert_allclose(low + ends[:, 1] * (high - low), middle)
+
+
+def test_sorted_result_table_draws_the_same(scattered, figure):
+    from matplotlib.figure import Figure
+
+    result, places = scattered
+    whole = result.table
+    shows = ["counts", "expression"]
+    plot_deu(result, "g0", places, show=shows, figure=figure)
+    result.table = whole.sort_values("pvalue")
+    other = plot_deu(result, "g0", places, show=shows, figure=Figure())
+    for one, two in zip(figure.axes, other.axes, strict=True):
+        assert [span(patch) for patch in one.patches] == [span(patch) for patch in two.patches]
+        for a, b in zip(one.get_lines(), two.get_lines(), strict=True):
+            np.testing.assert_array_equal(a.get_ydata(), b.get_ydata())
+    result.table = whole[whole.gene_id == "g0"]
+    with pytest.raises(ValueError, match="keep the whole table"):
+        plot_deu(result, "g0", places)
+
+
+def test_alpha_decides_which_bins_are_called(data, figure):
+    from matplotlib.figure import Figure
+
+    result, _ = data
+    padj = result.table.padj.iloc[:6]
+    strongest = padj.min()
+    assert strongest < 0.1
+    plot_deu(result, "g0", alpha=strongest / 2, figure=figure)
+    assert not figure.axes[0].patches
+    many = plot_deu(result, "g0", alpha=0.999, figure=Figure()).axes[0]
+    assert len(many.patches) == (padj < 0.999).sum() > (padj < 0.1).sum()
+
+
+def test_value_axis_has_the_stabilized_scale(data, figure):
+    from exonara._usage import stabilize
+
+    result, _ = data
+    plot_deu(result, "g0", figure=figure)
+    axes = figure.axes[0]
+    low, high = axes.get_ylim()
+    values = np.array([low, high / 100, high / 10, high / 2, high])
+    points = np.column_stack((np.zeros(5), values))
+    height = axes.transAxes.inverted().transform(axes.transData.transform(points))[:, 1]
+    expected = stabilize(values, result.diagnostics["dispersion_trend"])
+    np.testing.assert_allclose(height, expected / expected[-1], atol=1e-9)
+
+
+def test_max_rows_reaches_the_usage_panel(data, figure):
+    result, _ = data
+    plot_deu(result, "g0", show="usage", max_rows=0, figure=figure)
+    values = lines(figure.axes[0])
+    tested = result.table.log2_fold_change.iloc[:6].notna().to_numpy()
+    change = np.log2(values["b"][tested] / values["a"][tested])
+    fold = estimate_fold_changes(result, max_rows=0).log2fold_b_a.iloc[:6][tested]
+    np.testing.assert_allclose(change, fold, atol=1e-9)
+    assert np.abs(fold - result.table.log2_fold_change.iloc[:6][tested]).max() > 0.01
 
 
 def test_other_variable_and_colors(data, figure):
