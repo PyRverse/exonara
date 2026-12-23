@@ -126,11 +126,11 @@
     "reference/check_pasilla.py": "c641e80a90e74c93ffc796e5a430ddf3173b794000bfc6bec99d41fe76c1f27e",
     "reference/pasilla/generate.R": "7281e876891fbee110f8767ca26061eb182ee8d43eca8b10ecd4620bc39d1fdd",
     "reference/pasilla/compare.py": "0329a987bf3efbbf0adc764a55bef94fa7b0822a69225bc80ab743ac17dd6e7b",
-    "src/exonara/model.py": "22868618ab4a046569ccae2a633411d6ea419c6c95d8137fe746df449a3a374a",
-    "src/exonara/_fit.py": "4b4b2afc2ad025f24b1bd2207ecc79722ddda401c988d68838722e4fbeb85032"
+    "src/exonara/model.py": "2898a07341a609b0f91fc4d9d88da8b1c4d4eabd36d1c58f180a28a663032add",
+    "src/exonara/_fit.py": "1422905a2541df9b523e93a3d00476a4b49f74c9c8d1916da497d7ed528da598"
   },
   "python": {
-    "exonara": "0.1.0rc2",
+    "exonara": "0.2.0.dev0",
     "python": "3.11.18",
     "numpy": "2.4.6",
     "scipy": "1.17.1",
