@@ -15,10 +15,11 @@ The inspected C++ numerical source additionally credits Constantin Ahlmann-Eltze
 https://bioconductor.org/packages/DESeq2
 
 Changes: rewritten in Python/NumPy/SciPy with explicit pandas table contracts,
-two-condition model construction, an unpenalized damped-Newton GLM optimizer,
-restricted mean-trend dispersion support, and explicit unsupported-boundary
-statuses. Normalization and dispersion routines retain upstream algorithmic
-structure. No claim of clean-room development or author endorsement is made.
+batched fitting with the sample effects eliminated, designs given as tables instead
+of formulas, a mean trend in place of the local regression, and a status for each
+bin. Normalization, dispersion, fitting, filtering and gene-level routines retain
+upstream algorithmic structure. No claim of clean-room development or author
+endorsement is made.
 
 The optional simulation uses ridge Fisher scoring adapted from DESeq2.
 The adapted DESeq2 material is conveyed under GPL-3.0-or-later using the option

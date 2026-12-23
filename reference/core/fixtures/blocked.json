@@ -1,0 +1,59 @@
+{
+  "R": "4.6.1",
+  "DEXSeq": "1.58.0",
+  "DESeq2": "1.52.0",
+  "full": "~sample + exon + batch:exon + condition:exon",
+  "reduced": "~sample + exon + batch:exon",
+  "columns": ["(Intercept)", "samples2", "samples3", "samples4", "samples5", "samples6", "samples7", "samples8", "exonthis", "exonothers:batchb", "exonothers:conditiontreated"],
+  "size_factors": {
+    "s1": 0.908311257245664,
+    "s2": 1.14980383750003,
+    "s3": 0.612722957196984,
+    "s4": 0.853120738923084,
+    "s5": 1.35178669567673,
+    "s6": 0.911367897629696,
+    "s7": 1.60162440455819,
+    "s8": 1.01502150258712
+  },
+  "default": {
+    "fit_type": [
+      "parametric"
+    ],
+    "coefficients": {
+      "asymptDisp": 0.0260473587803613,
+      "extraPois": 0.736298051420292
+    },
+    "variance": [
+      0.850420152636882
+    ],
+    "prior": [
+      0.360062396536648
+    ],
+    "threshold": {
+      "0%": 0.341625395133295
+    },
+    "cpu": {
+      "dispersions": 12.501,
+      "test": 2.475
+    }
+  },
+  "mean": {
+    "fit_type": [
+      "mean"
+    ],
+    "coefficients": [
+      0.0489598276906048
+    ],
+    "variance": [
+      1.13081548125281
+    ],
+    "prior": [
+      0.640457725152575
+    ],
+    "threshold": [],
+    "cpu": {
+      "dispersions": 11.313,
+      "test": 1.699
+    }
+  }
+}

@@ -2,19 +2,51 @@
 
 ## Unreleased
 
-No change to results.
+**Results change.** The defaults are now DEXSeq's. Use
+`fit_type="mean", independent_filtering=False` for the settings of 0.1.0rc2; the bins
+listed under "Tested bins" are tested in either case.
+
+### Changed
+
+- Dispersion trend: DEXSeq's parametric trend is the default. If it cannot be fitted, a
+  `RuntimeWarning` is given and the mean trend is used. DEXSeq uses a local regression in
+  that case.
+- Tested bins: every bin that DEXSeq tests is tested. Bins with no reads in one group,
+  with low fitted means, or in genes with no reads in one sample were left out before.
+  They now have results, count towards the trend, and are marked in `status` as
+  `zero_group`, `low_fitted_mean` and `zero_gene_sample`. The first two replace
+  `condition_boundary` and `fitted_mean_below_supported_floor`.
+- Independent filtering is on, tuned for `alpha=0.1`. Filtered bins have a p-value but no
+  `padj`.
+- Designs with 1 to 3 residual degrees of freedom no longer need `prior_variance`. It is
+  estimated as in DESeq2.
+- A fit that does not converge is repeated with a second optimizer, as in DESeq2. If that
+  fails too, the result is kept and marked `fit_not_converged`. The same mark is given to a
+  fit that ends short of its optimum and to a clearly negative statistic.
+- Exons are fitted in batches instead of one at a time. The full Pasilla table takes
+  about a minute.
+
+### Added
+
+- `condition` may be text or categories with two or more groups, and `reference` names
+  the reference group.
+- `covariates`, a sample table of variables with their own effect on every exon. Numeric
+  ones are centered and scaled, which DEXSeq leaves to the user.
+- `gene_qvalues` in the result, as DEXSeq's `perGeneQValue`.
+- Comparisons with DEXSeq on [eight synthetic data sets](reference/core/report.md) and
+  the [full Pasilla table](reference/core/pasilla-report.md).
+
+### Documentation
 
 - Errors for mismatched sample or exon labels name the first few labels. Tests
   confirm that shuffled inputs are matched by label.
 - New pages: [how results are judged against R](docs/acceptance.md) and
   [coming from DEXSeq in R](docs/coming-from-r.md).
-- The README and support matrix say that exons or transcripts with no reads in one
-  group, or with low fitted means, are returned as missing, with measured numbers,
-  and warn about false positives with about 3 against 3 samples or fewer. They also
-  show how leaving out these bins shifts the results of the others.
-- The Pasilla dispersion differences and simulated seed 86101 are listed as real,
-  unexplained differences. They are larger than DEXSeq's own variation when samples
-  are reordered.
+- The README and support matrix warn about false positives with about 3 against 3
+  samples or fewer.
+- The Pasilla dispersion differences in 0.1.0rc2 are listed as real differences. They are
+  larger than DEXSeq's own variation when samples are reordered. Simulated seed 86101 was
+  thought to be another, but DEXSeq differs from itself by as much on that data.
 
 ## 0.1.0rc2
 

@@ -1,125 +1,97 @@
 # Supported behavior
 
-| Area | Initial support and limits |
+This page describes the development version. Where the published 0.1.0rc2 differs, the
+[changelog](../CHANGELOG.md) says so.
+
+| Area | Support and limits |
 | --- | --- |
 | Inputs | Prepared exon/bin × sample integer DataFrame; unique identifiers; finite counts ≤2³¹−1 |
 | Gene map | One gene per counting bin; all rows required; no ambiguity resolution |
-| Design | Numeric condition 0/1; independent biological replicates; ≥2 per group |
-| Model | Full sample + exon + condition:exon versus reduced sample + exon; 1-df NB LRT |
+| Condition | Numbers 0/1, or text or categories with two or more groups; ≥2 independent biological replicates per group |
+| Covariates | Sample table of numeric or grouping variables, each with its own effect on every exon; no interactions between them. Numeric variables are centered and divided by their standard deviation |
+| Model | `~ sample + exon + covariate:exon + condition:exon` versus the same without `condition:exon`; NB LRT with one degree of freedom per group beyond the first |
+| Rejected designs | A variable that is constant, or cannot be separated from the condition or an earlier covariate, and designs without residual degrees of freedom. The error names the variable |
 | Normalization | Upstream default ratio estimator over exons positive in every sample; or user-supplied positive factors |
 | Raw dispersion | Cox–Reid adjustment; alternating fitted means/dispersion, up to 10 iterations; upstream Armijo search and grid fallback |
-| Trend | DEXSeq `fitType="mean"`, a 0.1% trimmed mean; no parametric/local trend |
-| Shrinkage | Log-normal MAP prior; MAD/trigamma variance estimator for residual df ≥4; minimum variance 0.25; high-dispersion outliers retained |
-| Smaller designs | Explicit prior variance or dispersions required; upstream low-df Monte Carlo prior estimator is not implemented |
-| Testing | Supplied or estimated dispersions; same final dispersion in full/reduced GLMs; χ² tail with one degree of freedom |
+| Trend | `fit_type="parametric"` (default) or `"mean"`, a 0.1% trimmed mean. If the parametric trend fails, a warning is given and the mean is used. No local regression |
+| Shrinkage | Log-normal MAP prior; minimum variance 0.25; variance estimated from MAD and trigamma for residual df ≥4 and by DESeq2's simulation match for 1 to 3; high-dispersion outliers retained |
 | Supplied dispersion range | Finite values from 1e-8 through max(10, 2 × number of samples), inclusive; larger values are rejected before fitting |
-| Adjustment | BH over finite exon p-values; no independent filtering, Cook's filter, gene-level aggregation, or stage-wise FDR |
-| Effect | Change in this/other exon log₂ odds; not DEXSeq's alternative fold-change estimator |
-| Zero exon / zero others | Missing test result with `zero_exon_or_others` status |
-| Zero gene count in a sample | `zero_gene_sample`; excluded rather than silently regularized |
-| Complete separation | `condition_boundary`; one condition has no this or no others counts; excluded, so [complete isoform switches are not reported](#bins-returned-as-missing) |
-| Very small fitted means | Fits below 0.5 are excluded; boundary behavior is not claimed equivalent to upstream |
-| Failed fit | Explicit failure status and missing statistic/p-value; nonfinite likelihoods or LRT statistics never produce valid p-values |
-| Other designs | No covariates, paired-subject effects, >2 conditions, continuous predictors, or observation weights |
+| Fitting | Fisher scoring with DESeq2's small ridge penalty; bins that do not converge go to a second optimizer (L-BFGS-B), whose result is checked |
+| Adjustment | Independent filtering on the mean count, tuned for `alpha`, then BH. No Cook's filter and no stage-wise FDR |
+| Genes | `gene_qvalues`, as DEXSeq's `perGeneQValue` |
+| Effect | Change in this/other exon log₂ odds; not DEXSeq's fold-change estimator |
 | Input preparation | No GTF flattening, BAM/CRAM counting, transcript quantification, or annotation download |
 
-The [sparse reference](validation.md#sparse-boundaries) exercises the 0.5
-fitted-mean floor after both fits. A nonconverged optimizer or nonfinite
-likelihood excludes that bin. Other valid bins from the same gene can remain
-in the BH family. The exclusions below the supported floor and for separation
-can change the set of discoveries relative to DEXSeq.
+Library-size effects are offsets, while sample coefficients absorb gene-level changes.
+Counts of other exons are summed within each gene, excluding the tested exon. The same
+gene can therefore generate correlated tests. For gene-level error control use
+`gene_qvalues`, not the exon-level adjusted values.
 
-Library-size effects are represented as offsets, while sample coefficients
-absorb gene-level changes. Counts of other exons are summed within each gene,
-excluding the tested exon. The same gene can therefore generate correlated tests;
-the reported adjusted values follow the stated BH procedure, not a separate
-gene-level error-control guarantee.
+Bins are fitted in batches of 4,096, which limits the working memory of the fits. The rest
+grows with the size of the count table and is a few times as large. The batch size does
+not affect the results.
 
-The GLM fitter uses an unpenalized, damped Newton optimizer with an observed
-Hessian. DESeq2 uses a small coefficient ridge and Fisher scoring with fallback
-optimization. This implementation difference produces small numerical differences
-on the documented fixtures; it is not hidden by an exact-parity claim.
-The [simulation study](../reference/simulation/README.md) evaluates ridge
-Fisher scoring in a separate benchmark. This experimental solver has no
-public API and is excluded from the wheel.
+**The zero and unit of a numeric covariate do not matter.** Years such as 2018 to 2023 can
+be used as they are. DEXSeq uses the numbers as given. It then stops with an error or can
+report false changes, unless you call `scale()` yourself as DESeq2 advises. See
+`scaled-covariates` in [the list of differences](acceptance.md#differences-on-purpose).
 
-## Bins returned as missing
+## Status of tested bins
 
-An exon or transcript with no reads in one group, or with a fitted mean below
-0.5, gets no p-value. **A complete isoform switch is therefore not reported**,
-even when it is the strongest change in the data. DEXSeq tests these bins. The
-same applies to every bin of a gene with no reads in one sample.
+Every bin with reads, in a gene whose other bins also have reads, is tested, as in
+DEXSeq. `status` marks results that need care. If several apply, the lowest one in this
+table is shown. Check `result.diagnostics["status_counts"]` after every run.
 
-No warning is raised. Check `result.diagnostics["status_counts"]`, and look at
-the counts of the bins whose `status` is not `ok`.
+| Status | Meaning |
+| --- | --- |
+| `zero_exon_or_others` | **Not tested.** The bin, or the rest of its gene, has no reads in any sample |
+| `ok` | Tested, nothing to report |
+| `low_fitted_mean` | Some fitted mean is below 0.5. DESeq2 holds it at 0.5 while fitting |
+| `zero_gene_sample` | The gene has no reads in at least one sample. That sample adds no information |
+| `zero_group` | The bin, or the rest of its gene, has no reads in one of the groups |
+| `fit_not_converged` | A fit stopped before its optimum, or gave a clearly negative statistic, which a good fit cannot. Do not rely on the result |
+| `nonfinite_likelihood` | No statistic could be computed; the result is missing |
 
-These numbers come from exploratory checks against DEXSeq 1.58.0 on 2026-12-22.
-Their scripts are not in this repository yet.
+**`zero_group` is what a complete isoform switch looks like**, and it can be the
+strongest change in the data. Read it with these limits in mind:
 
-### Measured with the 0.1.0rc2 code
+- **The size of the effect is not known.** The true odds ratio could be infinite.
+  `log2_usage_odds_ratio` is then set by when the fitting stops, not by the data. Use only
+  its sign, and look at the counts.
+- **The p-value is approximate.** The χ² distribution assumes expected counts that are
+  not near zero. It is the same approximation DEXSeq makes.
+- **With few reads it often happens by chance.** Zeros in all three samples of a group
+  are common when the expected count is about one. Check that the other group has
+  consistent reads in every sample.
 
-Human transcript counts from GeuvadisTranscriptExpr (chromosome 19), transcripts
-used as bins, BH at 0.05. DEXSeq used the mean trend without filtering and
-tested every row. "Swapped" means that we exchanged the two main transcripts in
-10% of genes in one group. The genotype was picked for its strong association
-in the same data, so its calls are not evidence of an effect.
+Bins with low counts also take part in the dispersion trend, as in DEXSeq. If your table
+has many nearly empty rows, remove whole genes with few reads before the test. Removing
+single bins changes the counts of the others in the gene.
 
-| Comparison | Rows | No Exonara result | Calls, Exonara / DEXSeq | DEXSeq calls on rows without a result |
-| --- | ---: | ---: | ---: | ---: |
-| Sex, 3 against 3 | 1,986 | 266 (13%) | 3 / 20 | 15 |
-| Sex, 3 against 3, light count filter | 3,441 | 1,523 (44%) | 0 / 19 | 18 |
-| Swapped, 3 against 3 | 1,986 | 266 (13%) | 31 / 52 | 19 |
-| Genotype, 10 against 10 | 1,785 | 100 (6%) | 3 / 7 | 3 |
-| Genotype, 10 against 10, 250 genes | 805 | 45 (6%) | 2 / 2 | 0 |
-| Sex, 10 against 10, 250 genes | 804 | 46 (6%) | 0 / 0 | 0 |
-| Swapped, 10 against 10, 250 genes | 804 | 46 (6%) | 24 / 24 | 0 |
+### Transcript counts compared with DEXSeq
 
-Exonara made no call that DEXSeq did not make. The extra DEXSeq calls are not all
-true: in the swapped 3 against 3 data, 28 of its 52 calls were in swapped genes,
-against 26 of 31 for Exonara.
+These numbers come from exploratory checks against DEXSeq 1.58.0 with the mean trend and
+no filtering, on 2026-12-22 (0.1.0rc2) and 2026-12-23 (current core). Their scripts are
+not in this repository. The data are human transcript counts from GeuvadisTranscriptExpr
+(chromosome 19), with transcripts used as bins and BH at 0.05. "Swapped" means that the
+two main transcripts were exchanged in 10% of genes in one group. The genotype was
+picked for its strong association in the same data, so its calls are not evidence of an
+effect.
 
-**The bins that do get a result also differ from DEXSeq.** Bins with no reads in
-one group, and genes with no reads in one sample, are left out before the shared
-dispersion trend is computed. This moves the trend, and with it the dispersion and
-p-value of the other bins. Bins with low fitted means do count towards the trend,
-but their first dispersion estimates can differ from DEXSeq's, which moves it again.
-With the light filter, leaving the bins out of DEXSeq's own estimates lowers the
-trend from 2.192 to 1.499, and Exonara's first estimates bring it to 1.542.
+| Comparison | Rows | No result in 0.1.0rc2 | Calls, 0.1.0rc2 / current / DEXSeq | Dispersions outside, current | Largest p-value difference, current |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sex, 3 against 3 | 1,986 | 266 (13%) | 3 / 20 / 20 | 4 | 2.5e-4 |
+| Sex, 3 against 3, light count filter | 3,441 | 1,523 (44%) | 0 / 19 / 19 | 6 | 6.8e-4 |
+| Swapped, 3 against 3 | 1,986 | 266 (13%) | 31 / 52 / 52 | 1 | 1.7e-4 |
+| Genotype, 10 against 10 | 1,785 | 100 (6%) | 3 / 7 / 7 | 3 | 3.6e-4 |
+| Genotype, 10 against 10, 250 genes | 805 | 45 (6%) | 2 / 2 / 2 | 0 | 7.8e-4 |
+| Sex, 10 against 10, 250 genes | 804 | 46 (6%) | 0 / 0 / 0 | 1 | 3.4e-3 |
+| Swapped, 10 against 10, 250 genes | 804 | 46 (6%) | 24 / 24 / 24 | 2 | 8.1e-4 |
 
-The table covers only bins with status `ok` and compares them with DEXSeq's mean
-trend. "Outside" means a final dispersion that differs by more than 1e-6 plus 1e-4
-relative.
-
-| Comparison | Trend, Exonara / DEXSeq | Dispersions outside | Largest dispersion difference | Largest p-value difference |
-| --- | ---: | ---: | ---: | ---: |
-| Sex, 3 against 3 | 1.271 / 1.275 | 1,664 of 1,720 | 1.8% | 0.0037 |
-| Sex, 3 against 3, light count filter | 1.542 / 2.192 | 1,918 of 1,918 | 41% | 0.12 |
-| Swapped, 3 against 3 | 1.269 / 1.275 | 1,625 of 1,720 | 1.3% | 0.0021 |
-| Genotype, 10 against 10 | 1.121 / 1.150 | 1,616 of 1,685 | 1.0% | 0.0018 |
-| Genotype, 10 against 10, 250 genes | 1.132 / 1.149 | 733 of 760 | 2.6% | 0.0038 |
-| Sex, 10 against 10, 250 genes | 1.189 / 1.208 | 734 of 758 | 1.3% | 0.0025 |
-| Swapped, 10 against 10, 250 genes | 1.188 / 1.207 | 758 of 758 | 1.2% | 0.0027 |
-
-With the light filter, half of the dispersions differ by more than 9%. Adjusted
-p-values also change because fewer bins enter the BH adjustment.
-
-One transcript had 554, 1,532 and 283 reads in one group and none in the other.
-DEXSeq gave p = 8e-13 and Exonara no result. In the Pasilla data, DEXSeq's 2nd,
-3rd and 8th strongest bins also got no result from Exonara. The 2nd has 712, 932
-and 1,184 reads against 0, 1, 0 and 0.
-
-### Estimated by applying Exonara's rules in R
-
-Exonara itself has not been run on the full, unfiltered Pasilla table (70,463
-bins, 7 samples). An emulation of its rules in R gave no result for 12,202 of the
-52,319 bins that DEXSeq tests (23%). At FDR 0.1 the emulation called 196 bins and
-DEXSeq with its defaults 233, including all 196. Of the 37 missed bins, 16 had no
-result. The other 21 fell short because of the different trend, shrinkage and
-filtering. On a 498-bin example the emulation agreed with Exonara on every status
-and all 13 calls.
-
-The archived [Pasilla comparison](#pasilla-real-data) does not show this problem.
-It keeps only bins with at least ten reads in every library.
+The current core tests every row and makes DEXSeq's calls in all seven comparisons.
+"Outside" means a final dispersion that differs by more than 1e-6 plus 1e-4 relative; the
+largest difference was 0.13%. **More calls are not more truth**: in the swapped 3 against
+3 data 28 of DEXSeq's 52 calls were in swapped genes, against 26 of 31 for 0.1.0rc2.
 
 ## Small studies
 
@@ -136,7 +108,8 @@ data sets, 3 against 3 samples, FDR 0.05:
 In the simulation this was usually a few bins: 0.8 false calls on average and at
 most 5 for Exonara. In the heart data the largest number was 67 for Exonara and 85
 for DEXSeq. Exonara made fewer calls there because it skips bins, not because it
-controls errors better.
+controls errors better. The current code tests those bins, so expect rates like
+DEXSeq's. The pilot has not been repeated with it.
 
 This was a pilot, not a validation. It had few and small data sets, transcripts
 instead of exon bins in the heart data, and random groups of 24 shared donors that
@@ -144,26 +117,61 @@ may differ in age, sex or batch. It did not test fewer than three samples per
 group, where there is even less information. Treat calls from small studies as
 candidates to confirm with other data.
 
-## Outside the 0.1.0rc2 scope
+With two samples per group the calls themselves can be unstable. On our synthetic 2 against
+2 data, DEXSeq's own result changed in 2 of 20 runs in which only the order of the samples
+was different: 5 exon calls and 48 missing adjusted p-values changed, and one gene q-value
+moved by 0.9. The filter threshold had jumped after a small change in one raw dispersion.
+Exonara can jump in the same way. If a result matters, repeat it with
+`independent_filtering=False`.
 
-The release candidate covers only the rows above. These are not supported
-and are not claimed:
+## Not supported
 
-- DEXSeq's default parametric or local dispersion trends and the low-df
-  Monte Carlo prior-variance estimator;
-- covariates, paired samples, more than two conditions, continuous
-  predictors, observation weights or arbitrary design formulas;
-- independent filtering, Cook's-distance filtering, gene-level q-values
-  (`perGeneQValue`) or any gene-level error control;
+- DEXSeq's local dispersion trend and `glmGamPoi`;
+- interactions between covariates, observation weights and arbitrary formulas;
+- Cook's-distance filtering and stage-wise testing;
 - DEXSeq's `estimateExonFoldChanges` effect sizes;
-- inference for complete separation, zero gene counts or fitted means
-  below 0.5, which are reported as excluded statuses;
-- the experimental ridge Fisher solver in reference/simulation/fisher.py; and
 - GTF flattening, read counting and annotation handling.
 
 ## Known limitations
 
-### Estimated dispersions near flat raw-dispersion objectives (#10)
+### Current code
+
+**The raw dispersion search depends on rounding.** For a few bins, both tools take a
+decision from a gain in likelihood that is smaller than its rounding error. They can then
+end at different raw estimates. In a large table this moves single bins. In a very small
+one, a single bin moves the trend and with it nearly every dispersion. With the same raw
+dispersions, both tools give the same trend, prior and final dispersions.
+
+- In the [48 simulated runs](../reference/simulation/README.md) of 72 bins, **9 still
+  fail the dispersion limit**, as many as in 0.1.0rc2 but not the same ones: 86112,
+  86207, 86209 and 86211 of the original seeds, and 86301, 86305, 86403, 86404 and 86405
+  of the additional ones. 630 final dispersions are outside, against 565 before. The
+  largest difference is 0.059 (0.080 before). No call or outlier flag differs. **R itself
+  misses the same limit on all nine seeds** when its samples are
+  [reordered](../reference/simulation/reordered.csv), by as much as Exonara does.
+- On the full Pasilla table 19 of 52,319 raw dispersions are outside the same limit, and
+  21 with the library type as covariate. This moves the trend by about 1e-6
+  relative and the prior variance by 1.3e-4, which puts 1,194 final dispersions just
+  outside. Six differ by more than 0.1%. All tested bins and all calls at 0.1 and 0.05 agree.
+- **A few bins have no stable shrunken dispersion.** With the mean trend, bin
+  FBgn0033408:E002 of Pasilla (mean count 0.16) ends at 0.20 here and at 6.19 in DEXSeq,
+  with p-values of 0.59 and 0.80. From R's own raw dispersions Exonara gets R's value, so
+  a relative change of 3e-5 in the trend is enough to switch between the two.
+- **Second optimizer.** Bins whose usual fit does not converge go to an optimizer that
+  R and SciPy stop at different points. On test data made for this case the
+  [limit written beforehand](core-protocol.md) **fails for 12 of 63 bins**, with a
+  difference of up to 3.9 in the statistic. None of the 12 counts as settled in both tools:
+  the other bins, 48 of them settled, are within the limit. Such bins are
+  rare in real data: none in Pasilla. In the transcript data above 3% to 9% of the bins
+  needed the second optimizer and all of them settled.
+
+### 0.1.0rc2
+
+The two sections below describe the scalar code of 0.1.0rc2 and are kept unchanged. The
+raw dispersion search follows the same rules now, so its first limitation still applies.
+That code is kept in `tests/scalar_model.py` to check the current one.
+
+#### Estimated dispersions near flat raw-dispersion objectives (#10)
 
 Estimated final dispersions can differ from DEXSeq 1.58.0 and DESeq2 1.52.0
 by more than the 1e-6 absolute plus 1e-4 relative budget. In the
@@ -223,7 +231,7 @@ shows the same mechanism. At residual df 3 (three versus two samples, seed
 budget (maximum 9.25e-5) without changing BH calls or outlier flags. The
 test keeps it as a non-strict expected failure.
 
-### Pasilla real data
+#### Pasilla real data
 
 The [Pasilla comparison](../reference/pasilla/report.md) with DEXSeq 1.58.0
 and DESeq2 1.52.0 fails the frozen budgets of the

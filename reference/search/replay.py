@@ -1,10 +1,11 @@
-"""Trace Exonara's raw dispersion searches beside recorded DESeq2 searches.
+"""Trace the raw dispersion searches of the scalar code beside recorded DESeq2 searches.
 
-The observer repeats exonara.model._dispersion_line_search and records its decisions.
+The observer repeats scalar_model._dispersion_line_search and records its decisions.
 Every traced search is checked for bitwise equality with the runtime function, so the
 ordinary run is the runtime result. Runs that substitute R values are diagnostics.
 
-Usage: python reference/search/replay.py NEW_OUTPUT_DIR --trace DIR TABLE.csv [TABLE.csv ...]
+Usage, with PYTHONPATH=tests:
+python reference/search/replay.py NEW_OUTPUT_DIR --trace DIR TABLE.csv [TABLE.csv ...]
 TRACE holds the output of trace.R for the same tables. Exits 1 if any ordinary run
 fails the original budgets.
 """
@@ -19,8 +20,8 @@ from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
-
-from exonara import model, test_deu
+import scalar_model as model
+from scalar_model import test_deu
 
 ATOL, RTOL = 1e-6, 1e-4  # the unchanged dispersion budget
 # A full step from a converged start changes the objective by score^2 * (1 - curvature / 2).

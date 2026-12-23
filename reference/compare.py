@@ -1,4 +1,8 @@
-"""Write transparent numerical differences against committed R results."""
+"""Write transparent numerical differences against committed R results.
+
+The new report goes to reports/latest/. comparison-report.json is the archived one of the
+earlier code, and comparison-report-2026-12-23.json the first one of the batched core.
+"""
 
 import hashlib
 import json
@@ -33,7 +37,14 @@ report = {
     },
 }
 for mode in ("fixed", "estimated"):
-    actual = test_deu(counts, genes, condition, dispersions=0.2 if mode == "fixed" else None)
+    actual = test_deu(
+        counts,
+        genes,
+        condition,
+        dispersions=0.2 if mode == "fixed" else None,
+        fit_type="mean",
+        independent_filtering=False,
+    )
     expected = pd.read_csv(fixtures / f"{mode}_dispersion.csv").set_index("feature_id")
     comparison = {"diagnostics": actual.diagnostics, "columns": {}}
     for col in ("dispersion", "stat", "pvalue", "padj"):
@@ -63,5 +74,7 @@ report["fixture_sha256"] = {
     if file.is_file() and not file.name.startswith("python_")
 }
 report["generator_sha256"] = hashlib.sha256(generator.read_bytes()).hexdigest()
-(root / "comparison-report.json").write_text(json.dumps(report, indent=2) + "\n")
+output = root.parent / "reports" / "latest"
+output.mkdir(parents=True, exist_ok=True)
+(output / "comparison-report.json").write_text(json.dumps(report, indent=2) + "\n")
 print(json.dumps(report["comparisons"], indent=2))

@@ -4,8 +4,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+from scalar_model import test_deu
 
-from exonara import test_deu
+import exonara
+
+MATCHING = {"fit_type": "mean", "independent_filtering": False}
 
 
 def test_small_design_needs_an_explicit_prior():
@@ -27,7 +30,7 @@ def test_small_design_needs_an_explicit_prior():
 def test_alternating_means_and_raw_dispersion_match_deseq2(monkeypatch):
     import json
 
-    from exonara import model
+    import scalar_model as model
 
     monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "reference/simulation"))
     from fisher import fisher_raw
@@ -114,3 +117,18 @@ def test_residual_df_three_final_dispersion_budget():
     ref, counts, condition = boundary(3)
     tab = test_deu(counts, ref.gene, condition, prior_variance=0.25).table
     np.testing.assert_allclose(tab.dispersion, ref.final, atol=1e-6, rtol=1e-4)
+
+
+@pytest.mark.parametrize("df", [3, 4])
+def test_core_matches_residual_df_boundary(df):
+    """The budgets of the scalar code, which it missed at three residual df."""
+    ref, counts, condition = boundary(df)
+    prior = 0.25 if df == 3 else None
+    fit = exonara.test_deu(counts, ref.gene, condition, prior_variance=prior, **MATCHING)
+    tab = fit.table
+    np.testing.assert_allclose(fit.diagnostics["prior_variance"], ref.prior_variance, rtol=1e-4)
+    assert (tab.status == "ok").all()
+    assert tab.dispersion_outlier.equals(ref.outlier)
+    assert ((tab.padj < 0.05) == (ref.bh < 0.05)).all()
+    # Rounding decides some raw searches, so only a real change of the method is caught.
+    np.testing.assert_allclose(tab.dispersion, ref.final, rtol=0.01)

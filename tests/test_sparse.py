@@ -6,9 +6,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+import scalar_model as model
 from scipy.stats import false_discovery_control
 
-import exonara.model as model
+import exonara
 
 EXPECTED = Path(__file__).parents[1] / "reference" / "sparse" / "expected.csv"
 REF = pd.read_csv(EXPECTED, index_col="feature", keep_default_na=False, na_values="NA")
@@ -98,3 +99,24 @@ def test_bad_results_are_detected():
         check_family(table)
     with pytest.raises(AssertionError):
         check_family(run(REF.gene.shift(1, fill_value="null")))
+
+
+def test_core_tests_every_bin_that_dexseq_tests():
+    x = REF.loc[:, "s1":"s6"]
+    condition = pd.Series([0, 0, 0, 1, 1, 1], index=x.columns)
+    table = exonara.test_deu(
+        x,
+        REF.gene,
+        condition,
+        size_factors=condition * 0 + 1,
+        dispersions=0.2,
+        independent_filtering=False,
+    ).table
+    status = {"empty": "zero_gene_sample", "separate": "zero_group", "below": "low_fitted_mean"}
+    status["absent"] = "zero_exon_or_others"
+    assert table.status.tolist() == [status.get(name.rstrip("AB"), "ok") for name in REF.index]
+    # The tolerances of the six bins that the scalar code could compare.
+    np.testing.assert_allclose(table.stat, REF.stat, atol=1e-6, rtol=1e-5)
+    np.testing.assert_allclose(table.pvalue, REF.pvalue, atol=2e-6, rtol=1e-5)
+    np.testing.assert_allclose(table.padj, REF.padj, atol=1e-5, rtol=1e-4)
+    assert (table.padj < 0.05).sum() == 4
