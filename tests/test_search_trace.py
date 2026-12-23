@@ -6,8 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
-
-from exonara import model
+import scalar_model as model
 
 ROOT = Path(__file__).parents[1]
 spec = importlib.util.spec_from_file_location("search_replay", ROOT / "reference/search/replay.py")

@@ -2,13 +2,16 @@
 
 import hashlib
 import json
+from functools import partial
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import pytest
+import scalar_model
 
-from exonara import estimate_size_factors, test_deu
+import exonara
+from exonara import estimate_size_factors
 
 FIXTURES = Path(__file__).parents[1] / "reference" / "fixtures"
 
@@ -29,6 +32,14 @@ def test_reference_provenance_and_integrity():
     assert metadata["DESeq2"] == "1.52.0"
 
 
+@pytest.fixture(params=["scalar", "core"])
+def test_deu(request):
+    """The earlier scalar code, and the package with the settings of the R run."""
+    if request.param == "scalar":
+        return scalar_model.test_deu
+    return partial(exonara.test_deu, fit_type="mean", independent_filtering=False)
+
+
 @pytest.fixture
 def inputs():
     counts = pd.read_csv(FIXTURES / "counts.csv").set_index("feature_id")
@@ -43,7 +54,7 @@ def test_size_factors_match_r(inputs):
 
 
 @pytest.mark.parametrize("mode", ["fixed", "estimated"])
-def test_full_reduced_nb_lrt_against_dexseq(inputs, mode):
+def test_full_reduced_nb_lrt_against_dexseq(test_deu, inputs, mode):
     result = test_deu(*inputs, dispersions=0.2 if mode == "fixed" else None).table
     expected = pd.read_csv(FIXTURES / f"{mode}_dispersion.csv").set_index("feature_id")
     np.testing.assert_array_equal(result.pvalue.isna(), expected.pvalue.isna())
@@ -86,9 +97,9 @@ def test_full_reduced_nb_lrt_against_dexseq(inputs, mode):
 
 def test_identifier_alignment_and_condition_reversal(inputs):
     counts, genes, condition = inputs
-    original = test_deu(counts, genes, condition, dispersions=0.2).table
+    original = scalar_model.test_deu(counts, genes, condition, dispersions=0.2).table
     reversed_conditions = 1 - condition.iloc[::-1]
-    reversed_result = test_deu(
+    reversed_result = scalar_model.test_deu(
         counts, genes.iloc[::-1], reversed_conditions, dispersions=0.2
     ).table
     np.testing.assert_allclose(original.stat, reversed_result.stat, atol=1e-6, equal_nan=True)
