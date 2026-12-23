@@ -41,6 +41,10 @@ Bins of the third kind whose gene has fewer than two such bins have no R value a
 only counted. The same bins must be missing, apart from those where R's own fit failed,
 which are listed.
 
+**Fitted expression.** Added before it was compared: the fitted expression that
+`plotDEXSeq` draws, for every gene of `two-group` with reads in every tested bin and group,
+against DEXSeq's code with converged fits. Limit: 1e-6 + 1e-6 relative on the count scale.
+
 **The whole run, from counts.** For `two-group`, `blocked` and Pasilla, in genes with
 reads in every tested bin and group: at most 1% of the fold changes differ from shipped by
 more than 0.001, and every fold change above 0.01 in size has the same sign.
