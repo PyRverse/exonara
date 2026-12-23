@@ -58,6 +58,12 @@ listed under "Tested bins" are tested in either case.
 - A [study of 1,500 simulated data sets](reference/null/report-2026-12-23.md) without real
   changes. With 5 against 5 samples or fewer, 23% to 30% have a false call at 0.05 instead of
   5%, as in DEXSeq. The README and support matrix warn about it.
+- [200 random splits of real skin samples](reference/null-real/report-2026-12-23.md): false calls are
+  far more common there than in the simulation.
+- [Two more real data sets](reference/real/report-2026-12-23.md), the unmodified human annotations of
+  Ensembl 116 and GENCODE 50, and a real run of featureCounts, all compared with DEXSeq's results.
+- [Comparison with DEXSeq 1.60.0](reference/bioc-3.24/report-2026-12-23.md) of Bioconductor 3.24. The
+  reference version is still 1.58.0.
 - The Pasilla dispersion differences in 0.1.0rc2 are listed as real differences. They are
   larger than DEXSeq's own variation when samples are reordered. Simulated seed 86101 was
   thought to be another, but DEXSeq differs from itself by as much on that data.

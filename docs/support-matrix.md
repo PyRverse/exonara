@@ -119,7 +119,31 @@ At 0.1 it was 44%, 40% and 36% instead of 10%. Usually one to three bins were ca
 [protocol](null-protocol.md) the simulation. We have not tested more than 5 samples per
 group. Treat calls from small studies as candidates to confirm with other data.
 
-An earlier pilot with 0.1.0rc2 (3 against 3, FDR 0.05) found the same, and more in real data:
+**Real data are worse.** We drew 100 random splits of each size from 76 samples of normal human skin
+and tested 1,000 genes (24,026 bins). Every call is false:
+
+| Samples | Splits with a false exon call at 0.05 | At 0.1 | False calls: median, mean, most |
+| --- | ---: | ---: | ---: |
+| 3 against 3 | **83%** | 87% | 4, 55, 938 |
+| 5 against 5 | **57%** | 65% | 1, 20, 599 |
+
+With all 9,591 usable genes, 10 of 10 splits of 3 against 3 and 9 of 10 of 5 against 5 had false calls
+in Exonara, up to 4,436.
+
+DEXSeq called the same bins in 39 of the 40 splits it tested. In the other one it used its local trend.
+The [report](../reference/null-real/report-2026-12-23.md) also has what common remedies do:
+
+- **A stricter level helps most.** With adjusted p-values below 0.001, 59% and 27% of the splits still
+  have a false call, with 8 and 2 calls on average. Half of the calls on Pasilla are lost too.
+- **A count filter, a twofold change, a gene step first and the mean trend without filtering** each
+  leave 69% to 79% and 40% to 53%.
+- **Put known batches, donors and quality measures in `covariates`.** Uneven groups had many more
+  false calls. We have not measured how much this helps.
+
+These are samples of different people. Cultures of one cell line vary less, and we have not
+tested them this way.
+
+An earlier pilot with 0.1.0rc2 (3 against 3, FDR 0.05) found the same:
 
 | Data sets with at least one false call | Exonara 0.1.0rc2 | DEXSeq, defaults | DEXSeq, mean trend |
 | --- | ---: | ---: | ---: |
@@ -127,9 +151,8 @@ An earlier pilot with 0.1.0rc2 (3 against 3, FDR 0.05) found the same, and more 
 | Real human heart samples with random groups, 150 genes | 11 of 20 | 17 of 20 | 18 of 20 |
 
 In the heart data the largest number of false calls was 67 for Exonara and 85 for DEXSeq.
-Real data do not follow the model, so they can be worse than the simulation. That part has
-not been repeated with the current code. It was a small pilot, with transcripts instead of
-exon bins and random groups of 24 shared donors that may differ in age, sex or batch.
+It was a small pilot, with transcripts instead of exon bins and random groups of 24 shared
+donors that may differ in age, sex or batch.
 
 With two samples per group the calls themselves can be unstable. On our synthetic 2 against
 2 data, DEXSeq's own result changed in 2 of 20 runs in which only the order of the samples

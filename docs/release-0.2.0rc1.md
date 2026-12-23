@@ -31,7 +31,17 @@ Results differ from 0.1.0rc2 on the same data:
 
 ## Evidence
 
-@@EVIDENCE@@
+Compared with DEXSeq 1.58.0 and DESeq2 1.52.0 in R 4.6.1. Limits were written down first.
+
+| What | Result |
+| --- | --- |
+| Test, [Pasilla](../reference/core/pasilla-report.md), 52,319 tested bins | Every limit passes, all calls agree: 233 exons and 157 genes at 0.1 |
+| Test, [eight synthetic sets](../reference/core/report.md) | Every limit passes, all calls agree |
+| Test, [HNRNPC and parathyroid](../reference/real/report-2026-12-23.md), human, up to 418,621 tested bins | Every limit passes, all calls agree |
+| [Fold changes](acceptance.md#fold-changes) | Agree with DEXSeq's converged fits to 2e-6. Other limits fail, see below |
+| [Counting bins](validation.md#fold-changes-counting-bins-and-readers) | Identical on Ensembl 116, GENCODE 50 and four other files |
+| Readers | Identical on Pasilla, HNRNPC and parathyroid files and a run of featureCounts |
+| [DEXSeq 1.60.0 and DESeq2 1.54.2](../reference/bioc-3.24/report-2026-12-23.md) | The same calls. Only bins that need the second optimizer differ |
 
 ## Known failures
 
@@ -39,11 +49,22 @@ These limits were written down beforehand and failed. They are kept as they are,
 [the list of differences](acceptance.md#real-differences-without-an-explanation-in-rs-noise)
 explains them.
 
-@@FAILURES@@
+- **Second optimizer.** Of 63 bins made to need it, 12 have another statistic than in R, by up to 3.9.
+  Against DESeq2 1.54.2 it is 16, by up to 16.4. No p-value crosses 0.05.
+- **Fold changes against DEXSeq as released.** On Pasilla 1.8% and on parathyroid 2.3% differ by more than
+  0.001 instead of at most 1%, because DEXSeq stops its fits early.
+- **Fold changes against DEXSeq's converged fits.** 6 bins with 2 or 3 reads differ by 1e-6 to 2e-6.
+- **Missing fold changes.** Where a gene has no reads in one group, or only one exon can be
+  compared, Exonara gives none on purpose and DEXSeq gives a number.
+- **Simulated dispersions.** 4 of 24 original and 5 of 24 additional
+  [seeds](validation.md#older-code) are outside the limits of 0.1.0rc2. No call differs.
 
 ## Limits
 
-- **Small studies give too many false calls**, as in DEXSeq. @@NULL@@
+- **Small studies give too many false calls**, as in DEXSeq. At an adjusted p-value of 0.05,
+  [83% of random splits of real skin samples](../reference/null-real/report-2026-12-23.md) had a false exon
+  call with 3 against 3 samples and 57% with 5 against 5. In [simulated
+  data](../reference/null/report-2026-12-23.md) it was 30% and 23%. No remedy we tried brings this to 5%.
 - Missing: read counting, the local dispersion trend, fold changes along a numeric variable,
   interactions, formulas, the MA plot, the dispersion plot and the HTML report.
 - Comparisons with R were run on Linux x86-64 only.

@@ -71,7 +71,7 @@ A difference from DEXSeq is accepted only if it is on this list, which describes
 
 | Name | Exonara | DEXSeq 1.58.0 |
 | --- | --- | --- |
-| `trend-fallback` | If the parametric trend cannot be fitted, the mean trend, with a warning | Local regression |
+| `trend-fallback` | If the parametric trend cannot be fitted, the mean trend, with a warning | Local regression. In 1 of 40 random splits of real data this changed calls: 2 at 0.05 instead of 5 ([details](../reference/null-real/report-2026-12-23.md#dexseq-on-the-same-splits)) |
 | `one-sample-group` | Refused; each group needs two samples | Accepted |
 | `odds-ratio` | An extra column, the log2 odds of this exon against the others | Not given |
 | `converged-fold` | Exon fold changes from fits run to their optimum | Fits stop early (`tol = 0.01`), up to 0.02 log2 units away in our data |
@@ -105,12 +105,15 @@ These entries of 0.1.0rc2 are closed: `mean-trend`, `small-design-prior`, `zero-
 
 ### Current core
 
-All ten data sets pass the [protocol of the current core](core-protocol.md), and the
+All ten data sets of the [protocol of the current core](core-protocol.md) pass it, as do the four
+[later real ones](#later-real-data). The
 Pasilla comparison below now passes its own limits. **One limit of the protocol fails**: the
 one for bins that need the second optimizer. None of the ten data sets has such a bin, so
 they could not test it. On the [test data made for this
 case](../reference/core/fallback.R), 12 of 63 bins are outside. None of the 12 is settled in
-both tools; all 48 bins that are settled in both pass.
+both tools; all 48 bins that are settled in both pass. Against DESeq2 1.54.2, which starts this
+optimizer elsewhere, 16 are outside, and 2 of the 46 settled ones
+([details](../reference/bioc-3.24/report-2026-12-23.md)).
 
 These differences remain:
 
@@ -122,6 +125,8 @@ These differences remain:
 | `numeric` set, which R got without scaling | Largest change of a final dispersion 0.04847% | 0.04842% |
 | Nine failing simulated seeds of 72 bins | 69 to 71 outside, by at most 0.059 | 69 to 71 outside in the worst ordering, by at most 0.059 |
 | 63 bins with the second optimizer | 12 statistics outside, by up to 3.9 | Not run |
+| HNRNPC, three tables of chromosome 14 | 0 to 2 raw dispersions outside | At most 4, on one of the tables |
+| Parathyroid, 418,621 bins | 21 raw and 18 final dispersions outside; a final one by at most 0.16% | Not run at this size |
 
 The [known limitations](support-matrix.md#current-code) explain them. No call at FDR 0.1
 or 0.05 changed.
@@ -179,6 +184,20 @@ with a bin that has no reads in one group:
 | 11,005 others | A number | Up to 1.3 away; 678 differ by more than 0.1, and 180 have another sign |
 
 In the last row Exonara agrees with DEXSeq's converged code when the empty bins are left out.
+
+### Later real data
+
+The [protocol](real-data-protocol.md) covers HNRNPC knockdown (human, chromosome 14, from BAM files) and
+parathyroid cultures (human, whole genome, patient as covariate). **The test passes every limit
+and every call agrees** ([report](../reference/real/report-2026-12-23.md)). For fold changes the limits
+that failed on Pasilla fail again for the same reasons: DEXSeq's early stop (2.3% of the parathyroid bins
+instead of 1%, at most 0.035), `silent-gene` and `lone-exon`. Two failures are new:
+
+- **Within 1e-6 of DEXSeq's converged fits.** 1 bin of HNRNPC with its files as samples and 5 of
+  parathyroid miss this, by at most 2.0e-6. They have 2 or 3 reads in all. The exact solution can
+  be computed for them. Exonara has it, and R's fit stops slightly before it.
+- **The same bins are missing.** DEXSeq's own fit fails for the 5 bins of one parathyroid gene, PTH,
+  with up to 289,009 reads in a bin. Exonara gives numbers there.
 
 ### 0.1.0rc2
 

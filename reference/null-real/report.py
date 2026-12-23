@@ -101,7 +101,9 @@ def main():
     (output / "tables.md").write_text("\n".join(lines) + "\n")
     names = {"results.csv": ours, "dexseq.csv": theirs, "all-genes.csv": complete}
     for name, table in names.items():
-        table.to_csv(output / name, index=False)
+        # The called bins of every split and remedy would make a large file.
+        kept = table if name == "dexseq.csv" else table.drop(columns=["bins_05", "bins_10"])
+        kept.to_csv(output / name, index=False)
 
 
 if __name__ == "__main__":

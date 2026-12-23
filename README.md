@@ -19,7 +19,9 @@ or figures.
 ## Read this before using it on a small study
 
 **With five samples per group or fewer, an adjusted p-value below 0.05 is not a reliable 5%
-false discovery rate.** @@NULL@@
+false discovery rate.** We split normal human skin samples into two random groups, where every call
+is false. 83% of the splits with 3 against 3 samples had a false call, and 57% with 5 against 5,
+sometimes hundreds. In simulated data it was 30% and 23%, where at most 5% is expected.
 DEXSeq does the same. Treat calls from small studies as candidates to confirm. See
 [small studies](https://github.com/PyRverse/exonara/blob/main/docs/support-matrix.md#small-studies) for the numbers and for what
 helps.
@@ -99,7 +101,17 @@ table with a batch, donor or age.
 
 Limits were written down before each comparison, and failed ones stay in the reports.
 
-@@EVIDENCE@@
+- **Test.** On [Pasilla](https://github.com/PyRverse/exonara/blob/main/reference/core/pasilla-report.md), [eight synthetic
+  sets](https://github.com/PyRverse/exonara/blob/main/reference/core/report.md) and [two more real data
+  sets](https://github.com/PyRverse/exonara/blob/main/reference/real/report-2026-12-23.md), Exonara and DEXSeq 1.58.0 make the same
+  exon and gene calls. The largest has 418,621 tested bins, where Exonara took 15 minutes and DEXSeq 115.
+- **DEXSeq 1.60.0** (Bioconductor 3.24) [gives the same
+  calls](https://github.com/PyRverse/exonara/blob/main/reference/bioc-3.24/report-2026-12-23.md).
+- **Counting bins.** Identical to DEXSeq's script on the full human annotations of Ensembl 116 and
+  GENCODE 50.
+- **Known failures.** Bins whose fit needs a second optimizer can get another statistic. Some
+  limits for fold changes fail, mostly on purpose or because DEXSeq stops its fits early.
+  [All differences](https://github.com/PyRverse/exonara/blob/main/docs/acceptance.md#real-differences-without-an-explanation-in-rs-noise) are listed.
 
 Agreement with R does not establish error control, general scientific equivalence or clinical
 suitability.
