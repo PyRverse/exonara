@@ -18,8 +18,10 @@ def _groups(result: "DEUResult", by: pd.Series | None, reference: object | None)
     """Group number of each sample and the group names, reference first."""
     samples = result.counts.columns
     if by is None:
-        values = result.condition.astype(object)
-        levels = _levels(result.condition)
+        values = result.condition
+        if is_numeric_dtype(values.dtype):
+            values = values.astype(int)  # 0 and 1, also if given as truth values
+        levels = _levels(values)
         first = next(level for level in levels if str(level) == result.diagnostics["reference"])
         reference = first if reference is None else reference
     else:

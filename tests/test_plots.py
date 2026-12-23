@@ -54,6 +54,12 @@ def lines(axes):
     }
 
 
+def span(patch):
+    """First and last position of a box, whichever class matplotlib used for it."""
+    x = patch.get_patch_transform().transform_path(patch.get_path()).vertices[:, 0]
+    return x.min(), x.max()
+
+
 def test_expression_panel_shows_fitted_means(data, figure):
     result, annotation = data
     drawn = plot_deu(result, "g0", annotation, figure=figure)
@@ -107,8 +113,8 @@ def test_called_bins_and_gene_model(data, figure):
     called = np.flatnonzero(result.table.padj.iloc[:6] < 0.1)
     assert 2 in called
     top, links, model, first, second = figure.axes
-    assert [patch.get_x() for patch in top.patches] == [i - 0.5 for i in called]
-    boxes = [(box.get_x(), box.get_x() + box.get_width()) for box in model.patches]
+    assert [span(patch) for patch in top.patches] == [(i - 0.5, i + 0.5) for i in called]
+    boxes = [span(box) for box in model.patches]
     np.testing.assert_allclose(boxes, annotation[["start", "end"]].iloc[:6])
     for i, box in enumerate(model.patches):
         wanted = UNTESTED if i == 4 else SIGNIFICANT if i in called else TESTED

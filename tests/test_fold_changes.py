@@ -82,6 +82,16 @@ def test_table_has_the_fold_change_of_the_test(data):
     assert columns.index("log2_fold_change") < columns.index("log2_usage_odds_ratio")
 
 
+@pytest.mark.parametrize("kind", [int, float, bool])
+def test_numeric_conditions_are_groups(data, kind):
+    counts, genes, samples = data
+    named = test_deu(counts, genes, samples.condition, dispersions=0.05)
+    numbers = (samples.condition == "treated").astype(kind)
+    result = test_deu(counts, genes, numbers, dispersions=0.05)
+    assert list(estimate_fold_changes(result)) == ["usage_0", "usage_1", "log2fold_1_0"]
+    pd.testing.assert_frame_equal(result.table, named.table)
+
+
 def test_other_reference_only_changes_the_sign(data):
     counts, genes, samples = data
     result = test_deu(counts, genes, samples.condition, dispersions=0.05)
