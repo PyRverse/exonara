@@ -1,8 +1,8 @@
 # Coming from DEXSeq in R
 
-This page compares the development version of Exonara with DEXSeq 1.58.0. The
-published 0.1.0rc2 does less; see the [changelog](../CHANGELOG.md). The function list is the
-`NAMESPACE` file of that release. The [tutorial](tutorial.md) goes through a whole analysis.
+This page compares Exonara 0.2.0rc1, which is not on PyPI yet, with DEXSeq 1.58.0. In 0.1.0rc2 most
+of the functions below are missing; see the [changelog](../CHANGELOG.md). The function list is the
+`NAMESPACE` file of DEXSeq 1.58.0. The [tutorial](tutorial.md) goes through a whole analysis.
 
 - **supported**: does the same job within the documented limits.
 - **different**: the job is done another way in Python.

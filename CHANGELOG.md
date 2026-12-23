@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.0rc1 (not yet released)
+
+See [the release page](docs/release-0.2.0rc1.md) for the evidence and the known failures.
 
 **Results change.** The defaults are now DEXSeq's. Use
 `fit_type="mean", independent_filtering=False` for the settings of 0.1.0rc2; the bins

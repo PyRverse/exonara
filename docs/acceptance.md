@@ -63,8 +63,7 @@ For the third judgement:
 
 ## Differences on purpose
 
-A difference from DEXSeq is accepted only if it is on this list, which describes the
-development version. The list for 0.1.0rc2 is in the
+A difference from DEXSeq is accepted only if it is on this list, which describes 0.2.0rc1. The list for 0.1.0rc2 is in the
 [history of this file](https://github.com/PyRverse/exonara/blob/dc52976/docs/acceptance.md#differences-on-purpose).
 
 | Name | Exonara | DEXSeq 1.58.0 |

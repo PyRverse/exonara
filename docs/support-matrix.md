@@ -1,7 +1,7 @@
 # Supported behavior
 
-This page describes the development version. Where the published 0.1.0rc2 differs, the
-[changelog](../CHANGELOG.md) says so.
+This page describes 0.2.0rc1, which is not on PyPI yet. The published 0.1.0rc2 has only a part
+of it; the [changelog](../CHANGELOG.md) lists the differences.
 
 | Area | Support and limits |
 | --- | --- |
