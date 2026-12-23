@@ -1,0 +1,9 @@
+sample,condition,age
+s1,control,31
+s2,control,44
+s3,control,58
+s4,control,67
+s5,treated,35
+s6,treated,49
+s7,treated,52
+s8,treated,71

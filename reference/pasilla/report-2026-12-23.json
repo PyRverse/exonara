@@ -1,0 +1,568 @@
+{
+  "protocol": "docs/pasilla-protocol.md",
+  "protocol_sha256": "677dad6c9c4cd60408dd917f4945bf5e8f88fa0d370e9c9312c37dfac2a49729",
+  "commands": [
+    "python reference/check_pasilla.py pasilla_1.40.0.tar.gz INPUT",
+    "Rscript --vanilla reference/pasilla/generate.R INPUT R_OUTPUT",
+    "python reference/pasilla/compare.py INPUT R_OUTPUT REPORT"
+  ],
+  "input": {
+    "archive_sha256": "75122d45eb2c415d3e94d1b9bc9e4f6978c4504ef7e70f6bfeccb20547cb3db5",
+    "sha256": {
+      "counts.csv": "fef02cf2db3d370ac081f7cd69e845010bd37bd7f1701114ff1b0535d49d93cc",
+      "samples.csv": "1b5f8a963b86c346064d55d02a7b6e601fe15282648114a858685854d9746dce"
+    },
+    "bins": 25353,
+    "genes": 5222,
+    "samples": [
+      "untreated3fb",
+      "untreated4fb",
+      "treated2fb",
+      "treated3fb"
+    ],
+    "condition": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "r": {
+    "generator": "reference/pasilla/generate.R",
+    "R": "4.6.1",
+    "platform": "x86_64-pc-linux-gnu",
+    "packages": {
+      "DEXSeq": {
+        "version": "1.58.0",
+        "git_url": "https://git.bioconductor.org/packages/DEXSeq",
+        "git_branch": "RELEASE_3_23",
+        "git_last_commit": "847ca9b"
+      },
+      "DESeq2": {
+        "version": "1.52.0",
+        "git_url": "https://git.bioconductor.org/packages/DESeq2",
+        "git_branch": "RELEASE_3_23",
+        "git_last_commit": "16aeab6"
+      }
+    },
+    "bins": 25353,
+    "genes": 5222,
+    "samples": [
+      "untreated3fb",
+      "untreated4fb",
+      "treated2fb",
+      "treated3fb"
+    ],
+    "condition": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "settings": {
+      "design": "~sample + exon + condition:exon",
+      "reduced": "~sample + exon",
+      "size_factors": "median ratio",
+      "fixed_dispersion": 0.2,
+      "fit_type": "mean",
+      "gene_est_niter": 10,
+      "disp_prior_var": 0.25,
+      "independent_filtering": false,
+      "cooks_cutoff": false,
+      "alpha": 0.05,
+      "estimated_sequence": [
+        "DESeq2::estimateDispersionsGeneEst",
+        "DESeq2::estimateDispersionsFit",
+        "DESeq2::estimateDispersionsMAP"
+      ]
+    },
+    "model_matrix": {
+      "columns": [
+        "(Intercept)",
+        "sampletreated3fb",
+        "sampleuntreated3fb",
+        "sampleuntreated4fb",
+        "exonthis",
+        "exonothers:condition1"
+      ],
+      "rank": 6,
+      "residual_df": 2
+    },
+    "trend_values": 0.00926548495048992,
+    "exon_or_others_zero": 0,
+    "final_dispersion_above_8": 0,
+    "maximum_final_dispersion": 0.120481691965916,
+    "conditions": [
+      {
+        "arm": "fixed",
+        "type": "message",
+        "text": "converting counts to integer mode"
+      },
+      {
+        "arm": "fixed",
+        "type": "warning",
+        "text": "some variables in design formula are characters, converting to factors"
+      },
+      {
+        "arm": "estimated",
+        "type": "message",
+        "text": "converting counts to integer mode"
+      },
+      {
+        "arm": "estimated",
+        "type": "warning",
+        "text": "some variables in design formula are characters, converting to factors"
+      }
+    ]
+  },
+  "r_output_sha256": {
+    "estimated.csv": "7206bed9c6aa46fa68f56664a978f90d415358f635ccc2d76bb9cc8f922b3d6c",
+    "fixed.csv": "5489a9d5de7f67c7e6693d70bfac1763feb167065630d1d8b1a5ce796810071a",
+    "metadata.json": "659d11a352697474e45d07df44ce81bc8228529fa2fbd948158356f7be48fd1f",
+    "session-info.txt": "ff2dfe51a3bb524ad736e5b9605940712d019edaef413d5dd16c84aaf170b12e",
+    "size_factors.csv": "4aa35025f9589ad46c9f6472e9df0b357039cd93f7ac5f7d68fc02ac50943602"
+  },
+  "scripts_sha256": {
+    "reference/check_pasilla.py": "c641e80a90e74c93ffc796e5a430ddf3173b794000bfc6bec99d41fe76c1f27e",
+    "reference/pasilla/generate.R": "7281e876891fbee110f8767ca26061eb182ee8d43eca8b10ecd4620bc39d1fdd",
+    "reference/pasilla/compare.py": "0329a987bf3efbbf0adc764a55bef94fa7b0822a69225bc80ab743ac17dd6e7b",
+    "src/exonara/model.py": "22868618ab4a046569ccae2a633411d6ea419c6c95d8137fe746df449a3a374a",
+    "src/exonara/_fit.py": "4b4b2afc2ad025f24b1bd2207ecc79722ddda401c988d68838722e4fbeb85032"
+  },
+  "python": {
+    "exonara": "0.1.0rc2",
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.1.2",
+    "machine": "x86_64"
+  },
+  "settings": {
+    "fixed_dispersion": 0.2,
+    "prior_variance": 0.25,
+    "alpha": 0.05,
+    "independent_filtering": false,
+    "cooks_filtering": false,
+    "budgets": {
+      "fixed": {
+        "size_factor": [
+          1e-12,
+          1e-12
+        ],
+        "dispersion": [
+          0.0,
+          0.0
+        ],
+        "stat": [
+          1e-06,
+          1e-05
+        ],
+        "pvalue": [
+          2e-06,
+          1e-05
+        ],
+        "padj": [
+          1e-05,
+          0.0001
+        ]
+      },
+      "estimated": {
+        "size_factor": [
+          1e-12,
+          1e-12
+        ],
+        "dispersion": [
+          1e-06,
+          0.0001
+        ],
+        "stat": [
+          0.0001,
+          0.0001
+        ],
+        "pvalue": [
+          3e-06,
+          0.0001
+        ],
+        "padj": [
+          1e-05,
+          0.0001
+        ]
+      }
+    }
+  },
+  "arms": {
+    "fixed": {
+      "bins": 25353,
+      "python_status_counts": {
+        "ok": 25353
+      },
+      "r_counts": {
+        "finite_pvalues": 25353,
+        "missing_pvalues": 0,
+        "exon_or_others_zero": 0,
+        "all_zero_flag": 0,
+        "full_fit_not_converged": 0,
+        "reduced_fit_not_converged": 0,
+        "min_fitted_mean_below_0_5": 0
+      },
+      "status_mismatches": 0,
+      "missingness_mismatches": 0,
+      "endpoints": {
+        "size_factor": {
+          "compared": 4,
+          "missing_mismatch": 0,
+          "max_absolute_error": 0.0,
+          "max_relative_error": 0.0,
+          "absolute_budget": 1e-12,
+          "relative_budget": 1e-12,
+          "outside": 0,
+          "worst": []
+        },
+        "dispersion": {
+          "compared": 25353,
+          "missing_mismatch": 0,
+          "max_absolute_error": 0.0,
+          "max_relative_error": 0.0,
+          "absolute_budget": 0.0,
+          "relative_budget": 0.0,
+          "outside": 0,
+          "worst": []
+        },
+        "stat": {
+          "compared": 25353,
+          "missing_mismatch": 0,
+          "max_absolute_error": 3.2458391530099107e-10,
+          "max_relative_error": 0.20735758287285028,
+          "absolute_budget": 1e-06,
+          "relative_budget": 1e-05,
+          "outside": 0,
+          "worst": []
+        },
+        "pvalue": {
+          "compared": 25353,
+          "missing_mismatch": 0,
+          "max_absolute_error": 5.200463226717744e-08,
+          "max_relative_error": 5.200505158111594e-08,
+          "absolute_budget": 2e-06,
+          "relative_budget": 1e-05,
+          "outside": 0,
+          "worst": []
+        },
+        "padj": {
+          "compared": 25353,
+          "missing_mismatch": 0,
+          "max_absolute_error": 0.0,
+          "max_relative_error": 0.0,
+          "absolute_budget": 1e-05,
+          "relative_budget": 0.0001,
+          "outside": 0,
+          "worst": []
+        }
+      },
+      "bh_consistency": {
+        "python_max_recomputed_error": 0.0,
+        "r_max_recomputed_error": 0.0,
+        "r_padj_on_python_finite_family": 25353
+      },
+      "rejections": {
+        "alpha": 0.05,
+        "python_discoveries": 0,
+        "r_discoveries": 0,
+        "shared_discoveries": 0,
+        "python_only": [],
+        "r_only": [],
+        "identical_sets": true
+      },
+      "diagnostics": {
+        "method": "exon-versus-others NB LRT",
+        "reference": "0",
+        "conditions": [
+          "0",
+          "1"
+        ],
+        "covariates": [],
+        "residual_df": 2,
+        "test_df": 1,
+        "dispersion_fit": "supplied",
+        "prior_variance": null,
+        "optimizer_bins": 0,
+        "independent_filtering": false,
+        "filtered_bins": 0,
+        "cooks_filtering": false
+      },
+      "gates": {
+        "size_factor": true,
+        "status_and_missingness": true,
+        "rejection_sets": true,
+        "dispersion": true,
+        "stat": true,
+        "pvalue": true,
+        "padj": true
+      },
+      "passed": true
+    },
+    "estimated": {
+      "bins": 25353,
+      "python_status_counts": {
+        "ok": 25353
+      },
+      "r_counts": {
+        "finite_pvalues": 25353,
+        "missing_pvalues": 0,
+        "exon_or_others_zero": 0,
+        "all_zero_flag": 0,
+        "full_fit_not_converged": 0,
+        "reduced_fit_not_converged": 0,
+        "min_fitted_mean_below_0_5": 0,
+        "raw_search_grid_fallback_inferred": 301,
+        "map_search_grid_fallback_inferred": 0,
+        "final_dispersion_above_8": 0
+      },
+      "status_mismatches": 0,
+      "missingness_mismatches": 0,
+      "endpoints": {
+        "size_factor": {
+          "compared": 4,
+          "missing_mismatch": 0,
+          "max_absolute_error": 0.0,
+          "max_relative_error": 0.0,
+          "absolute_budget": 1e-12,
+          "relative_budget": 1e-12,
+          "outside": 0,
+          "worst": []
+        },
+        "dispersion": {
+          "compared": 25353,
+          "missing_mismatch": 0,
+          "max_absolute_error": 1.238662815308475e-06,
+          "max_relative_error": 0.00012500671539740057,
+          "absolute_budget": 1e-06,
+          "relative_budget": 0.0001,
+          "outside": 0,
+          "worst": []
+        },
+        "stat": {
+          "compared": 25353,
+          "missing_mismatch": 0,
+          "max_absolute_error": 0.0005830985201953354,
+          "max_relative_error": 0.006165542161667724,
+          "absolute_budget": 0.0001,
+          "relative_budget": 0.0001,
+          "outside": 0,
+          "worst": []
+        },
+        "pvalue": {
+          "compared": 25353,
+          "missing_mismatch": 0,
+          "max_absolute_error": 2.1182450650969464e-05,
+          "max_relative_error": 0.0002931136579810145,
+          "absolute_budget": 3e-06,
+          "relative_budget": 0.0001,
+          "outside": 0,
+          "worst": []
+        },
+        "padj": {
+          "compared": 25353,
+          "missing_mismatch": 0,
+          "max_absolute_error": 1.0598321031562996e-05,
+          "max_relative_error": 0.0002931136579809797,
+          "absolute_budget": 1e-05,
+          "relative_budget": 0.0001,
+          "outside": 0,
+          "worst": []
+        },
+        "dispersion_raw": {
+          "compared": 25353,
+          "missing_mismatch": 0,
+          "max_absolute_error": 0.0018586303477605495,
+          "max_relative_error": 0.15820225848283526,
+          "absolute_budget": 1e-06,
+          "relative_budget": 0.0001,
+          "outside": 5,
+          "worst": [
+            {
+              "feature_id": "FBgn0260441:004",
+              "python": 0.0339897017889491,
+              "r": 0.03213107144118855
+            },
+            {
+              "feature_id": "FBgn0010411:005",
+              "python": 0.014626753623782707,
+              "r": 0.015234404572907848
+            },
+            {
+              "feature_id": "FBgn0030616:001",
+              "python": 0.02089361047636924,
+              "r": 0.02149858975029308
+            },
+            {
+              "feature_id": "FBgn0017545:001",
+              "python": 0.012108838672461741,
+              "r": 0.012600223906827475
+            },
+            {
+              "feature_id": "FBgn0064225:003",
+              "python": 0.015616683096877939,
+              "r": 0.015234404572907848
+            }
+          ],
+          "gated": false
+        },
+        "dispersion_trend": {
+          "compared": 25353,
+          "missing_mismatch": 0,
+          "max_absolute_error": 3.7112096689176366e-08,
+          "max_relative_error": 4.00541330405097e-06,
+          "absolute_budget": 1e-06,
+          "relative_budget": 0.0001,
+          "outside": 0,
+          "worst": [],
+          "gated": false
+        }
+      },
+      "bh_consistency": {
+        "python_max_recomputed_error": 0.0,
+        "r_max_recomputed_error": 1.1102230246251565e-16,
+        "r_padj_on_python_finite_family": 25353
+      },
+      "rejections": {
+        "alpha": 0.05,
+        "python_discoveries": 67,
+        "r_discoveries": 67,
+        "shared_discoveries": 67,
+        "python_only": [],
+        "r_only": [],
+        "identical_sets": true
+      },
+      "diagnostics": {
+        "method": "exon-versus-others NB LRT",
+        "reference": "0",
+        "conditions": [
+          "0",
+          "1"
+        ],
+        "covariates": [],
+        "residual_df": 2,
+        "test_df": 1,
+        "dispersion_fit": "mean",
+        "prior_variance": 0.25,
+        "optimizer_bins": 0,
+        "dispersion_trend": 0.00926552206258661,
+        "variance_log_dispersions": 9.816205082717907,
+        "independent_filtering": false,
+        "filtered_bins": 0,
+        "cooks_filtering": false
+      },
+      "outlier_flags": {
+        "python": 0,
+        "r": 0,
+        "mismatches": 0
+      },
+      "search_paths": {
+        "python_raw_grid_fallback": 299,
+        "python_map_grid_fallback": 0,
+        "r_raw_grid_fallback_inferred": 301,
+        "raw_grid_disagreements": 6,
+        "raw_outside_budget": 5,
+        "raw_outside_with_python_grid": 1,
+        "raw_outside_with_r_grid": 4,
+        "raw_outside_with_either_grid": 5,
+        "final_outside_with_raw_outside": 0,
+        "raw_grid_disagreement_bins": [
+          {
+            "feature_id": "FBgn0010411:005",
+            "python_grid": false,
+            "r_iterations": 1,
+            "python_raw": 0.014626753623782707,
+            "r_raw": 0.015234404572907848
+          },
+          {
+            "feature_id": "FBgn0017545:001",
+            "python_grid": true,
+            "r_iterations": 7,
+            "python_raw": 0.012108838672461741,
+            "r_raw": 0.012600223906827475
+          },
+          {
+            "feature_id": "FBgn0025683:009",
+            "python_grid": true,
+            "r_iterations": 1,
+            "python_raw": 1e-08,
+            "r_raw": 1.1879338119839912e-08
+          },
+          {
+            "feature_id": "FBgn0030616:001",
+            "python_grid": false,
+            "r_iterations": 1,
+            "python_raw": 0.02089361047636924,
+            "r_raw": 0.02149858975029308
+          },
+          {
+            "feature_id": "FBgn0064225:003",
+            "python_grid": false,
+            "r_iterations": 1,
+            "python_raw": 0.015616683096877939,
+            "r_raw": 0.015234404572907848
+          },
+          {
+            "feature_id": "FBgn0260441:004",
+            "python_grid": false,
+            "r_iterations": 1,
+            "python_raw": 0.0339897017889491,
+            "r_raw": 0.03213107144118855
+          }
+        ],
+        "raw_outside_bins": [
+          {
+            "feature_id": "FBgn0010411:005",
+            "python_raw": 0.014626753623782707,
+            "r_raw": 0.015234404572907848,
+            "python_grid": false,
+            "r_iterations": 1
+          },
+          {
+            "feature_id": "FBgn0017545:001",
+            "python_raw": 0.012108838672461741,
+            "r_raw": 0.012600223906827475,
+            "python_grid": true,
+            "r_iterations": 7
+          },
+          {
+            "feature_id": "FBgn0030616:001",
+            "python_raw": 0.02089361047636924,
+            "r_raw": 0.02149858975029308,
+            "python_grid": false,
+            "r_iterations": 1
+          },
+          {
+            "feature_id": "FBgn0064225:003",
+            "python_raw": 0.015616683096877939,
+            "r_raw": 0.015234404572907848,
+            "python_grid": false,
+            "r_iterations": 1
+          },
+          {
+            "feature_id": "FBgn0260441:004",
+            "python_raw": 0.0339897017889491,
+            "r_raw": 0.03213107144118855,
+            "python_grid": false,
+            "r_iterations": 1
+          }
+        ]
+      },
+      "conditional_on_failed_dispersion_gate": false,
+      "gates": {
+        "size_factor": true,
+        "status_and_missingness": true,
+        "rejection_sets": true,
+        "dispersion": true,
+        "stat": true,
+        "pvalue": true,
+        "padj": true,
+        "outlier_flags": true
+      },
+      "passed": true
+    }
+  },
+  "exit_status": 0
+}

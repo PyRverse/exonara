@@ -4,7 +4,8 @@ The observer repeats scalar_model._dispersion_line_search and records its decisi
 Every traced search is checked for bitwise equality with the runtime function, so the
 ordinary run is the runtime result. Runs that substitute R values are diagnostics.
 
-Usage: PYTHONPATH=tests python reference/search/replay.py NEW_OUTPUT_DIR --trace DIR TABLE.csv [TABLE.csv ...]
+Usage, with PYTHONPATH=tests:
+python reference/search/replay.py NEW_OUTPUT_DIR --trace DIR TABLE.csv [TABLE.csv ...]
 TRACE holds the output of trace.R for the same tables. Exits 1 if any ordinary run
 fails the original budgets.
 """

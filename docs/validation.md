@@ -1,5 +1,49 @@
 # Validation evidence
 
+## Current core
+
+[The protocol](core-protocol.md) sets the data and limits, and
+[the report](../reference/core/report.md) has the results. To repeat the synthetic
+comparison without R, use the committed R results:
+
+```sh
+python reference/core/compare.py reference/core/fixtures reference/core/fixtures NEW_DIR
+```
+
+To make the R results again, with the pinned R packages:
+
+```sh
+work=$(mktemp -d)
+Rscript --vanilla reference/core/data.R "$work"
+Rscript --vanilla reference/core/fit.R "$work" two-group "$work" 20
+```
+
+For Pasilla, make the input with [pasilla.py](../reference/core/pasilla.py) from
+`pasilla_1.40.0.tar.gz`, then run `fit.R` and `compare.py` on it.
+[fallback.R](../reference/core/fallback.R) makes the test data for bins whose usual fit
+does not converge, and [prior_tables.R](../reference/core/prior_tables.R) the stored
+simulation for small designs.
+
+The scalar code of 0.1.0rc2 is kept in `tests/scalar_model.py`. The tests compare the
+current core with it and run the old checks on it.
+
+**The sections below describe 0.1.0rc2**, except where they say otherwise. Their
+comparisons were repeated with the current core, `fit_type="mean"` and
+`independent_filtering=False`:
+
+| Comparison | 0.1.0rc2 | Current core | Report |
+| --- | --- | --- | --- |
+| Synthetic fixture, 72 tested bins | passes | passes, statistics within 1e-10 | [JSON](../reference/comparison-report-2026-12-23.json) |
+| Pasilla, fixed dispersion | 1 p-value outside | passes | [report](../reference/pasilla/report-2026-12-23.md) |
+| Pasilla, estimated dispersion | 5 dispersions, 1 statistic and 1 p-value outside | passes | the same |
+| Simulation, 24 original seeds | 6 fail, 424 dispersions outside | **4 fail, 280 outside** | [CSV](../reference/simulation/results-2026-12-23.csv) |
+| Simulation, 24 additional seeds | 3 fail, 141 outside | **5 fail, 350 outside** | [CSV](../reference/simulation/holdout-2026-12-23.csv) |
+
+No call at 0.05 differed from R in any of them. The simulation failures are explained
+[here](support-matrix.md#current-code).
+
+## Synthetic fixture
+
 `reference/generate.R` runs actual DEXSeq and DESeq2. The generated counts, sample
 design, size factors, dispersion components, fixed-dispersion results,
 estimated-dispersion results, version metadata, and session information are
@@ -61,7 +105,10 @@ the input, labels and DEXSeq results. Use R 4.6.1, DEXSeq 1.58.0 and
 DESeq2 1.52.0, unit size factors and fixed dispersion 0.2. Samples 1–3
 are controls and 4–6 are treated. Independent and Cook's filtering are off.
 
-| Bins | DEXSeq | Exonara |
+The table shows 0.1.0rc2. The current core tests all 12 bins, agrees with DEXSeq on each
+within the same tolerances and makes the same four calls.
+
+| Bins | DEXSeq | Exonara 0.1.0rc2 |
 | --- | --- | --- |
 | absent | missing | zero_exon_or_others |
 | validA/B in the same gene | discoveries | both discoveries |

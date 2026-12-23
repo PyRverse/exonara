@@ -1,0 +1,9 @@
+sample,condition,batch
+s1,control,a
+s2,control,b
+s3,control,a
+s4,control,b
+s5,treated,a
+s6,treated,b
+s7,treated,a
+s8,treated,b

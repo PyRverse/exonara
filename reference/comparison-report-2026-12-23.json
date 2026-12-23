@@ -1,0 +1,127 @@
+{
+  "fixture": "synthetic seed 20261022, 72 tested exons and 2 excluded bins",
+  "scope": "six samples, two conditions, DEXSeq mean dispersion trend",
+  "comparisons": {
+    "fixed": {
+      "diagnostics": {
+        "method": "exon-versus-others NB LRT",
+        "reference": "0",
+        "conditions": [
+          "0",
+          "1"
+        ],
+        "covariates": [],
+        "residual_df": 4,
+        "test_df": 1,
+        "dispersion_fit": "supplied",
+        "prior_variance": null,
+        "optimizer_bins": 0,
+        "independent_filtering": false,
+        "filtered_bins": 0,
+        "cooks_filtering": false,
+        "status_counts": {
+          "ok": 72,
+          "zero_exon_or_others": 2
+        }
+      },
+      "columns": {
+        "dispersion": {
+          "max_absolute_error": 0.0,
+          "rmse": 0.0,
+          "compared": 74,
+          "max_relative_error_nonzero_reference": 0.0
+        },
+        "stat": {
+          "max_absolute_error": 4.222312083301816e-11,
+          "rmse": 8.202157322913796e-12,
+          "compared": 72,
+          "max_relative_error_nonzero_reference": 8.541959912120488e-08
+        },
+        "pvalue": {
+          "max_absolute_error": 1.503158708615615e-10,
+          "rmse": 2.069240001160257e-11,
+          "compared": 72,
+          "max_relative_error_nonzero_reference": 1.6494225483457473e-10
+        },
+        "padj": {
+          "max_absolute_error": 8.126432859967281e-11,
+          "rmse": 1.4078963940194764e-11,
+          "compared": 72,
+          "max_relative_error_nonzero_reference": 8.141924618432941e-11
+        }
+      },
+      "same_na_pvalues": true,
+      "same_bh_decisions_at_0_05": true
+    },
+    "estimated": {
+      "diagnostics": {
+        "method": "exon-versus-others NB LRT",
+        "reference": "0",
+        "conditions": [
+          "0",
+          "1"
+        ],
+        "covariates": [],
+        "residual_df": 4,
+        "test_df": 1,
+        "dispersion_fit": "mean",
+        "prior_variance": 0.9848660669831875,
+        "optimizer_bins": 0,
+        "dispersion_trend": 0.23954303970790852,
+        "variance_log_dispersions": 1.629800133831414,
+        "independent_filtering": false,
+        "filtered_bins": 0,
+        "cooks_filtering": false,
+        "status_counts": {
+          "ok": 72,
+          "zero_exon_or_others": 2
+        }
+      },
+      "columns": {
+        "dispersion": {
+          "max_absolute_error": 9.173217740965356e-15,
+          "rmse": 2.1303047811852227e-15,
+          "compared": 72,
+          "max_relative_error_nonzero_reference": 1.1323320823249924e-13
+        },
+        "stat": {
+          "max_absolute_error": 8.088819891671761e-11,
+          "rmse": 1.0668905872766336e-11,
+          "compared": 72,
+          "max_relative_error_nonzero_reference": 4.7649270128646046e-08
+        },
+        "pvalue": {
+          "max_absolute_error": 1.3070489135458274e-10,
+          "rmse": 2.1496920506491765e-11,
+          "compared": 72,
+          "max_relative_error_nonzero_reference": 1.4680320072830431e-10
+        },
+        "padj": {
+          "max_absolute_error": 1.3070478033228028e-10,
+          "rmse": 1.77400245468542e-11,
+          "compared": 72,
+          "max_relative_error_nonzero_reference": 1.3142581151958308e-10
+        }
+      },
+      "same_na_pvalues": true,
+      "same_bh_decisions_at_0_05": true
+    }
+  },
+  "python_runtime": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scipy": "1.17.1"
+  },
+  "fixture_sha256": {
+    "fixtures/counts.csv": "fc1ac02bb337c870b953943226d683c91c22968661c33845dbb956105405b364",
+    "fixtures/dispersion_components.csv": "54f92c8c81054e0dc8d05a2b74dea690de4b75bbc56b313d083a7a0ffe67bd99",
+    "fixtures/estimated_dispersion.csv": "c7e6d4ca515a88c4b2541a6e409a38cd9afe56e00f3ca5a8376ce7f8d29dac79",
+    "fixtures/fixed_dispersion.csv": "05bb36aaf6a888e11f9087bc5517d20764ae7f74d85866a9ee0e0db535ecc323",
+    "fixtures/metadata.json": "1c3e415da4e92827bb240391230499e89fb526d820bb050261f299d18924e535",
+    "fixtures/samples.csv": "24b6c8d4713032afd76c2df0cf1fa4155d547c3cc4caf89dabcc50b3b9d7541b",
+    "fixtures/session-info.txt": "de5a44eb9f45cba108176fb3ab068b6ae01078e61163310410105861b492d41e",
+    "fixtures/size_factors.csv": "6419ab614a7f3739bece5a42ac27e9546415d4fc45d0871e32e8cd41392234a0"
+  },
+  "generator_sha256": "b38842a614fabb24bb1489ea15d42cf598a989d9d453b12eedc451f2e07b9c0d"
+}

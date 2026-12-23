@@ -10,6 +10,24 @@ The optional simulation in reference/simulation/fisher.py adapts ridge
 Fisher scoring from DESeq2 fitNbinomGLMs and fitBeta. It uses NumPy least
 squares and falls back to the package Newton solver.
 
+The batched core adds adaptations of further upstream algorithms, all rewritten in
+NumPy/SciPy:
+
+- DESeq2 1.52.0: ridge Fisher scoring and its L-BFGS-B fallback (`fitNbinomGLMs`,
+  `fitBeta`), the parametric trend (`parametricDispersionFit`), the prior variance for
+  small designs (`estimateDispersionsPriorVar`) and independent filtering
+  (`pvalueAdjustment`).
+- DEXSeq 1.58.0: gene-level q-values (`perGeneQValue`, exact method).
+- R 4.6.1: `lowess` (`src/library/stats/src/lowess.c`, GPL ≥2, after W. S. Cleveland)
+  for the filter threshold, and the rules of `glm.fit` and `loess` that DESeq2's trend
+  and small-design prior rely on. The results were checked against R's.
+
+`src/exonara/small_design_prior.csv` holds the histograms that DESeq2 simulates for
+designs with 1 to 3 residual degrees of freedom. They were made in R by
+reference/core/prior_tables.R with DESeq2's seed.
+
+The code of 0.1.0rc2 is kept in tests/scalar_model.py as a second implementation.
+
 Official release sources reviewed:
 
 - DEXSeq 1.58.0, revision `847ca9b8fec10d109175501051311f6cca1453d7`,

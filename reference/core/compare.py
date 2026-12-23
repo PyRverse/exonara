@@ -7,6 +7,7 @@ report.md and exits 1 if any judged limit fails.
 """
 
 import argparse
+import hashlib
 import json
 import platform
 import resource
@@ -274,6 +275,12 @@ def compare(data, reference, name):
     return report
 
 
+def source_hash():
+    """One hash over the installed package, because the version may not have changed yet."""
+    files = sorted(Path(exonara.__file__).parent.glob("*.*"))
+    return hashlib.sha256(b"".join(file.read_bytes() for file in files)).hexdigest()
+
+
 def plain(value):
     if isinstance(value, dict):
         return {str(k): plain(v) for k, v in value.items()}
@@ -291,7 +298,8 @@ def markdown(report):
         "",
         "Written by `reference/core/compare.py` with the limits in `docs/core-protocol.md`.",
         f"DEXSeq {versions['DEXSeq']}, DESeq2 {versions['DESeq2']}, R {versions['R']}; Exonara "
-        f"{versions['exonara']}, Python {versions['python']}, NumPy {versions['numpy']}, SciPy "
+        f"{versions['exonara']} (source {versions['exonara_source_sha256'][:12]}), Python "
+        f"{versions['python']}, NumPy {versions['numpy']}, SciPy "
         f"{versions['scipy']}, pandas {versions['pandas']}.",
         "",
         "| Data | Result | Tested, Python / R | Calls at 0.1, Python / R / shared "
@@ -359,6 +367,7 @@ def main(argv=None):
     meta = json.loads((args.reference / f"{names[0]}.json").read_text())
     report["versions"] = {key: meta[key] for key in ("R", "DEXSeq", "DESeq2")} | {
         "exonara": exonara.__version__,
+        "exonara_source_sha256": source_hash(),
         "python": platform.python_version(),
         "numpy": np.__version__,
         "scipy": scipy.__version__,

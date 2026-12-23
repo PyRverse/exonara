@@ -1,6 +1,7 @@
 # Coming from DEXSeq in R
 
-This page compares Exonara 0.1.0rc2 with DEXSeq 1.58.0. The function list is the
+This page compares the development version of Exonara with DEXSeq 1.58.0. The
+published 0.1.0rc2 does less; see the [changelog](../CHANGELOG.md). The function list is the
 `NAMESPACE` file of that release. Exonara has two functions, `test_deu` and
 `estimate_size_factors`, and the result class `DEUResult`.
 
@@ -13,16 +14,16 @@ This page compares Exonara 0.1.0rc2 with DEXSeq 1.58.0. The function list is the
 
 | DEXSeq | Exonara | Status |
 | --- | --- | --- |
-| `DEXSeq` | `test_deu(counts, gene_ids, condition)`, without fold changes, filtering or formulas | partial |
+| `DEXSeq` | `test_deu(counts, gene_ids, condition)`, without fold changes or formulas | partial |
 | `DEXSeqDataSet` | A count DataFrame and labelled Series for genes and condition; no dataset object | different |
 | `DEXSeqDataSetFromHTSeq` | None; read the files into one DataFrame yourself | missing |
 | `DEXSeqDataSetFromSE` | None | missing |
 | `estimateSizeFactors` | `estimate_size_factors(counts)`; no `locfunc` or `geoMeans` | partial |
-| `estimateDispersions` | Inside `test_deu`; mean trend only, two groups only | partial |
-| `testForDEU` | Inside `test_deu`; condition effect in two groups only, no `glmGamPoi` | partial |
+| `estimateDispersions` | Inside `test_deu`; parametric and mean trend, no local trend or `glmGamPoi` | partial |
+| `testForDEU` | Inside `test_deu`; always tests the condition effect, no `glmGamPoi` | partial |
 | `estimateExonFoldChanges` | None; `log2_usage_odds_ratio` is another quantity | missing |
-| `DEXSeqResults` | `result.table`; no independent filtering, ranges, transcripts or counts | partial |
-| `perGeneQValue` | None | missing |
+| `DEXSeqResults` | `result.table`, with independent filtering; no ranges, transcripts or counts | partial |
+| `perGeneQValue` | `result.gene_qvalues`; exact method only | supported |
 | `plotDEXSeq` | None | missing |
 | `plotMA` | None | missing |
 | `DEXSeqHTML` | None | missing |
@@ -32,8 +33,8 @@ This page compares Exonara 0.1.0rc2 with DEXSeq 1.58.0. The function list is the
 | `geneIDs`, `groupIDs` | `result.table["gene_id"]` | different |
 | `featureIDs<-`, `exonIDs<-` | Change the index of `counts` and `gene_ids` before the test | different |
 | `geneIDs<-`, `groupIDs<-` | Change the `gene_ids` Series before the test | different |
-| `sampleAnnotation` | Your own sample table; Exonara reads only the condition | different |
-| `colData<-`, `$<-` | Change your own sample table; other columns cannot enter the model | partial |
+| `sampleAnnotation` | Your own sample table; pass its columns as `condition` and `covariates` | different |
+| `colData<-`, `$<-` | Change your own sample table | different |
 | `[` | Select rows of `result.table`; see the warning below | different |
 | `findOverlaps`, `subsetByOverlaps` | None; Exonara stores no genomic positions | missing |
 
@@ -48,51 +49,50 @@ The R package also ships two Python scripts, `dexseq_prepare_annotation.py` and
 **Select genes after the test, not before.** A `DEXSeqDataSet` keeps the counts
 of the other exons when you subset it. Exonara adds them up from the rows you
 pass, so removing some exons of a gene changes the results of the rest. Removing
-genes changes the size factors, the shared trend and the BH adjustment.
+genes changes the size factors, the shared trend and the adjusted p-values.
 
 ## A minimal translation
 
 ```r
-dxd <- DEXSeqDataSet(counts, samples, ~ sample + exon + condition:exon,
+dxd <- DEXSeqDataSet(counts, samples, ~ sample + exon + batch:exon + condition:exon,
                      featureID, groupID)
 dxd <- estimateSizeFactors(dxd)
-dxd <- estimateDispersions(dxd, fitType = "mean")
-dxd <- testForDEU(dxd)
-dxr <- DEXSeqResults(dxd, independentFiltering = FALSE)
+dxd <- estimateDispersions(dxd, formula = ~ sample + exon + batch:exon + condition:exon)
+dxd <- testForDEU(dxd, reducedModel = ~ sample + exon + batch:exon,
+                  fullModel = ~ sample + exon + batch:exon + condition:exon)
+dxr <- DEXSeqResults(dxd)
+q <- perGeneQValue(dxr)
 ```
 
 ```python
-condition = (samples["condition"] == "treated").astype(int)
-result = test_deu(counts, gene_ids, condition)
+result = test_deu(counts, gene_ids, samples["condition"], covariates=samples[["batch"]])
 result.table
+result.gene_qvalues
 ```
 
-The R code sets `fitType` and `independentFiltering` because its defaults have no
-counterpart here. Even then, the bins that Exonara leaves out have no p-value.
-Those with no reads in one group, or in a gene with no reads in one sample, also do
-not count towards the trend. This
-[changes the dispersions and p-values of the other bins](support-matrix.md#measured-with-the-010rc2-code).
+Leave out `covariates` for the plain two-group design. For `fitType = "mean"` and
+`independentFiltering = FALSE` use `fit_type="mean"` and `independent_filtering=False`.
+
+**A numeric batch is a number.** As in R, a column of 1, 2, 3 enters as a slope, not as
+three groups. Store batches and donors as text or categories.
 
 ## Differences in arguments and defaults
 
-| Topic | DEXSeq 1.58.0 | Exonara 0.1.0rc2 |
+| Topic | DEXSeq 1.58.0 | Exonara |
 | --- | --- | --- |
-| Sample names | The sample table is used in the order given | Matched by label; a mismatch is an error (after 0.1.0rc2 it names the labels) |
-| Condition | Text or factor; first level is the reference | Numbers 0 (reference) and 1 |
-| Design | Formulas, covariates, several groups | Two groups only |
-| Dispersion trend | `parametric`, or `local`, `mean`, `glmGamPoi` | Mean only |
-| Small designs | Prior variance estimated by simulation | Fewer than 6 samples need `prior_variance` or `dispersions` |
+| Sample names | The sample table is used in the order given | Matched by label; a mismatch is an error that names the labels |
+| Condition | Text or factor; first level is the reference | The same, or numbers 0 (reference) and 1; `reference` can name another group |
+| Design | Formulas | Two or more groups, and covariates with their own effect per exon |
+| Dispersion trend | `parametric`, or `local`, `mean`, `glmGamPoi` | `parametric` or `mean` |
+| Failed parametric trend | Local regression, with a message | Mean trend, with a warning |
+| Small designs | Prior variance estimated by simulation | The same, from stored simulations |
 | Replicates | One group may have a single sample | At least two samples in each group |
-| No reads in one group, low fitted means | Tested | Missing p-value and a status |
-| Independent filtering | On, tuned for FDR 0.1 | None; BH over all finite p-values |
+| Independent filtering | On, tuned for FDR 0.1 | The same |
 | Cook's distance filter | Present, but never acted in the standard designs we checked | None |
 | Parallel runs | `BPPARAM` | One process |
 
 With about three samples per group or fewer, both tools can make too many false
 calls. See the [small-study warning](support-matrix.md#small-studies).
-
-Independent filtering and the trend change which exons are called. To compare the
-two tools, use the settings in the R code above.
 
 ## Differences in the output
 
@@ -103,24 +103,25 @@ two tools, use the settings in the R code above.
 | `exonBaseMean` | `exon_base_mean` |
 | `dispersion` | `dispersion`, with `dispersion_raw`, `dispersion_trend` and `dispersion_outlier` |
 | `stat`, `pvalue`, `padj` | the same names |
-| `log2fold_*` and usage per condition | none |
+| `log2fold_*` and usage per condition | none; `log2_usage_odds_ratio` is another quantity |
 | `genomicData`, `countData`, `transcripts` | none |
-| none | `status`, the reason for a missing result |
+| none | `status`, a remark on results that need care, or the reason for a missing one |
 
 `log2_usage_odds_ratio` is not DEXSeq's fold change. In the 498-bin example of
-the DEXSeq vignette it had the opposite sign for 31 of the 381 bins that Exonara
-tested.
+the DEXSeq vignette it had the opposite sign for 31 of 381 bins. With more than two
+groups there is one column for each group beyond the reference, such as
+`log2_usage_odds_ratio_treated`.
 
-Check `result.diagnostics["status_counts"]` after every run. Missing results are
-not reported as warnings. The [support matrix](support-matrix.md#bins-returned-as-missing)
-shows how many bins this can affect.
+DEXSeq says nothing about bins with no reads in one group. Exonara marks them, because
+their [effect size is not meaningful](support-matrix.md#status-of-tested-bins).
 
 ## Speed
 
-Exonara fits one bin at a time and is slower than DEXSeq on typical small studies.
-On one core of a busy machine, 795 Pasilla bins with 7 samples took 45 s against
-28 s for DEXSeq with a mean trend. For 2,400 simulated bins with 6 samples it was
-105 s against 11 to 16 s. The gap grows with the number of bins.
+On one core of a busy shared machine, the full Pasilla table of 70,463 bins and 7
+samples took 52 s with DEXSeq's defaults, against 294 s for DEXSeq itself. With the
+library type as covariate it was 67 s against 437 s. The whole comparison, which holds
+the R results as well, stayed below 250 MB of memory; the R script used 1.4 GB. These
+are single runs. Data with many bins that need the second optimizer are slower.
 
 ## Other Python tools
 
