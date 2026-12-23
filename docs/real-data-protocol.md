@@ -50,7 +50,14 @@ against control and OHT against control. The counts are written as one file per 
 with a flattened annotation, and both programs start from those files. There are no BAM files
 in this package, so the counting is not repeated.
 
-Both sets are compared with DEXSeq 1.58.0 and 1.60.0. Limits:
+`hnrnpc-featurecounts` holds the same reads counted by featureCounts, with lanes added up
+(section 3).
+
+HNRNPC is compared with DEXSeq 1.58.0 and 1.60.0. *Changed after the first R run on HNRNPC,
+before any comparison with Python:* DEXSeq needs more than three minutes for one run of HNRNPC,
+so only `hnrnpc` is reordered 20 times. The two others must meet the stricter 1% limit.
+Parathyroid has 430,000 bins with reads. DEXSeq 1.60.0 runs only DPN there, without fold
+changes. Limits:
 
 | Step | Limit |
 | --- | --- |
@@ -58,7 +65,7 @@ Both sets are compared with DEXSeq 1.58.0 and 1.60.0. Limits:
 | Counts of each bin, from files to tables | identical |
 | Steps from R's own values | as in the core protocol |
 | Tested bins, missing adjusted p-values, calls at 0.1 and 0.05, genes at 0.1 | identical |
-| Raw dispersions outside 1e-6 + 1e-4 relative | HNRNPC: the larger of 1% and R's worst of 20 orderings. Parathyroid: 1% |
+| Raw dispersions outside 1e-6 + 1e-4 relative | `hnrnpc`: the larger of 1% and R's worst of 20 orderings. Others: 1% |
 | Fold changes from R's dispersions, and from counts | as in the output protocol |
 
 Every bin or gene that is called by only one program is listed with its values and cause.
