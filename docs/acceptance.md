@@ -85,7 +85,9 @@ ages from 58 to 64 as given, DEXSeq makes 43 calls at 0.1 on the synthetic `narr
 set. For one of them, g030:E007 with a mean count of 2, the p-value is 2e-15, against
 0.02 after `scale()`. With `scale()` DEXSeq makes the same 42 calls as Exonara. In other
 simulated data DEXSeq stopped with an error once 2018 or 100,000 had been added to a
-covariate. These two checks were exploratory.
+covariate. With a covariate in very small units (ages times 1e-6) its ridge penalty
+removed nearly the whole slope, and 1 call at 0.1 and 5 at 0.05 were missing. The checks
+other than `narrow-age` were exploratory.
 
 These entries of 0.1.0rc2 are closed: `mean-trend`, `small-design-prior`, `zero-group`,
 `low-fitted-mean`, `failed-fit`, `zero-gene-sample`, `no-filtering`, `optimizer` and
