@@ -26,9 +26,16 @@ differs between the two DEXSeq versions, with its cause. That list has no limit.
 ## 2. Second real data sets
 
 **HNRNPC, from BAM files.** Human HeLa cells, four control and four HNRNPC knockdown
-samples, paired reads (E-MTAB-1147, Zarnack and others, 2013), aligned by TopHat2 and cut to
+runs, paired reads (E-MTAB-1147, Zarnack and others, 2013), aligned by TopHat2 and cut to
 chromosome 14 in RNAseqData.HNRNPC.bam.chr14 0.52.0. The annotation is chromosome 14 of GENCODE
 19.
+
+*Correction, made before any run:* the archive's sample table shows that the four control
+runs are only two cultures, each sequenced on two lanes. The set is therefore compared
+twice. `hnrnpc` adds up the lanes, 2 control against 4 knockdown cultures, which is the
+right analysis. `hnrnpc-runs` takes the 8 runs as samples. That is a test of the
+programs only, because lanes are not replicates and its p-values mean nothing. With only two
+control cultures, only the parathyroid set below has three or more samples in each group.
 
 1. Exonara and DEXSeq's script each make the bins from the GTF file.
 2. `dexseq_count.py` (HTSeq 2.1.2, `-f bam -r pos -p yes -s no`) counts the reads with both.
