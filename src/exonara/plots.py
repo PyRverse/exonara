@@ -133,6 +133,7 @@ def _draw_values(
             marker=MARKERS[group % len(MARKERS)] if size else None,
             markersize=size if single else size * 0.7,
             markevery=(1, 4),
+            clip_on=False,
             **style,
         )
         ends = np.column_stack((line[:-1], line[1:], line[1:]))
@@ -291,14 +292,16 @@ def plot_deu(
     _label_bins(upper[-1], names, significant, width)
 
     strand = "" if places is None else f" ({places.chrom.iloc[0]}, {places.strand.iloc[0]} strand)"
-    figure.suptitle(_short(str(gene_id), 60) + strand, x=0.01, ha="left", fontsize=12)
+    upper[0].set_title(_short(str(gene_id), 60) + strand, loc="left", fontsize=12)
     handles, texts = upper[0].get_legend_handles_labels()
     if significant.any():
         handles.append(Patch(facecolor=SIGNIFICANT))
         texts.append(f"padj < {alpha:g}")
-    figure.legend(
-        handles, texts, loc="outside upper right", ncols=min(len(texts), 6), frameon=False
-    )
+    texts = [_short(text, 40) for text in texts]
+    # As many entries side by side as fit, at about 0.09 inches a letter.
+    fitting = int(width / (0.7 + 0.09 * max(map(len, texts))))
+    columns = min(len(texts), max(1, fitting))
+    figure.legend(handles, texts, loc="outside upper right", ncols=columns, frameon=False)
     if places is not None:
         lower = [figure.add_subplot(grid[i]) for i in range(len(kinds), len(heights))]
         _draw_places(lower, places, padj, significant, models)
@@ -313,9 +316,12 @@ def _draw_places(
     models: dict[str, list[tuple[int, int]]],
 ) -> None:
     """Lines from the bin columns to the gene model, the model, and the transcripts."""
+    from matplotlib.ticker import MaxNLocator
+
     links, model, *others = axes
     starts, ends = places.start.to_numpy(), places.end.to_numpy()
-    low, high = starts.min(), max(ends.max(), starts.min() + 1)
+    margin = 0.005 * (ends.max() - starts.min()) + 0.5
+    low, high = starts.min() - margin, ends.max() + margin
     n = len(places)
     for i in range(n):
         links.plot(
@@ -340,5 +346,5 @@ def _draw_places(
     last.set_xlabel("Position (bp)")
     last.spines["bottom"].set_visible(True)
     last.tick_params(axis="x", length=3)
-    last.locator_params(axis="x", nbins=5, integer=True)
+    last.xaxis.set_major_locator(MaxNLocator(5, integer=True))
     last.xaxis.set_major_formatter(lambda value, _: f"{value:,.0f}")

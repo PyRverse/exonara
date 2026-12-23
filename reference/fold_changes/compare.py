@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 
 from exonara import estimate_fold_changes, test_deu
+from exonara.fold_changes import group_usage
 
 
 def load(folders, reference, label):
@@ -121,6 +122,20 @@ def same_inputs(counts, genes, samples, table, meta):
     return checks, notes
 
 
+def expression(counts, genes, samples, table, meta, expected):
+    """Fitted means that plot_deu draws, against those of plotDEXSeq."""
+    result = test_deu(
+        counts, genes, samples.condition, dispersions=table.dispersion.fillna(1).clip(1e-8)
+    )
+    usage, used, levels, _ = group_usage(result)
+    ours = pd.DataFrame(np.exp(usage.log_expression).T, index=counts.index[used], columns=levels)
+    tested, _, affected = empty_bins(counts, genes, samples.condition)
+    bins = counts.index[tested & ~affected]
+    expected = expected.reindex(bins)[levels]
+    difference = (ours.loc[bins] - expected).abs().max(axis=1)
+    return {"fitted expression": judge(difference, 1e-6 + 1e-6 * expected.min(axis=1))}
+
+
 def whole_run(counts, genes, samples, table, meta):
     covariates = samples.drop(columns="condition")
     result = test_deu(
@@ -164,7 +179,8 @@ def main():
     parser.add_argument("data", type=Path, nargs="+")
     args = parser.parse_args()
     args.output.mkdir(parents=True)
-    report, lines = {}, ["# Exon fold changes compared with DEXSeq", ""]
+    report: dict = {}
+    lines = ["# Exon fold changes compared with DEXSeq", ""]
     lines += ["Made by compare.py. The limits are in docs/output-protocol.md.", ""]
     for path in sorted(args.reference.glob("*.json")):
         run = load(args.data, args.reference, path.stem)
@@ -177,6 +193,9 @@ def main():
             more, further = whole_run(*run)
             checks |= more
             notes |= further
+        drawn = args.reference / f"{path.stem.removesuffix('condition')}expression.csv"
+        if drawn.exists():
+            checks |= expression(*run, pd.read_csv(drawn, index_col="bin"))
         report[path.stem] = {"checks": checks, "notes": notes, "R": run[-1]}
         lines += [f"## {path.stem}", "", "| Check | Result | Measured |", "| --- | --- | --- |"]
         for name, check in checks.items():

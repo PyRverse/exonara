@@ -1,0 +1,28 @@
+{
+  "name": "sparse",
+  "by": "condition",
+  "reference": "",
+  "rows": 2400,
+  "R": "4.6.1",
+  "DEXSeq": "1.58.0",
+  "statmod": "1.5.3",
+  "trend": {
+    "asymptDisp": 0.269214307301631,
+    "extraPois": 1.07972331587683
+  },
+  "fit_type": "parametric",
+  "size_factors": [
+    0.704771527314729,
+    1.30059494193244,
+    1.14972752422151,
+    0.860953185944105,
+    1.30969784898889,
+    1.22505551341165
+  ],
+  "failed_fits": {
+    "shipped": 0,
+    "converged": 1,
+    "limit": 0
+  },
+  "seconds": 3
+}

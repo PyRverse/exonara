@@ -1,0 +1,24 @@
+#!genome
+chr1	hand	gene	100	300	.	+	.	gene_id "gA";
+chr1	hand	CDS	100	150	.	+	0	gene_id "gA"; transcript_id "a1";
+chr10	hand	exon	7	30	.	+	.	gene_id "gT"; transcript_id "t1";
+chr10	hand	exon	5	9	.	+	.	gene_id "gT"; transcript_id "t10";
+chr10	hand	exon	5	9	.	+	.	gene_id "gT"; transcript_id "t2";
+chr3	hand	exon	150	200	.	+	.	gene_id "gIn"; transcript_id "i1";
+chr3	hand	exon	100	300	.	+	.	gene_id "gBig"; transcript_id "b9";
+chr3	hand	exon	40	50	.	-	.	gene_id "gP"; transcript_id "p1";
+chr3	hand	exon	10	20	.	-	.	gene_id "gP"; transcript_id "p1";
+chr3	hand	exon	10	20	.	-	.	gene_id "gQ"; transcript_id "q1";
+chr1	hand	exon	2000	2100	.	-	.	gene_id "gN"; transcript_id "n1";
+chr1	hand	exon	1060	1150	.	-	.	gene_id "gN"; transcript_id "n1";
+chr1	hand	exon	1700	1800	.	+	.	gene_id "gM"; transcript_id "m1";
+chr1	hand	exon	1350	1500	.	+	.	gene_id "gM"; transcript_id "m1";
+chr1	hand	exon	1300	1400	.	+	.	gene_id "gB"; transcript_id "b1";
+chr1	hand	exon	1050	1200	.	+	.	gene_id "gB"; transcript_id "b1";
+chr1	hand	exon	1000	1100	.	+	.	gene_id "gZ"; transcript_id "z1";
+chr1	hand	exon	300	300	.	+	.	gene_id "gA"; transcript_id "a2";
+chr1	hand	exon	201	300	.	+	.	gene_id "gA"; transcript_id "a1";
+chr1	hand	exon	100	200	.	+	.	gene_id "gA"; transcript_id "a1";
+chr2	hand	exon	500	700	.	+	.	gene_id "gC"; transcript_id "c3";
+chr2	hand	exon	550	700	.	+	.	gene_id "gC"; transcript_id "c2";
+chr2	hand	exon	500	600	.	+	.	gene_id "gC"; transcript_id "c1";

@@ -1,0 +1,28 @@
+{
+  "name": "large-gene",
+  "by": "condition",
+  "reference": "",
+  "rows": 2400,
+  "R": "4.6.1",
+  "DEXSeq": "1.58.0",
+  "statmod": "1.5.3",
+  "trend": {
+    "asymptDisp": 0.0187092410746844,
+    "extraPois": 1.00398886386619
+  },
+  "fit_type": "parametric",
+  "size_factors": [
+    0.639042277010955,
+    0.877902790845827,
+    1.04332759016046,
+    1.18024043466084,
+    1.59848401922644,
+    0.921343882647329
+  ],
+  "failed_fits": {
+    "shipped": 0,
+    "converged": 0,
+    "limit": 0
+  },
+  "seconds": 4.5
+}
