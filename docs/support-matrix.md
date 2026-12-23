@@ -17,7 +17,7 @@
 | Effect | Change in this/other exon log₂ odds; not DEXSeq's alternative fold-change estimator |
 | Zero exon / zero others | Missing test result with `zero_exon_or_others` status |
 | Zero gene count in a sample | `zero_gene_sample`; excluded rather than silently regularized |
-| Complete separation | `condition_boundary`; one condition has no this or no others counts; excluded |
+| Complete separation | `condition_boundary`; one condition has no this or no others counts; excluded, so [complete isoform switches are not reported](#bins-returned-as-missing) |
 | Very small fitted means | Fits below 0.5 are excluded; boundary behavior is not claimed equivalent to upstream |
 | Failed fit | Explicit failure status and missing statistic/p-value; nonfinite likelihoods or LRT statistics never produce valid p-values |
 | Other designs | No covariates, paired-subject effects, >2 conditions, continuous predictors, or observation weights |
@@ -43,6 +43,107 @@ The [simulation study](../reference/simulation/README.md) evaluates ridge
 Fisher scoring in a separate benchmark. This experimental solver has no
 public API and is excluded from the wheel.
 
+## Bins returned as missing
+
+An exon or transcript with no reads in one group, or with a fitted mean below
+0.5, gets no p-value. **A complete isoform switch is therefore not reported**,
+even when it is the strongest change in the data. DEXSeq tests these bins. The
+same applies to every bin of a gene with no reads in one sample.
+
+No warning is raised. Check `result.diagnostics["status_counts"]`, and look at
+the counts of the bins whose `status` is not `ok`.
+
+These numbers come from exploratory checks against DEXSeq 1.58.0 on 2026-12-22.
+Their scripts are not in this repository yet.
+
+### Measured with the 0.1.0rc2 code
+
+Human transcript counts from GeuvadisTranscriptExpr (chromosome 19), transcripts
+used as bins, BH at 0.05. DEXSeq used the mean trend without filtering and
+tested every row. "Swapped" means that we exchanged the two main transcripts in
+10% of genes in one group. The genotype was picked for its strong association
+in the same data, so its calls are not evidence of an effect.
+
+| Comparison | Rows | No Exonara result | Calls, Exonara / DEXSeq | DEXSeq calls on rows without a result |
+| --- | ---: | ---: | ---: | ---: |
+| Sex, 3 against 3 | 1,986 | 266 (13%) | 3 / 20 | 15 |
+| Sex, 3 against 3, light count filter | 3,441 | 1,523 (44%) | 0 / 19 | 18 |
+| Swapped, 3 against 3 | 1,986 | 266 (13%) | 31 / 52 | 19 |
+| Genotype, 10 against 10 | 1,785 | 100 (6%) | 3 / 7 | 3 |
+| Genotype, 10 against 10, 250 genes | 805 | 45 (6%) | 2 / 2 | 0 |
+| Sex, 10 against 10, 250 genes | 804 | 46 (6%) | 0 / 0 | 0 |
+| Swapped, 10 against 10, 250 genes | 804 | 46 (6%) | 24 / 24 | 0 |
+
+Exonara made no call that DEXSeq did not make. The extra DEXSeq calls are not all
+true: in the swapped 3 against 3 data, 28 of its 52 calls were in swapped genes,
+against 26 of 31 for Exonara.
+
+**The bins that do get a result also differ from DEXSeq.** Bins with no reads in
+one group, and genes with no reads in one sample, are left out before the shared
+dispersion trend is computed. This moves the trend, and with it the dispersion and
+p-value of the other bins. Bins with low fitted means do count towards the trend,
+but their first dispersion estimates can differ from DEXSeq's, which moves it again.
+With the light filter, leaving the bins out of DEXSeq's own estimates lowers the
+trend from 2.192 to 1.499, and Exonara's first estimates bring it to 1.542.
+
+The table covers only bins with status `ok` and compares them with DEXSeq's mean
+trend. "Outside" means a final dispersion that differs by more than 1e-6 plus 1e-4
+relative.
+
+| Comparison | Trend, Exonara / DEXSeq | Dispersions outside | Largest dispersion difference | Largest p-value difference |
+| --- | ---: | ---: | ---: | ---: |
+| Sex, 3 against 3 | 1.271 / 1.275 | 1,664 of 1,720 | 1.8% | 0.0037 |
+| Sex, 3 against 3, light count filter | 1.542 / 2.192 | 1,918 of 1,918 | 41% | 0.12 |
+| Swapped, 3 against 3 | 1.269 / 1.275 | 1,625 of 1,720 | 1.3% | 0.0021 |
+| Genotype, 10 against 10 | 1.121 / 1.150 | 1,616 of 1,685 | 1.0% | 0.0018 |
+| Genotype, 10 against 10, 250 genes | 1.132 / 1.149 | 733 of 760 | 2.6% | 0.0038 |
+| Sex, 10 against 10, 250 genes | 1.189 / 1.208 | 734 of 758 | 1.3% | 0.0025 |
+| Swapped, 10 against 10, 250 genes | 1.188 / 1.207 | 758 of 758 | 1.2% | 0.0027 |
+
+With the light filter, half of the dispersions differ by more than 9%. Adjusted
+p-values also change because fewer bins enter the BH adjustment.
+
+One transcript had 554, 1,532 and 283 reads in one group and none in the other.
+DEXSeq gave p = 8e-13 and Exonara no result. In the Pasilla data, DEXSeq's 2nd,
+3rd and 8th strongest bins also got no result from Exonara. The 2nd has 712, 932
+and 1,184 reads against 0, 1, 0 and 0.
+
+### Estimated by applying Exonara's rules in R
+
+Exonara itself has not been run on the full, unfiltered Pasilla table (70,463
+bins, 7 samples). An emulation of its rules in R gave no result for 12,202 of the
+52,319 bins that DEXSeq tests (23%). At FDR 0.1 the emulation called 196 bins and
+DEXSeq with its defaults 233, including all 196. Of the 37 missed bins, 16 had no
+result. The other 21 fell short because of the different trend, shrinkage and
+filtering. On a 498-bin example the emulation agreed with Exonara on every status
+and all 13 calls.
+
+The archived [Pasilla comparison](#pasilla-real-data) does not show this problem.
+It keeps only bins with at least ten reads in every library.
+
+## Small studies
+
+**With about three samples per group or fewer, do not read an adjusted p-value
+below 0.05 as a 5% false discovery rate.** In a pilot with no real differences,
+both DEXSeq and Exonara 0.1.0rc2 made false calls far more often than in 5% of
+data sets, 3 against 3 samples, FDR 0.05:
+
+| Data sets with at least one false call | Exonara | DEXSeq, defaults | DEXSeq, mean trend |
+| --- | ---: | ---: | ---: |
+| Simulated, 600 bins | 21 of 50 | 19 of 50 | 21 of 50 |
+| Real human heart samples with random groups, 150 genes | 11 of 20 | 17 of 20 | 18 of 20 |
+
+In the simulation this was usually a few bins: 0.8 false calls on average and at
+most 5 for Exonara. In the heart data the largest number was 67 for Exonara and 85
+for DEXSeq. Exonara made fewer calls there because it skips bins, not because it
+controls errors better.
+
+This was a pilot, not a validation. It had few and small data sets, transcripts
+instead of exon bins in the heart data, and random groups of 24 shared donors that
+may differ in age, sex or batch. It did not test fewer than three samples per
+group, where there is even less information. Treat calls from small studies as
+candidates to confirm with other data.
+
 ## Outside the 0.1.0rc2 scope
 
 The release candidate covers only the rows above. These are not supported
@@ -57,9 +158,8 @@ and are not claimed:
 - DEXSeq's `estimateExonFoldChanges` effect sizes;
 - inference for complete separation, zero gene counts or fitted means
   below 0.5, which are reported as excluded statuses;
-- the experimental ridge Fisher solver in reference/simulation/fisher.py;
-- GTF flattening, read counting and annotation handling;
-- published PyPI distributions or tags.
+- the experimental ridge Fisher solver in reference/simulation/fisher.py; and
+- GTF flattening, read counting and annotation handling.
 
 ## Known limitations
 

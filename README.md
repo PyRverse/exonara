@@ -15,6 +15,41 @@ dispersions using a Cox–Reid correction, a **mean dispersion trend** and
 log-dispersion shrinkage, then tests the condition-by-exon interaction and applies
 Benjamini–Hochberg adjustment. Normal use requires no R runtime.
 
+## What works and what is missing
+
+Exonara is an independent port. It is not made or endorsed by the authors of
+DEXSeq. It follows **DEXSeq 1.58.0** (Bioconductor 3.23) and is not a replacement
+for it. It works for two groups, prepared counts and exons with enough reads in
+every sample. The main limits are:
+
+- **Complete isoform switches are not reported.** Exons or transcripts with no
+  reads in one group, or with low fitted means, are returned as missing. In human
+  transcript data, 0.1.0rc2 gave no result for 6% to 44% of the rows that DEXSeq
+  tested. In one comparison of 3 against 3 samples, 15 of the 17 DEXSeq calls it
+  missed were such rows. On the full Pasilla data, applying Exonara's rules in R
+  (not a run of Exonara) left out 23% of the exons and found 196 of DEXSeq's 233
+  calls at FDR 0.1.
+- **Results for the other exons shift too.** Exons with no reads in one
+  group, and genes with no reads in one sample, do not count towards the shared
+  dispersion trend. In the same human data nearly every remaining dispersion
+  differed from DEXSeq with a mean trend: by at most 3% in six comparisons and up
+  to 41% in the one with a light count filter. See the
+  [measured numbers](https://github.com/PyRverse/exonara/blob/main/docs/support-matrix.md#bins-returned-as-missing).
+- **False positives in small studies.** With about 3 against 3 samples or fewer,
+  an adjusted p-value below 0.05 is not a reliable 5% false discovery rate. In a
+  pilot of 50 simulated 3 against 3 data sets without any real difference, Exonara
+  made at least one false call in 21 and DEXSeq in 19. See
+  [small studies](https://github.com/PyRverse/exonara/blob/main/docs/support-matrix.md#small-studies).
+- **Missing features:** DEXSeq's default dispersion trend, covariates and paired
+  designs, more than two groups, independent filtering, DEXSeq's fold changes,
+  gene-level q-values, file readers and plots.
+- **Speed:** exons are fitted one at a time, so it suits a few thousand exons.
+
+[Coming from DEXSeq in R](https://github.com/PyRverse/exonara/blob/main/docs/coming-from-r.md)
+lists every DEXSeq function and its counterpart.
+[How results are judged against R](https://github.com/PyRverse/exonara/blob/main/docs/acceptance.md)
+gives the rules for comparisons.
+
 ## Install
 
 ```sh
