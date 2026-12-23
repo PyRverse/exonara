@@ -63,3 +63,26 @@ A failed limit is reported as failed. Limits are not changed afterwards.
 The archived comparisons keep their own limits and reports. They are repeated with
 `fit_type="mean"` and `independent_filtering=False`, and the new results are stored
 next to the old ones.
+
+## Addition of 2026-12-23: scaled covariates and other checks after review
+
+A review found that a numeric covariate far from zero, such as a year, breaks the fit.
+Exonara will therefore center numeric covariates and divide them by their standard
+deviation, as `scale()` does in R. These checks were written before the changed code was
+compared with R. The limits above stay as they are.
+
+- New data set `narrow-age`: two groups of 4 with ages from 58 to 64. DEXSeq gets the
+  ages after `scale()`, Exonara gets them as they are. All limits above apply.
+- The `numeric` set keeps its R results, which were made without scaling. All limits above
+  still apply. If one fails now, it is reported as failed.
+- Adding 2018 to a numeric covariate must not change which bins are tested or called, and
+  statistics may move by at most 1e-6 + 1e-6 relative.
+- `alpha=0.05` from R's raw dispersions: the same adjusted p-values are missing and the
+  same bins are below 0.05 as with `alpha = 0.05` in R, in every synthetic set.
+- The same calls from R's raw dispersions: missing adjusted p-values and calls at 0.1 and
+  0.05 agree in every synthetic set.
+
+The review had already found, before this addition, that the limit for the fallback
+optimizer fails on the test data in `fallback.csv`, and that no other data set has such
+bins. The report will show both. A limit with no bins to judge is shown as not judged, not
+as passed.
