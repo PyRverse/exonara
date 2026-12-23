@@ -1,7 +1,9 @@
-"""The batched core against committed DEXSeq results for seven designs.
+"""The batched core against committed DEXSeq results for eight designs.
 
-reference/core/compare.py judges every limit of docs/core-protocol.md. These tests keep
-the limits that do not depend on how rounding falls in the raw dispersion search.
+reference/core/compare.py judges every limit of docs/core-protocol.md. A few raw
+dispersions depend on how rounding falls, which may differ between machines. Calls from
+counts alone are therefore tested only where such a difference cannot change them. For the
+sets in FRAGILE it can (docs/acceptance.md). Their tests start from R's raw dispersions.
 """
 
 import importlib.util
@@ -9,11 +11,16 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import pytest
 
 CORE = Path(__file__).parents[1] / "reference" / "core"
 FIXTURES = CORE / "fixtures"
-NAMES = ["two-group", "blocked", "two-by-two", "two-by-three", "three-group", "numeric", "sparse"]
+NAMES = [
+    "two-group", "blocked", "two-by-two", "two-by-three",
+    "three-group", "numeric", "narrow-age", "sparse",
+]  # fmt: skip
+FRAGILE = {"two-by-two", "two-by-three", "three-group"}
 
 spec = importlib.util.spec_from_file_location("core_compare", CORE / "compare.py")
 core = importlib.util.module_from_spec(spec)
@@ -22,20 +29,28 @@ spec.loader.exec_module(core)
 
 @pytest.fixture(params=NAMES, scope="module")
 def data(request):
-    return core.load(FIXTURES, FIXTURES, request.param)
+    return request.param, *core.load(FIXTURES, FIXTURES, request.param)
 
 
 def test_each_step_from_the_inputs_of_r(data):
-    inputs, bins, _, meta = data
-    checks, _ = core.same_inputs(inputs, bins, meta)
-    checks.pop("statistic, fallback optimizer")
+    _, inputs, bins, _, meta = data
+    checks, fallback = core.same_inputs(inputs, bins, meta)
+    # These sets have no such bins. test_core.py tests the optimizer on data that need it.
+    assert fallback == 0 and checks.pop("statistic, fallback optimizer")["passed"] is None
+    assert {"calls at 0.1, R's raw dispersions", "calls at 0.05, alpha 0.05"} <= set(checks)
     assert not {name: check for name, check in checks.items() if not check["passed"]}
 
 
 def test_whole_run_makes_the_calls_of_r(data):
-    inputs, bins, r_genes, meta = data
+    name, inputs, bins, r_genes, meta = data
     assert core.first(meta["default"]["fit_type"]) == "parametric"
-    result = core.quietly(inputs)
+    if name in FRAGILE:
+        with core.raw_from(bins.raw[bins.tested].to_numpy()):
+            result = core.quietly(inputs)
+    else:
+        moved = pd.read_csv(FIXTURES / f"{name}-reordered.csv")
+        assert not moved[["calls_differ", "missing_differs"]].any(axis=None)
+        result = core.quietly(inputs)
     checks = core.whole_run(result, bins, "", meta["default"])
     assert not {name: check for name, check in checks.items() if not check["passed"]}
     assert result.gene_qvalues.index.symmetric_difference(r_genes.index).empty
@@ -44,9 +59,12 @@ def test_whole_run_makes_the_calls_of_r(data):
 
 
 def test_archived_reports_cover_every_data_set():
-    synthetic = json.loads((CORE / "report.json").read_text())["data"]
+    report = json.loads((CORE / "report.json").read_text())
+    synthetic = report["data"]
     pasilla = json.loads((CORE / "pasilla-report.json").read_text())["data"]
     assert set(synthetic) == set(NAMES) and set(pasilla) == {"pasilla", "pasilla-library"}
     assert all(data["orderings"] >= 20 for data in synthetic.values())
+    settled = report["fallback_test_data"]["settled"]
+    assert settled["passed"] and not report["fallback_test_data"]["all"]["passed"]
     assert pasilla["pasilla"]["default"]["calls at 0.1"]["shared"] == 233
     assert pasilla["pasilla"]["default"]["gene calls at 0.1"]["shared"] == 157

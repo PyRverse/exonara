@@ -1,10 +1,13 @@
-# Usage: Rscript --vanilla reference/core/fit.R DATA_DIRECTORY NAME NEW_DIRECTORY [ORDERINGS]
+# Usage: Rscript --vanilla reference/core/fit.R DATA_DIRECTORY NAME NEW_DIRECTORY [ORDERINGS] [scale]
 #
-# DEXSeq results for one data set of data.R or pasilla.R: once with the defaults and once
+# DEXSeq results for one data set of data.R or pasilla.py: once with the defaults and once
 # with the mean trend and no independent filtering. With ORDERINGS the samples are also
-# reordered that many times and only the movement of R's own results is written.
+# reordered that many times and only the movement of R's own results is written. With
+# "scale" numeric covariates go through scale(), as DESeq2 advises.
 suppressPackageStartupMessages(library(DEXSeq))
 args <- commandArgs(TRUE)
+scaled <- "scale" %in% args
+args <- setdiff(args, "scale")
 stopifnot(length(args) >= 3)
 folder <- args[1]
 name <- args[2]
@@ -17,6 +20,11 @@ samples <- read.csv(file.path(folder, paste0(name, "-samples.csv")), row.names =
 table <- read.csv(file.path(folder, paste0(name, "-counts.csv")), check.names = FALSE,
                   colClasses = c(gene = "character", feature = "character"))
 covariates <- setdiff(names(samples), "condition")
+if (scaled) {
+  for (variable in covariates[vapply(samples[covariates], is.numeric, logical(1))]) {
+    samples[[variable]] <- as.numeric(scale(samples[[variable]]))
+  }
+}
 exon <- function(variables) if (length(variables)) paste0(variables, ":exon")
 full <- reformulate(c("sample", "exon", exon(c(covariates, "condition"))))
 reduced <- reformulate(c("sample", "exon", exon(covariates)))
@@ -90,7 +98,7 @@ if (orderings == 0) {
     R = as.character(getRversion()),
     DEXSeq = as.character(packageVersion("DEXSeq")),
     DESeq2 = as.character(packageVersion("DESeq2")),
-    full = deparse1(full), reduced = deparse1(reduced), columns = default$columns,
+    scaled = scaled, full = deparse1(full), reduced = deparse1(reduced), columns = default$columns,
     size_factors = as.list(setNames(default$size_factors, rownames(samples))),
     default = describe(default), mean = describe(mean)
   )

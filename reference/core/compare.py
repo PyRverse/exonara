@@ -3,14 +3,14 @@
 Usage: python reference/core/compare.py DATA_DIR R_DIR NEW_OUTPUT_DIR [NAME ...]
 
 Without names, every data set with R results is compared. Writes report.json and
-report.md and exits 1 if any judged limit fails.
+report.md and exits 1 if any judged limit fails. That includes the known failure of the
+fallback optimizer on fallback.csv; use NAME to leave it out.
 """
 
 import argparse
 import hashlib
 import json
 import platform
-import resource
 import sys
 import time
 import warnings
@@ -23,7 +23,7 @@ import pandas as pd
 import scipy
 
 import exonara
-from exonara import model, test_deu
+from exonara import _fit, model, test_deu
 
 MEAN = {"fit_type": "mean", "independent_filtering": False}
 
@@ -107,6 +107,8 @@ def largest(actual, expected):
 
 
 def judge(actual, expected, absolute, relative):
+    if not len(actual):
+        return {"outside": 0, "passed": None}
     beyond, same = outside(actual, expected, absolute, relative)
     return {
         "outside": int(beyond.sum()),
@@ -114,6 +116,11 @@ def judge(actual, expected, absolute, relative):
         "same_missing": same,
         "passed": bool(same and not beyond.any()),
     }
+
+
+def failed(check):
+    """A check without any bin to judge has neither passed nor failed."""
+    return check["passed"] is False
 
 
 def first(value):
@@ -157,6 +164,17 @@ def same_inputs(inputs, bins, meta):
         flags = bins[prefix + "outlier"].fillna(False).astype(bool)
         differ = int((table.dispersion_outlier != flags).sum())
         checks[f"outlier flags, {arm}"] = {"outside": differ, "passed": differ == 0}
+        if arm == "default":
+            for check, value in whole_run(result, bins, "", r).items():
+                checks[f"{check}, R's raw dispersions"] = value
+            with raw_from(raw):
+                strict = quietly(inputs, alpha=0.05).table
+            missing = strict.padj.isna() == bins.padj_05.isna()
+            checks["missing adjusted p-values, alpha 0.05"] = {
+                "outside": int((~missing).sum()),
+                "passed": bool(missing.all()),
+            }
+            checks["calls at 0.05, alpha 0.05"] = compare_calls(strict, bins.padj_05, 0.05)
     return checks, int(fallback.sum())
 
 
@@ -216,6 +234,49 @@ def differences(table, bins, prefix):
     }
 
 
+def invariances(inputs, default):
+    """Changes that must not matter: the batch size, and the zero of a numeric covariate."""
+    checks = {}
+    # Single bins would take too long on a full table.
+    for size in (1, 7, 1000) if len(default.table) < 5000 else (1000,):
+        with patch.object(_fit, "BATCH_SIZE", size):
+            result = quietly(inputs)
+        same = result.table.equals(default.table)
+        same &= result.gene_qvalues.equals(default.gene_qvalues)
+        checks[f"identical in batches of {size}"] = {"passed": bool(same)}
+    covariates = inputs["covariates"]
+    if covariates is not None and len(covariates.select_dtypes("number").columns):
+        numbers = covariates.select_dtypes("number") + 2018
+        moved = quietly(inputs | {"covariates": covariates.assign(**numbers)}).table
+        check = judge(moved.stat, default.table.stat, 1e-6, 1e-6)
+        same = (moved.padj < 0.1).equals(default.table.padj < 0.1)
+        same &= moved.padj.isna().equals(default.table.padj.isna())
+        checks["2018 added to numeric covariates"] = check | {
+            "passed": bool(check["passed"] and same)
+        }
+    return checks
+
+
+def fallback_data(path):
+    """The limit for the fallback optimizer on the test data of fallback.R."""
+    table = pd.read_csv(path)
+    samples = [f"s{i}" for i in range(1, 7)]
+    others = table.groupby("gene")[samples].transform("sum") - table[samples]
+    tested = table.stat.notna()
+    y = np.hstack((table[samples], others))[tested].T.astype(float)
+    r = table[tested]
+    full = _fit.BlockDesign(np.array([[0, 0, 0, 1, 1, 1.0]]).T)
+    reduced = _fit.BlockDesign(np.empty((6, 0)))
+    ours = _fit.likelihood_ratio(y, full, reduced, np.zeros(12), r.dispersion.to_numpy())
+    settled = r.full_converged.astype(bool) & r.reduced_converged.astype(bool)
+    settled = settled.to_numpy() & ours.converged
+    checks = {}
+    for name, chosen in (("all", ours.optimized), ("settled", ours.optimized & settled)):
+        check = judge(ours.statistic[chosen], r.stat[chosen], 1e-3, 1e-3)
+        checks[name] = {"bins": int(chosen.sum())} | check
+    return checks
+
+
 def compare(data, reference, name):
     inputs, bins, r_genes, meta = load(data, reference, name)
     report = {"bins": len(bins), "samples": len(inputs["condition"])}
@@ -226,6 +287,7 @@ def compare(data, reference, name):
     checks, fallback = same_inputs(inputs, bins, meta)
     checks["size factors"] = judge(default.size_factors, sizes, 0, 1e-12)
     report["same_inputs"] = checks
+    report["invariances"] = invariances(inputs, default)
     local = first(meta["default"]["fit_type"]) == "local"
     report["default"] = whole_run(default, bins, "", meta["default"])
     ours, theirs = default.gene_qvalues < 0.1, r_genes < 0.1
@@ -252,6 +314,13 @@ def compare(data, reference, name):
             key: worst[key].item() for key in numbers["default"] if key in worst
         }
         report["orderings"] = len(moved)
+        report["r_reordered_calls"] = {
+            "orderings_with_other_calls": int((moved.calls_differ > 0).sum()),
+            "orderings_with_other_missing": int((moved.missing_differs > 0).sum()),
+            "calls_differ": int(worst.calls_differ),
+            "missing_differs": int(worst.missing_differs),
+            "gene_qvalue": worst.gene_qvalue.item(),
+        }
         limit = max(limit, int(worst.raw_outside))
         report["larger_than_r"] = [
             key
@@ -269,9 +338,10 @@ def compare(data, reference, name):
     report["cpu_seconds"] = {"python": round(seconds, 1)}
     report["cpu_seconds"]["r"] = round(sum(meta["default"]["cpu"].values()), 1)
     judged = [*checks.values(), *report["mean"].values(), report["raw dispersions"]]
+    judged += report["invariances"].values()
     if not local:
         judged += report["default"].values()
-    report["passed"] = all(check["passed"] for check in judged)
+    report["passed"] = not any(failed(check) for check in judged)
     return report
 
 
@@ -325,10 +395,11 @@ def markdown(report):
             "defaults": data["default"],
             "mean trend, no filtering": data["mean"],
             "raw search": {"raw dispersions": data["raw dispersions"]},
+            "invariance": data["invariances"],
         }
         for group, checks in groups.items():
             for check, value in checks.items():
-                if value["passed"]:
+                if not failed(value):
                     continue
                 judged = data["default_judged"] or group != "defaults"
                 detail = {k: v for k, v in value.items() if k != "passed"}
@@ -346,13 +417,44 @@ def markdown(report):
             )
             lines.append(f"| {arm} | {shown} |")
         lines += ["", f"Statuses: {data['status']}."]
-        if data["bins_by_fallback_optimizer"]:
-            lines.append(f"Fallback optimizer: {data['bins_by_fallback_optimizer']} bins.")
+        fallback = data["bins_by_fallback_optimizer"]
+        used = f"{fallback} bins" if fallback else "no bins, so its limit is not judged"
+        lines.append(f"Fallback optimizer: {used}.")
+        moved = data.get("r_reordered_calls")
+        if moved and (moved["calls_differ"] or moved["missing_differs"]):
+            lines.append(
+                f"**DEXSeq's own calls at 0.1 change in {moved['orderings_with_other_calls']} of "
+                f"{data['orderings']} reordered runs**: up to {moved['calls_differ']} exon calls "
+                f"and {moved['missing_differs']} missing adjusted p-values, and gene q-values by "
+                f"up to {moved['gene_qvalue']:.2g}."
+            )
+        elif moved:
+            lines.append(
+                f"DEXSeq's calls stay the same in all {data['orderings']} reordered runs."
+            )
         if data.get("larger_than_r"):
             named = ", ".join(data["larger_than_r"])
             lines.append(f"Larger than in {data['orderings']} reordered R runs: {named}.")
-    lines += ["", f"Peak memory of the whole comparison: {report['peak_memory_mb']} MB.", ""]
-    return "\n".join(lines)
+    if "fallback_test_data" in report:
+        lines += ["", "## Fallback optimizer on its own test data", ""]
+        for group, check in report["fallback_test_data"].items():
+            lines.append(
+                f"- {'FAIL' if failed(check) else 'PASS'}: {group}, {check['outside']} of "
+                f"{check['bins']} statistics outside, largest difference {check['largest']:.2g}"
+            )
+    if report["peak_memory_mb"]:
+        lines += ["", f"Peak memory of the whole comparison: {report['peak_memory_mb']} MB."]
+    return "\n".join([*lines, ""])
+
+
+def peak_memory_mb():
+    """Peak memory of this process, or None on Windows, which has no such module."""
+    try:
+        import resource
+    except ImportError:
+        return None
+    unit = 1024**2 if sys.platform == "darwin" else 1024
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // unit
 
 
 def main(argv=None):
@@ -365,6 +467,9 @@ def main(argv=None):
     names = args.names or sorted(p.stem for p in args.reference.glob("*.json"))
     report = {"data": {name: compare(args.data, args.reference, name) for name in names}}
     meta = json.loads((args.reference / f"{names[0]}.json").read_text())
+    extra = args.reference / "fallback.csv"
+    if not args.names and extra.exists():
+        report["fallback_test_data"] = fallback_data(extra)
     report["versions"] = {key: meta[key] for key in ("R", "DEXSeq", "DESeq2")} | {
         "exonara": exonara.__version__,
         "exonara_source_sha256": source_hash(),
@@ -373,14 +478,18 @@ def main(argv=None):
         "scipy": scipy.__version__,
         "pandas": pd.__version__,
     }
-    report["peak_memory_mb"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
+    report["peak_memory_mb"] = peak_memory_mb()
     report = plain(report)
     args.output.mkdir(parents=True)
     (args.output / "report.json").write_text(json.dumps(report, indent=1) + "\n")
     (args.output / "report.md").write_text(markdown(report))
     for name, data in report["data"].items():
         print(name, "PASS" if data["passed"] else "FAIL")
-    return int(not all(data["passed"] for data in report["data"].values()))
+    checks = report.get("fallback_test_data", {})
+    for name, check in checks.items():
+        print(f"fallback optimizer, {name} bins", "FAIL" if failed(check) else "PASS")
+    passed = all(data["passed"] for data in report["data"].values())
+    return int(not passed or any(failed(check) for check in checks.values()))
 
 
 if __name__ == "__main__":

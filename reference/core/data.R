@@ -62,6 +62,9 @@ three <- design(rep(c("control", "low", "high"), each = 3))
 save("three-group", three, simulate(91005, three, 100, 4.5, 1.3))
 numeric <- design(rep(c("control", "treated"), each = 4), age = c(31, 44, 58, 67, 35, 49, 52, 71))
 save("numeric", numeric, simulate(91006, numeric, 100, 4.5, 1.3))
+# Ages far from zero with little spread. fit.R scales them, as Exonara does.
+narrow <- design(rep(c("control", "treated"), each = 4), age = c(58, 61, 63, 64, 59, 60, 62, 64))
+save("narrow-age", narrow, simulate(91009, narrow, 80, 4.5, 1.3))
 # Transcripts of 3 against 3 samples with only rows without any read removed.
 sparse <- design(rep(c("female", "male"), each = 3))
 counts <- simulate(91007, sparse, 170, 1.6, 1.9, asymptotic = 0.3, extra = 2)
