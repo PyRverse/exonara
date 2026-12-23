@@ -6,9 +6,8 @@
 from unittest.mock import patch
 
 import numpy as np
-
-from exonara import model
-from exonara.model import FloatArray, _Fit, _fit_glm, _log_likelihood, _raw_dispersion
+import scalar_model as model
+from scalar_model import FloatArray, _Fit, _fit_glm, _log_likelihood, _raw_dispersion
 
 
 def _dispersion_glm(y: FloatArray, x: FloatArray, offset: FloatArray, alpha: float) -> _Fit:

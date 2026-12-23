@@ -13,9 +13,9 @@ from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
+import scalar_model as model
 from fisher import fisher_raw
-
-from exonara import model, test_deu
+from scalar_model import test_deu
 
 
 def first_gain(initial, y, x, mu):

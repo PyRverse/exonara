@@ -2,13 +2,18 @@
 
 import argparse
 from contextlib import nullcontext
+from functools import partial
 from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
+import scalar_model
 
-from exonara import test_deu
+import exonara
+
+# The settings under which the study was designed.
+MATCHING = {"fit_type": "mean", "independent_filtering": False}
 
 
 def score(truth, bh, prefix):
@@ -20,7 +25,7 @@ def score(truth, bh, prefix):
     }
 
 
-def compare(seed, ref):
+def compare(seed, ref, test_deu=scalar_model.test_deu):
     ref = ref.set_index("id")
     n = 4 if seed // 100 in (861, 863) else 6
     counts = ref.loc[:, "s1" : f"s{n}"]
@@ -61,12 +66,14 @@ if __name__ == "__main__":
     parser.add_argument("destination", type=Path)
     parser.add_argument("--holdout", action="store_true", help="Use seeds 86301–12 and 86401–12")
     parser.add_argument("--fisher", action="store_true", help="Try ridge Fisher scoring")
+    parser.add_argument("--core", action="store_true", help="Use the current package")
     args = parser.parse_args()
+    test = partial(exonara.test_deu, **MATCHING) if args.core else scalar_model.test_deu
     solver = nullcontext()
     if args.fisher:
         from fisher import fisher_raw
 
-        solver = patch("exonara.model._raw_dispersion", fisher_raw)
+        solver = patch("scalar_model._raw_dispersion", fisher_raw)
     shift = 200 if args.holdout else 0
     rows = []
     for base in [*range(86101, 86113), *range(86201, 86213)]:
@@ -76,7 +83,7 @@ if __name__ == "__main__":
             if "error" in ref:
                 raise ValueError(ref.error.iloc[0])
             with solver:
-                rows.extend(compare(seed, ref))
+                rows.extend(compare(seed, ref, test))
         except (ValueError, RuntimeError, ArithmeticError) as exc:
             rows.append(dict(seed=seed, failed=True, rejection=str(exc)))
     report = pd.DataFrame(rows)

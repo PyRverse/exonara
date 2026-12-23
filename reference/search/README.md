@@ -4,7 +4,8 @@ Investigation for [#17](https://github.com/PyRverse/exonara/issues/17),
 following the [simulation study](../simulation/README.md) and #10. It covers
 seed 86501 at residual df 3 and 4, both archived 24-seed sets and both
 Pasilla arms. DEXSeq 1.58.0 and DESeq2 1.52.0 on R 4.6.1 are the reference.
-**The runtime, budgets and archived failures are unchanged.**
+**The runtime, budgets and archived failures are unchanged.** The study describes the
+scalar code of 0.1.0rc2, which is now in `tests/scalar_model.py`.
 
 ## Finding
 
@@ -160,7 +161,7 @@ Rscript --vanilla reference/simulation/generate.R "$work" --holdout
 cp reference/simulation/boundary-df?.csv "$work"
 Rscript --vanilla reference/search/trace.R "$work/trace" "$work"/*.csv
 export OPENBLAS_NUM_THREADS=1
-python reference/search/replay.py "$work/python" --trace "$work/trace" --jobs 8 "$work"/*.csv
+PYTHONPATH=tests python reference/search/replay.py "$work/python" --trace "$work/trace" --jobs 8 "$work"/*.csv
 ```
 
 The last command exits 1 for the retained failures. For Pasilla, build

@@ -6,8 +6,7 @@ from decimal import Decimal, localcontext
 from math import prod
 
 import numpy as np
-
-from exonara.model import _cr_objective, _design
+from scalar_model import _cr_objective, _design
 
 
 def posterior(log_alpha, counts, means):

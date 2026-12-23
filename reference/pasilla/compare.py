@@ -24,12 +24,14 @@ import pandas as pd
 import scipy
 
 import exonara
-from exonara import model, test_deu
+from exonara import _fit, model, test_deu
 
 ROOT = Path(__file__).resolve().parents[2]
 ALPHA = 0.05
 FIXED_DISPERSION = 0.2
 PRIOR_VARIANCE = 0.25
+# The settings of the R run. They were the only ones when the protocol was written.
+MATCHING = {"fit_type": "mean", "independent_filtering": False}
 # (absolute, relative to R) budgets from docs/pasilla-protocol.md.
 BUDGETS = {
     "fixed": {
@@ -134,54 +136,35 @@ def endpoint(actual, expected, budget, ids, stats=None):
 
 @contextmanager
 def search_recorder(flags):
-    """Record, per estimated bin, whether the raw or MAP search used the grid."""
-    raw_search, grid = model._raw_dispersion, model._dispersion_grid
-    current = {}
+    """Record which bins used the grid in the raw search, and how many in the MAP search."""
+    raw_search, grid = model.raw_dispersion, _fit.grid_dispersion
 
     def raw(*args):
-        current.clear()
-        current["raw_grid"] = False
         result = raw_search(*args)
-        flags["raw_grid"].append(current["raw_grid"])
+        flags["raw_grid"].append(result.grid)
         return result
 
-    def recorded_grid(y, x, mu, maximum, prior_mean=None, prior_variance=None):
-        if prior_mean is None:
-            current["raw_grid"] = True
-        else:
-            flags["map_grid"].append(len(flags["map_calls"]) - 1)
-        return grid(y, x, mu, maximum, prior_mean, prior_variance)
+    def recorded_grid(y, mean, design, prior=None):
+        if prior is not None:
+            flags["map_grid"] += y.shape[1]
+        return grid(y, mean, design, prior)
 
-    def map_search(*args):
-        result = search(*args)
-        if len(args) > 4 and args[4] is not None:
-            flags["map_calls"].append(result[1])
-        return result
-
-    search = model._dispersion_line_search
     with (
-        patch.object(model, "_raw_dispersion", raw),
-        patch.object(model, "_dispersion_grid", recorded_grid),
-        patch.object(model, "_dispersion_line_search", map_search),
+        patch.object(model, "raw_dispersion", raw),
+        patch.object(_fit, "grid_dispersion", recorded_grid),
     ):
         yield
 
 
 def run_python(counts, genes, condition):
-    fixed = test_deu(counts, genes, condition, dispersions=FIXED_DISPERSION)
-    flags = {"raw_grid": [], "map_grid": [], "map_calls": []}
+    fixed = test_deu(counts, genes, condition, dispersions=FIXED_DISPERSION, **MATCHING)
+    flags = {"raw_grid": [], "map_grid": 0}
     with search_recorder(flags):
-        estimated = test_deu(counts, genes, condition, prior_variance=PRIOR_VARIANCE)
-    eligible = np.flatnonzero(estimated.table.dispersion_raw.notna())
-    if len(flags["raw_grid"]) != len(estimated.table) or len(eligible) != len(estimated.table):
+        estimated = test_deu(counts, genes, condition, prior_variance=PRIOR_VARIANCE, **MATCHING)
+    raw_grid = np.concatenate(flags["raw_grid"])
+    if len(raw_grid) != len(estimated.table) or estimated.table.dispersion_raw.isna().any():
         raise ValueError("Expected one raw dispersion search per bin")
-    grid = np.zeros(len(estimated.table), dtype=bool)
-    grid[np.asarray(flags["map_grid"], dtype=int)] = True
-    searches = {
-        "raw_grid": np.asarray(flags["raw_grid"]),
-        "map_grid": grid,
-    }
-    return fixed, estimated, searches
+    return fixed, estimated, {"raw_grid": raw_grid, "map_grid": np.array(flags["map_grid"])}
 
 
 def r_counts(ref, arm):
@@ -491,6 +474,7 @@ def main(argv=None):
                 "reference/pasilla/generate.R",
                 "reference/pasilla/compare.py",
                 "src/exonara/model.py",
+                "src/exonara/_fit.py",
             )
         },
         "python": {

@@ -31,9 +31,16 @@ Run from the repository root with the pinned packages and a new directory.
 ```sh
 work=$(mktemp -d)
 Rscript --vanilla reference/simulation/generate.R "$work"
-python reference/simulation/compare.py "$work" "$work/results.csv"
-python reference/simulation/compare.py "$work" "$work/fisher.csv" --fisher
+PYTHONPATH=tests python reference/simulation/compare.py "$work" "$work/results.csv"
+PYTHONPATH=tests python reference/simulation/compare.py "$work" "$work/fisher.csv" --fisher
 ```
+
+These commands run the scalar code of 0.1.0rc2, kept in `tests/scalar_model.py`. Add
+`--core` to run the current package. Its results are in
+[results-2026-12-23.csv](results-2026-12-23.csv) and
+[holdout-2026-12-23.csv](holdout-2026-12-23.csv), and
+[reorder.R](reorder.R) shows how much R itself moves on the failing seeds
+([reordered.csv](reordered.csv)).
 
 Compare the output with [the archived runs](results.csv). The comparison
 exits 1 for a failed gate or rejected run. Use
@@ -88,7 +95,7 @@ with NumPy's OpenBLAS and `OPENBLAS_NUM_THREADS=1` from the generator
 output:
 
 ```sh
-python reference/simulation/iterations.py "$work" \
+PYTHONPATH=tests python reference/simulation/iterations.py "$work" \
     reference/simulation/search.csv "$work/iterations.csv"
 ```
 
@@ -111,7 +118,7 @@ the Python replay. To regenerate it, choose a new output file.
 ```sh
 work=$(mktemp -d)
 Rscript --vanilla reference/simulation/trace.R "$work/search.csv"
-python reference/simulation/replay.py "$work/search.csv"
+PYTHONPATH=tests python reference/simulation/replay.py "$work/search.csv"
 ```
 
 The table below holds the R starting log dispersion, score, counts and
@@ -145,8 +152,8 @@ synthetic data from the same design.
 ```sh
 work=$(mktemp -d)
 Rscript --vanilla reference/simulation/generate.R "$work" --holdout
-python reference/simulation/compare.py "$work" "$work/results.csv" --holdout
-python reference/simulation/compare.py "$work" "$work/fisher.csv" --holdout --fisher
+PYTHONPATH=tests python reference/simulation/compare.py "$work" "$work/results.csv" --holdout
+PYTHONPATH=tests python reference/simulation/compare.py "$work" "$work/fisher.csv" --holdout --fisher
 ```
 
 | Seeds | Alternating solver | Failed seeds | Bins outside | Max final error |
