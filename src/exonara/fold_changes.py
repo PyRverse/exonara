@@ -46,8 +46,8 @@ def group_usage(
     reference: object | None = None,
     max_rows: float | None = MAX_ROWS,
     rows: np.ndarray | None = None,
-) -> tuple[Usage, np.ndarray, list[str]]:
-    """Usage on the log scale, the bins it belongs to, and the group names.
+) -> tuple[Usage, np.ndarray, list[str], np.ndarray]:
+    """Usage on the log scale, the bins it belongs to, the group names and their numbers.
 
     ``rows`` limits the work to complete genes.
     """
@@ -58,7 +58,7 @@ def group_usage(
     groups, levels = _groups(result, by, reference)
     # A fixed order makes the results independent of the order of the columns.
     order = sorted(range(len(groups)), key=lambda i: str(result.counts.columns[i]))
-    groups, counts, table = groups[order], result.counts.iloc[:, order], result.table
+    counts, table = result.counts.iloc[:, order], result.table
     if rows is not None:
         counts, table = counts.iloc[rows], table.iloc[rows]
     data = counts.to_numpy(dtype=float).T
@@ -72,10 +72,10 @@ def group_usage(
         codes[used],
         result.size_factors.to_numpy(dtype=float)[order],
         table.dispersion.to_numpy(dtype=float)[used],
-        groups,
+        groups[order],
         max_rows,
     )
-    return usage, used, levels
+    return usage, used, levels, groups
 
 
 def estimate_fold_changes(
@@ -114,7 +114,7 @@ def estimate_fold_changes(
     variance-stabilized scale. ``log2fold_A_B`` compares group A with B. It is infinite if
     the exon has no reads in one of the two, and missing for exons that were not tested.
     """
-    usage, used, levels = group_usage(result, by, reference, max_rows)
+    usage, used, levels, _ = group_usage(result, by, reference, max_rows)
     with np.errstate(over="ignore"):
         shown = stabilize(np.exp(usage.log_usage), result.diagnostics.get("dispersion_trend"))
     folds = usage.log2_fold(0)

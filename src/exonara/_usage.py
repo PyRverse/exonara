@@ -63,7 +63,14 @@ class Usage:
     def log2_fold(self, reference: int) -> FloatArray:
         """Log2 fold changes against one group. Two empty groups cannot be compared."""
         with np.errstate(invalid="ignore"):
-            return (self.log_usage - self.log_usage[reference]) / np.log(2)
+            fold = (self.log_usage - self.log_usage[reference]) / np.log(2)
+        # An exon with reads in only one of the groups has a clear direction, even where the
+        # level of the gene is unknown because all its exons are like that.
+        empty = np.isneginf(self.log_usage)
+        found = np.isfinite(self.log_expression)
+        fold[empty & found[reference]] = -np.inf
+        fold[found & empty[reference]] = np.inf
+        return fold
 
 
 def _gene_level(
@@ -130,10 +137,10 @@ def exon_usage(
         used, inside = np.unique(codes[small], return_inverse=True)
         gene = _gene_level(log_means[:, small], alpha[small], inside, len(used))
         level[:, small] = gene[:, inside]
-    level[np.isneginf(level)] = np.nan
     known = np.isfinite(level)
     centre = np.where(known, level, 0.0).sum(axis=0) / np.maximum(known.sum(axis=0), 1)
-    usage = log_means - level + centre
+    with np.errstate(invalid="ignore"):
+        usage = log_means - level + centre
     # An exon without reads has no usage, whatever the level, if its gene has reads.
     for group in range(n_groups):
         rows = groups == group
@@ -151,9 +158,12 @@ def stabilize(values: FloatArray, trend: object) -> FloatArray:
     if not isinstance(trend, dict):
         return np.log10(values + 1)
     a, b = trend["asymptotic"], trend["extra_poisson"]
-    start = 2 * np.sqrt(a * (b + 1))
-    return (
-        2
-        / np.sqrt(a)
-        * np.log((2 * a * np.sqrt(values) + 2 * np.sqrt(a * (b + 1 + a * values))) / start)
-    )
+    return 2 / np.sqrt(a) * np.arcsinh(np.sqrt(a * values / (b + 1)))
+
+
+def unstabilize(values: FloatArray, trend: object) -> FloatArray:
+    """The inverse of :func:`stabilize`."""
+    if not isinstance(trend, dict):
+        return 10**values - 1
+    a, b = trend["asymptotic"], trend["extra_poisson"]
+    return np.sinh(np.sqrt(a) * values / 2) ** 2 * (b + 1) / a

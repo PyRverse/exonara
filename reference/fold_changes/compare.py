@@ -1,0 +1,204 @@
+"""Compare exon fold changes with DEXSeq, as docs/output-protocol.md says.
+
+Usage: python reference/fold_changes/compare.py R_DIR NEW_OUTPUT_DIR DATA_DIR [DATA_DIR ...]
+
+R_DIR holds the results of fit.R. The counts of each data set are taken from the first
+DATA_DIR that has them. Writes report.json and report.md and exits 1 if a limit fails.
+"""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from exonara import estimate_fold_changes, test_deu
+
+
+def load(folders, reference, label):
+    """Counts, sample table, R's table and R's settings of one run."""
+    text = {"gene": str, "feature": str}
+    meta = json.loads((reference / f"{label}.json").read_text())
+    folder = next(f for f in folders if (f / f"{meta['name']}-counts.csv").exists())
+    counts = pd.read_csv(folder / f"{meta['name']}-counts.csv", dtype=text)
+    genes = counts.pop("gene")
+    index = genes + ":" + counts.pop("feature")
+    samples = pd.read_csv(folder / f"{meta['name']}-samples.csv", index_col="sample")
+    table = pd.read_csv(reference / f"{label}.csv", dtype=text)
+    if not index.equals(table.gene + ":" + table.feature):
+        raise ValueError("Bins differ between the counts and the R results")
+    return counts.set_axis(index), genes.set_axis(index), samples, table.set_axis(index), meta
+
+
+def from_r_dispersions(counts, genes, samples, table, meta):
+    """Fold changes from R's final dispersions and trend."""
+    dispersions = table.dispersion.fillna(1).clip(1e-8)
+    covariates = samples.drop(columns="condition")
+    result = test_deu(
+        counts,
+        genes,
+        samples.condition,
+        covariates=covariates if covariates.shape[1] else None,
+        dispersions=dispersions,
+    )
+    if meta["fit_type"] == "parametric":
+        a, b = meta["trend"]["asymptDisp"], meta["trend"]["extraPois"]
+        result.diagnostics["dispersion_trend"] = {"asymptotic": a, "extra_poisson": b}
+    return estimate_fold_changes(
+        result, samples[meta["by"]], reference=meta["reference"] or None, max_rows=meta["rows"]
+    )
+
+
+def empty_bins(counts, genes, groups):
+    """Tested bins, bins without reads in each group, and genes that have such a bin."""
+    others = counts.groupby(genes).transform("sum") - counts
+    tested = (counts.sum(axis=1) > 0) & (others.sum(axis=1) > 0)
+    empty = counts.T.groupby(groups.reindex(counts.columns)).sum().T == 0
+    affected = (tested & empty.any(axis=1)).groupby(genes).transform("any")
+    return tested, empty, affected
+
+
+def judge(difference, limit):
+    if isinstance(limit, pd.Series):
+        limit = limit.reindex(difference.index)
+    outside = difference > limit
+    return {
+        "bins": int(difference.notna().sum()),
+        "outside": int(outside.sum()),
+        "largest": float(difference.max()) if difference.notna().any() else None,
+        "passed": bool(not outside.any()) if difference.notna().any() else None,
+    }
+
+
+def same_inputs(counts, genes, samples, table, meta):
+    groups = samples[meta["by"]]
+    ours = from_r_dispersions(counts, genes, samples, table, meta)
+    tested, empty, affected = empty_bins(counts, genes, groups)
+    checks, notes = {}, {}
+    failed = []
+    for name in ours.columns:
+        shipped, converged, limit = (table[f"{p}{name}"] for p in ("", "converged_", "limit_"))
+        size = 1e-6 if name.startswith("log2fold_") else 1e-6 + 1e-6 * converged.abs()
+        usual, beside = tested & ~affected, tested & affected & ~empty.any(axis=1)
+        moved = (ours[name] - converged).abs()
+        checks[f"{name}, converged"] = judge(moved[usual], size)
+        size = 1e-6 if name.startswith("log2fold_") else 1e-6 + 1e-6 * limit.abs()
+        checks[f"{name}, limit"] = judge((ours[name] - limit).abs()[beside], size)
+        notes[f"{name}, beside empty bins without a value in R"] = int(limit[beside].isna().sum())
+        missing = ours[name].isna() != shipped.isna()
+        wrong = missing & usual
+        checks[f"{name}, missing"] = {"outside": int(wrong.sum()), "passed": bool(not wrong.any())}
+        if missing[~usual].any():
+            notes[f"{name}, missing differs beside empty bins"] = int(missing[~usual].sum())
+        failed += list(table.index[usual & shipped.isna()])
+        if not name.startswith("log2fold_"):
+            continue
+        distance = (ours[name] - shipped).abs()[usual]
+        own = (shipped - converged).abs()[usual]
+        checks[f"{name}, shipped"] = judge(distance, 1e-6 + own)
+        far = int((distance > 1e-3).sum())
+        checks[f"{name}, shipped in general"] = {
+            "beyond 0.001": far,
+            "largest": float(distance.max()),
+            "passed": bool(far <= 0.01 * len(distance) and distance.max() <= 0.05),
+        }
+        tail = name.removeprefix("log2fold_")
+        one, two = next((a, b) for a in empty.columns for b in empty.columns if tail == f"{a}_{b}")
+        single = tested & (empty[one] != empty[two])
+        totals = counts.groupby(genes).transform("sum").T.groupby(groups).sum().T
+        silent = (totals[one] == 0) | (totals[two] == 0)
+        good = np.isinf(ours[name][single]) & (np.sign(ours[name]) == np.sign(shipped))[single]
+        checks[f"{name}, no reads in one group"] = {
+            "bins": int(single.sum()),
+            "outside": int((~good).sum()),
+            "outside in genes without any read in that group": int((~good & silent[single]).sum()),
+            "passed": bool(good.all()) if single.any() else None,
+        }
+    notes["fits that failed in R"] = meta["failed_fits"]
+    notes["bins missing in R outside genes with empty bins"] = sorted(set(failed))
+    return checks, notes
+
+
+def whole_run(counts, genes, samples, table, meta):
+    covariates = samples.drop(columns="condition")
+    result = test_deu(
+        counts,
+        genes,
+        samples.condition,
+        covariates=covariates if covariates.shape[1] else None,
+    )
+    ours = estimate_fold_changes(result, max_rows=meta["rows"])
+    tested, _, affected = empty_bins(counts, genes, samples.condition)
+    usual = tested & ~affected
+    name = next(n for n in ours.columns if n.startswith("log2fold_"))
+    actual, expected = ours[name][usual], table[name][usual]
+    far = int(((actual - expected).abs() > 1e-3).sum())
+    signs = int(((expected.abs() > 0.01) & (np.sign(actual) != np.sign(expected))).sum())
+    odds = result.table.log2_usage_odds_ratio[usual]
+    checks = {
+        "whole run": {
+            "bins": int(usual.sum()),
+            "beyond 0.001": far,
+            "largest": float((actual - expected).abs().max()),
+            "other sign": signs,
+            "passed": bool(far <= 0.01 * usual.sum() and signs == 0),
+        }
+    }
+    notes = {
+        "odds ratio with the other sign than DEXSeq's fold change": int(
+            (np.sign(odds) != np.sign(expected)).sum()
+        ),
+        "of these, called at 0.1": int(
+            ((np.sign(odds) != np.sign(expected)) & (result.table.padj[usual] < 0.1)).sum()
+        ),
+    }
+    return checks, notes
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("reference", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("data", type=Path, nargs="+")
+    args = parser.parse_args()
+    args.output.mkdir(parents=True)
+    report, lines = {}, ["# Exon fold changes compared with DEXSeq", ""]
+    lines += ["Made by compare.py. The limits are in docs/output-protocol.md.", ""]
+    for path in sorted(args.reference.glob("*.json")):
+        run = load(args.data, args.reference, path.stem)
+        checks, notes = same_inputs(*run)
+        if run[-1]["by"] == "condition" and path.stem in (
+            "two-group-condition",
+            "blocked-condition",
+            "pasilla-condition",
+        ):
+            more, further = whole_run(*run)
+            checks |= more
+            notes |= further
+        report[path.stem] = {"checks": checks, "notes": notes, "R": run[-1]}
+        lines += [f"## {path.stem}", "", "| Check | Result | Measured |", "| --- | --- | --- |"]
+        for name, check in checks.items():
+            verdict = {True: "pass", False: "**fail**", None: "not judged"}[check["passed"]]
+            measured = ", ".join(
+                f"{k} {v:.3g}" if isinstance(v, float) else f"{k} {v}"
+                for k, v in check.items()
+                if k != "passed" and v is not None
+            )
+            lines.append(f"| {name} | {verdict} | {measured} |")
+        lines += ["", *(f"- {name}: {value}" for name, value in notes.items() if value), ""]
+    (args.output / "report.json").write_text(json.dumps(report, indent=1) + "\n")
+    (args.output / "report.md").write_text("\n".join(lines))
+    failures = [
+        f"{run}: {name}"
+        for run, part in report.items()
+        for name, check in part["checks"].items()
+        if check["passed"] is False
+    ]
+    print("\n".join(failures) or "All judged limits pass")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
