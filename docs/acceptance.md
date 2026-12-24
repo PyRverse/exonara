@@ -11,18 +11,22 @@ false positives of the original. See the
 
 | | Bioconductor 3.23 | Bioconductor 3.24, released 2026-11-26 |
 | --- | --- | --- |
-| Use | Every comparison archived so far | Target for new engines |
-| R | 4.6.1 | Recorded with each run |
+| Use | **Reference version** of Exonara | Second check |
+| R | 4.6.1 | 4.6.1 |
 | DEXSeq | 1.58.0 (847ca9b) | 1.60.0 |
 | DESeq2 | 1.52.0 (16aeab6) | 1.54.2 |
-| pasilla data | 1.40.0 | 1.42.0 |
+| pasilla data | 1.40.0 | 1.42.0, the same counts |
 
-New engines should be compared with 3.24 first. The 3.23 results stay in the
-repository as a second check. **No comparison with 3.24 has been run yet**, because
-no R library with these versions was available. The current core was therefore compared
-with 3.23. Reading the sources, only the HTSeq reader changed between these two DEXSeq
-releases, and on the path used here DESeq2 changed the starting value of a
-fallback optimizer. That is a reading of the code, not a measured result.
+**Both versions give the same results** on the full Pasilla table, the eight synthetic sets
+and the HNRNPC data below, down to the last byte of the files. Exonara makes the same calls as
+both. The parathyroid data were not run with 1.60.0. Two things
+differ ([report](../reference/bioc-3.24/report-2026-12-23.md)):
+
+- DEXSeq 1.58.0 cannot read the files that `dexseq_count.py` writes with HTSeq 2, because of
+  the quotes in the names. DEXSeq 1.60.0 and `read_htseq` can.
+- DESeq2 1.54.2 starts its second optimizer elsewhere. This matters only for bins whose usual
+  fit does not converge. On test data made for that case 16 of 63 bins fail the limit, against 12
+  with 1.52.0, and none crosses a p-value of 0.05.
 
 ## Three separate judgements
 
@@ -63,16 +67,15 @@ For the third judgement:
 
 ## Differences on purpose
 
-A difference from DEXSeq is accepted only if it is on this list, which describes the
-development version. The list for 0.1.0rc2 is in the
+A difference from DEXSeq is accepted only if it is on this list, which describes 0.2.0rc1. The list for 0.1.0rc2 is in the
 [history of this file](https://github.com/PyRverse/exonara/blob/dc52976/docs/acceptance.md#differences-on-purpose).
 
 | Name | Exonara | DEXSeq 1.58.0 |
 | --- | --- | --- |
-| `trend-fallback` | If the parametric trend cannot be fitted, the mean trend, with a warning | Local regression |
+| `trend-fallback` | If the parametric trend cannot be fitted, the mean trend, with a warning | Local regression. In 1 of 40 random splits of real data this changed calls: 2 at 0.05 instead of 5 ([details](../reference/null-real/report-2026-12-23.md#dexseq-on-the-same-splits)) |
 | `one-sample-group` | Refused; each group needs two samples | Accepted |
 | `odds-ratio` | An extra column, the log2 odds of this exon against the others | Not given |
-| `converged-fold` | Exon fold changes from fits run to their optimum | Fits stop early (`tol = 0.01`), up to 0.02 log2 units away in our data |
+| `converged-fold` | Exon fold changes from fits run to their optimum | Fits stop early (`tol = 0.01`), up to 0.035 log2 units away in our data |
 | `infinite-fold` | An exon without reads in one group has an infinite fold change and no weight in the level of its gene | A number that depends on where the fit stopped, 1.2 to 23 in size on Pasilla and mostly above 7. It shifts the other exons of the gene |
 | `lone-exon` | No fold change or usage for an exon that is the only one of its gene with reads in every group. It could only be compared with itself, which always gives 0. Genes under the large-gene model are not affected | A number that depends on where the fits stopped. It goes to 0 with converged fits |
 | `silent-gene` | No fold change against a group in which the whole gene has no reads | A number without meaning |
@@ -103,12 +106,15 @@ These entries of 0.1.0rc2 are closed: `mean-trend`, `small-design-prior`, `zero-
 
 ### Current core
 
-All ten data sets pass the [protocol of the current core](core-protocol.md), and the
+All ten data sets of the [protocol of the current core](core-protocol.md) pass it, as do the four
+[later real ones](#later-real-data). The
 Pasilla comparison below now passes its own limits. **One limit of the protocol fails**: the
 one for bins that need the second optimizer. None of the ten data sets has such a bin, so
 they could not test it. On the [test data made for this
 case](../reference/core/fallback.R), 12 of 63 bins are outside. None of the 12 is settled in
-both tools; all 48 bins that are settled in both pass.
+both tools; all 48 bins that are settled in both pass. Against DESeq2 1.54.2, which starts this
+optimizer elsewhere, 16 are outside, and 2 of the 46 settled ones
+([details](../reference/bioc-3.24/report-2026-12-23.md)).
 
 These differences remain:
 
@@ -120,6 +126,8 @@ These differences remain:
 | `numeric` set, which R got without scaling | Largest change of a final dispersion 0.04847% | 0.04842% |
 | Nine failing simulated seeds of 72 bins | 69 to 71 outside, by at most 0.059 | 69 to 71 outside in the worst ordering, by at most 0.059 |
 | 63 bins with the second optimizer | 12 statistics outside, by up to 3.9 | Not run |
+| HNRNPC, three tables of chromosome 14 | 0 to 2 raw dispersions outside, by at most 0.09%. Inside the limit, ratios up to 3.8 between values below 1e-7, which are practically zero | `hnrnpc` only: at most 4 outside. **No ratio above 1.005 in any ordering, against 2.2 here** |
+| Parathyroid, 418,621 bins | 21 raw dispersions outside: 19 by at most 5%, and 2 about 530-fold and 1,200-fold, because Exonara ends at the lower bound of 1e-8 and DEXSeq near 1e-5. 18 final ones, by at most 0.16% | Not run at this size |
 
 The [known limitations](support-matrix.md#current-code) explain them. No call at FDR 0.1
 or 0.05 changed.
@@ -177,6 +185,20 @@ with a bin that has no reads in one group:
 | 11,005 others | A number | Up to 1.3 away; 678 differ by more than 0.1, and 180 have another sign |
 
 In the last row Exonara agrees with DEXSeq's converged code when the empty bins are left out.
+
+### Later real data
+
+The [protocol](real-data-protocol.md) covers HNRNPC knockdown (human, chromosome 14, from BAM files) and
+parathyroid cultures (human, whole genome, patient as covariate). **The test passes every limit
+and every call agrees** ([report](../reference/real/report-2026-12-23.md)). For fold changes the limits
+that failed on Pasilla fail again for the same reasons: DEXSeq's early stop (2.3% of the parathyroid bins
+instead of 1%, at most 0.035), `silent-gene` and `lone-exon`. Two failures are new:
+
+- **Within 1e-6 of DEXSeq's converged fits.** 1 bin of HNRNPC with its files as samples and 5 of
+  parathyroid miss this, by at most 2.0e-6. They have 2 or 3 reads in all. The exact solution can
+  be [computed](../reference/real/exact.py) for them. Exonara has it, and R's fit stops slightly before it.
+- **The same bins are missing.** DEXSeq's own fit fails for the 5 bins of one parathyroid gene, PTH,
+  with up to 289,009 reads in a bin. Exonara gives numbers there.
 
 ### 0.1.0rc2
 

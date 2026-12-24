@@ -1,0 +1,35 @@
+{
+ "file": "gencode.v50.annotation.gtf.gz",
+ "sha256": "83fba3e9b03f0b8c958f3595c6c350adc55f468abf8b0e47b6d5284cfe13a453",
+ "pandas": "3.1.2",
+ "runs": [
+  {
+   "genes_joined": true,
+   "bins": 1172852,
+   "bins_dexseq": 1172852,
+   "genes": 71183,
+   "genes_with_several_names": 5084,
+   "only_exonara": [],
+   "only_dexseq": [],
+   "differing": 0,
+   "same_order_of_lines": true,
+   "same_order_of_gene_names": false,
+   "cpu_seconds": 174.4,
+   "passed": true
+  },
+  {
+   "genes_joined": false,
+   "bins": 1129164,
+   "bins_dexseq": 1129164,
+   "genes": 75866,
+   "genes_with_several_names": 0,
+   "only_exonara": [],
+   "only_dexseq": [],
+   "differing": 0,
+   "same_order_of_lines": true,
+   "same_order_of_gene_names": true,
+   "cpu_seconds": 166.7,
+   "passed": true
+  }
+ ]
+}

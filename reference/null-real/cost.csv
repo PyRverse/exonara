@@ -1,0 +1,15 @@
+data,setting,calls_05,genes_05
+pasilla,default,198,130
+pasilla,padj below 0.01,130,82
+pasilla,padj below 0.001,96,62
+pasilla,padj below 0.05 and twofold,143,110
+pasilla,gene step first,151,130
+pasilla,count filter,159,100
+pasilla,"mean trend, no filter",158,100
+hnrnpc,default,686,168
+hnrnpc,padj below 0.01,328,115
+hnrnpc,padj below 0.001,144,70
+hnrnpc,padj below 0.05 and twofold,335,149
+hnrnpc,gene step first,368,168
+hnrnpc,count filter,702,173
+hnrnpc,"mean trend, no filter",450,129

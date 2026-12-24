@@ -85,6 +85,20 @@ Brooks et al.). The counts are downloaded and checked by hash at run time and
 are not redistributed. Only the summary reports are committed; they keep the
 attribution in docs/pasilla-protocol.md.
 
+The later comparisons use more public data. None of it is redistributed; only scripts and
+summary reports are committed:
+
+- RNAseqData.HNRNPC.bam.chr14 0.52.0 (LGPL), reads of chromosome 14 from E-MTAB-1147, Zarnack
+  et al. (2013);
+- parathyroidSE 1.46.0 (LGPL), exon counts from GSE37211, Haglund et al. (2012);
+- recount2, exon coverage of SRP035988 (GSE54456), Li et al. (2014), prepared by
+  Collado-Torres et al. (2017);
+- gene annotations of Ensembl 116 and GENCODE 19 and 50.
+
+HTSeq 2.1.2 and featureCounts 2.1.1 (Subread) counted reads for them. DEXSeq 1.60.0 and
+DESeq2 1.54.2 ran as a second check. Their R code was compared with the reference versions, and
+nothing was adapted from them.
+
 The 0.1.0rc1 sign-off was prepared and merged by the maintainer under a
 repository rule that requires zero approving reviews. No independent
 statistical review or approval, and no upstream endorsement, is claimed.

@@ -1,0 +1,35 @@
+{
+ "file": "Homo_sapiens.GRCh38.116.gtf.gz",
+ "sha256": "ed992f0eac7197d9627bda618f8f831ba355c95bd5d0796af785387d462828b6",
+ "pandas": "3.1.2",
+ "runs": [
+  {
+   "genes_joined": true,
+   "bins": 1176187,
+   "bins_dexseq": 1176187,
+   "genes": 71385,
+   "genes_with_several_names": 5089,
+   "only_exonara": [],
+   "only_dexseq": [],
+   "differing": 0,
+   "same_order_of_lines": true,
+   "same_order_of_gene_names": false,
+   "cpu_seconds": 294.9,
+   "passed": true
+  },
+  {
+   "genes_joined": false,
+   "bins": 1132487,
+   "bins_dexseq": 1132487,
+   "genes": 76072,
+   "genes_with_several_names": 0,
+   "only_exonara": [],
+   "only_dexseq": [],
+   "differing": 0,
+   "same_order_of_lines": true,
+   "same_order_of_gene_names": true,
+   "cpu_seconds": 284.4,
+   "passed": true
+  }
+ ]
+}

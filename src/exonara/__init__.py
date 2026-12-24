@@ -6,7 +6,7 @@ from exonara.model import DEUResult, estimate_size_factors, test_deu
 from exonara.plots import plot_deu
 from exonara.readers import ExonCounts, read_featurecounts, read_htseq
 
-__version__ = "0.2.0.dev0"
+__version__ = "0.2.0rc1"
 __all__ = [
     "DEUResult",
     "ExonCounts",

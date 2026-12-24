@@ -56,18 +56,35 @@ python reference/fold_changes/compare.py reference/fold_changes/fixtures NEW_DIR
 | [Hand-made GTF](../reference/annotation/hand.gtf) | joined / apart | 22 / 18 | 0 / 0 |
 | Fly, rebuilt from the flattened file in pasilla | joined / apart | 70,463 / 70,463 | 0 / 0 |
 | Human CHM13, 520,897 exon lines | joined / apart | 242,061 / 234,010 | 0 / 0 |
+| Ensembl 116, human, as published | joined / apart | 1,176,187 / 1,132,487 | 0 / 0 |
+| GENCODE 50, human, as published | joined / apart | 1,172,852 / 1,129,164 | 0 / 0 |
 
 The order of the lines was the same too. The order of names within joined genes and
 transcript lists differs, because DEXSeq's script changes it from run to run. The fly file
 already has joined genes, so it does not test the joining. The human annotation is a GFF3
 file with GENCODE transcripts mapped to CHM13; its exon lines were rewritten as GTF for both
-tools. A gene on two chromosomes or strands stops both tools. No unmodified Ensembl or
-GENCODE file has been compared yet. The fly and human files are not in this repository.
+tools. A gene on two chromosomes or strands stops both tools.
+The fly and human files are not in this repository.
 
 **Readers.** All 70,463 bins of the seven Pasilla count files, with their genes, positions and
 transcripts, are identical to `DEXSeqDataSetFromHTSeq`
-([script](../reference/readers/compare.py)). `read_featurecounts` was tested on made-up files
-in the format of featureCounts 2.0.6 only.
+([script](../reference/readers/compare.py)). So are 8 files counted with HTSeq 2.1.2 and 23 files
+of parathyroid cultures. `read_featurecounts` gives the counts of a run of featureCounts 2.1.1 on
+eight BAM files ([script](../reference/real/featurecounts.py)).
+
+## More real data, Bioconductor 3.24 and false calls
+
+[The protocol](real-data-protocol.md) sets the data and limits. The results on 2026-12-23:
+
+- [Two more real data sets](../reference/real/report-2026-12-23.md), from count files to fold changes.
+  Every call agrees with DEXSeq; some limits for fold changes fail.
+- [Bioconductor 3.24](../reference/bioc-3.24/report-2026-12-23.md). DEXSeq 1.60.0 gives the results of
+  1.58.0 on Pasilla, the synthetic sets and HNRNPC, except for bins that need the second optimizer.
+  Parathyroid was not run with it.
+- [False calls in real data](../reference/null-real/report-2026-12-23.md), with 200 random splits of normal
+  skin samples and what common remedies change.
+
+Each report says how to repeat it. The data are not in this repository.
 
 ## Older code
 

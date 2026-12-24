@@ -17,6 +17,21 @@ import pandas as pd
 from exonara import estimate_fold_changes, test_deu
 from exonara.fold_changes import group_usage
 
+# Runs that are also repeated from counts alone.
+FROM_COUNTS = {
+    f"{name}-condition"
+    for name in (
+        "two-group",
+        "blocked",
+        "pasilla",
+        "hnrnpc",
+        "hnrnpc-runs",
+        "hnrnpc-featurecounts",
+        "parathyroid-DPN",
+        "parathyroid-OHT",
+    )
+}
+
 
 def load(folders, reference, label):
     """Counts, sample table, R's table and R's settings of one run."""
@@ -231,11 +246,7 @@ def main():
     for path in sorted(args.reference.glob("*.json")):
         run = load(args.data, args.reference, path.stem)
         checks, notes = same_inputs(*run)
-        if run[-1]["by"] == "condition" and path.stem in (
-            "two-group-condition",
-            "blocked-condition",
-            "pasilla-condition",
-        ):
+        if path.stem in FROM_COUNTS:
             more, further = whole_run(*run)
             checks |= more
             notes |= further
