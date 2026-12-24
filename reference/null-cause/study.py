@@ -75,4 +75,4 @@ def wilson(found, total, z=1.959964):
     share = found / total
     middle = (share + z * z / (2 * total)) / (1 + z * z / total)
     half = z * np.sqrt(share * (1 - share) / total + z * z / (4 * total**2)) / (1 + z * z / total)
-    return middle - half, middle + half
+    return max(middle - half, 0.0), min(middle + half, 1.0)

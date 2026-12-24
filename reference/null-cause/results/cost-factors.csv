@@ -1,0 +1,7 @@
+data,setting,trend,warnings,tested,p_below_05,p_below_1e3,p_below_1e4,p_below_1e5,calls_05,calls_10,genes_05,shared
+pasilla,default,parametric,0,52319,1709,267,164,108,198,233,130,198
+pasilla,"estimated factors, k=1",parametric,0,52319,3113,452,280,185,381,469,235,198
+pasilla,"estimated factors, k=2",parametric,0,52319,4347,711,403,257,664,947,386,196
+hnrnpc,default,parametric,0,13107,2173,478,242,139,686,1023,168,686
+hnrnpc,"estimated factors, k=1",parametric,0,13107,2649,986,643,476,1475,1880,228,682
+hnrnpc,"estimated factors, k=2",parametric,0,13107,2734,1037,704,541,1568,2009,226,670

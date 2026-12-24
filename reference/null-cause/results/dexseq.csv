@@ -1,0 +1,11 @@
+data,size,setting,splits,errors,dexseq_with_call,exonara_with_call,same_calls
+skin,3,DEXSeq,10,0,9,9,10
+skin,3,"DEXSeq, oracle dispersion",10,0,5,5,10
+skin,3,"DEXSeq, trend as floor",10,0,4,4,8
+skin,5,DEXSeq,10,0,3,3,10
+skin,5,"DEXSeq, oracle dispersion",10,0,4,4,10
+skin,5,"DEXSeq, trend as floor",10,0,2,2,10
+rcounts,3,DEXSeq,10,2,3,3,8
+rcounts,5,DEXSeq,10,10,0,0,0
+ccounts,3,DEXSeq,10,1,1,1,9
+ccounts,5,DEXSeq,10,10,0,0,0
