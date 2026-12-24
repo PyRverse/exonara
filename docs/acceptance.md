@@ -19,7 +19,8 @@ false positives of the original. See the
 
 **Both versions give the same results** on the full Pasilla table, the eight synthetic sets
 and the HNRNPC data below, down to the last byte of the files. Exonara makes the same calls as
-both. Two things differ ([report](../reference/bioc-3.24/report-2026-12-23.md)):
+both. The parathyroid data were not run with 1.60.0. Two things
+differ ([report](../reference/bioc-3.24/report-2026-12-23.md)):
 
 - DEXSeq 1.58.0 cannot read the files that `dexseq_count.py` writes with HTSeq 2, because of
   the quotes in the names. DEXSeq 1.60.0 and `read_htseq` can.
@@ -74,7 +75,7 @@ A difference from DEXSeq is accepted only if it is on this list, which describes
 | `trend-fallback` | If the parametric trend cannot be fitted, the mean trend, with a warning | Local regression. In 1 of 40 random splits of real data this changed calls: 2 at 0.05 instead of 5 ([details](../reference/null-real/report-2026-12-23.md#dexseq-on-the-same-splits)) |
 | `one-sample-group` | Refused; each group needs two samples | Accepted |
 | `odds-ratio` | An extra column, the log2 odds of this exon against the others | Not given |
-| `converged-fold` | Exon fold changes from fits run to their optimum | Fits stop early (`tol = 0.01`), up to 0.02 log2 units away in our data |
+| `converged-fold` | Exon fold changes from fits run to their optimum | Fits stop early (`tol = 0.01`), up to 0.035 log2 units away in our data |
 | `infinite-fold` | An exon without reads in one group has an infinite fold change and no weight in the level of its gene | A number that depends on where the fit stopped, 1.2 to 23 in size on Pasilla and mostly above 7. It shifts the other exons of the gene |
 | `lone-exon` | No fold change or usage for an exon that is the only one of its gene with reads in every group. It could only be compared with itself, which always gives 0. Genes under the large-gene model are not affected | A number that depends on where the fits stopped. It goes to 0 with converged fits |
 | `silent-gene` | No fold change against a group in which the whole gene has no reads | A number without meaning |
@@ -125,8 +126,8 @@ These differences remain:
 | `numeric` set, which R got without scaling | Largest change of a final dispersion 0.04847% | 0.04842% |
 | Nine failing simulated seeds of 72 bins | 69 to 71 outside, by at most 0.059 | 69 to 71 outside in the worst ordering, by at most 0.059 |
 | 63 bins with the second optimizer | 12 statistics outside, by up to 3.9 | Not run |
-| HNRNPC, three tables of chromosome 14 | 0 to 2 raw dispersions outside | At most 4, on one of the tables |
-| Parathyroid, 418,621 bins | 21 raw and 18 final dispersions outside; a final one by at most 0.16% | Not run at this size |
+| HNRNPC, three tables of chromosome 14 | 0 to 2 raw dispersions outside, by at most 0.09%. Inside the limit, ratios up to 3.8 between values below 1e-7, which are practically zero | `hnrnpc` only: at most 4 outside. **No ratio above 1.005 in any ordering, against 2.2 here** |
+| Parathyroid, 418,621 bins | 21 raw dispersions outside: 19 by at most 5%, and 2 about 530-fold and 1,200-fold, because Exonara ends at the lower bound of 1e-8 and DEXSeq near 1e-5. 18 final ones, by at most 0.16% | Not run at this size |
 
 The [known limitations](support-matrix.md#current-code) explain them. No call at FDR 0.1
 or 0.05 changed.
@@ -195,7 +196,7 @@ instead of 1%, at most 0.035), `silent-gene` and `lone-exon`. Two failures are n
 
 - **Within 1e-6 of DEXSeq's converged fits.** 1 bin of HNRNPC with its files as samples and 5 of
   parathyroid miss this, by at most 2.0e-6. They have 2 or 3 reads in all. The exact solution can
-  be computed for them. Exonara has it, and R's fit stops slightly before it.
+  be [computed](../reference/real/exact.py) for them. Exonara has it, and R's fit stops slightly before it.
 - **The same bins are missing.** DEXSeq's own fit fails for the 5 bins of one parathyroid gene, PTH,
   with up to 289,009 reads in a bin. Exonara gives numbers there.
 

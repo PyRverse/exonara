@@ -66,7 +66,10 @@ strongest change in the data. Read it with these limits in mind:
   missing, even with a very small p-value. It is also missing if the whole gene has no
   reads in one of the two groups.
 - **The p-value is approximate.** The χ² distribution assumes expected counts that are
-  not near zero. It is the same approximation DEXSeq makes.
+  not near zero. DEXSeq makes the same approximation.
+- **Holding low means at 0.5 can change the statistic a lot**, in DEXSeq too. In the gene HNRNPC
+  after its knockdown, one bin gets 3.1 where a [direct fit](../reference/real/exact.py) gives 0.06, and
+  another gets -0.55 and a p-value of 1 where it gives 0.85 and 0.36.
 - **With few reads it often happens by chance.** Zeros in all three samples of a group
   are common when the expected count is about one. Check that the other group has
   consistent reads in every sample.
