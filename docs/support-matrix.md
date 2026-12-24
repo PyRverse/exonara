@@ -1,6 +1,6 @@
 # Supported behavior
 
-This page describes 0.2.0rc1, which is not on PyPI yet. The published 0.1.0rc2 has only a part
+This page describes 0.2.0rc1. The older 0.1.0rc2 has only a part
 of it; the [changelog](../CHANGELOG.md) lists the differences.
 
 | Area | Support and limits |

@@ -2,7 +2,7 @@
 
 Native Python differential exon usage, from count files to the gene figure.
 
-**Research software · version 0.2.0rc1, not yet released · Python 3.11+ · no independent
+**Research software · version 0.2.0rc1, a release candidate · Python 3.11+ · no independent
 statistical review**
 
 Exonara finds exons that are used more or less in one group of RNA-seq samples than in
@@ -11,9 +11,8 @@ the same defaults: each exon is compared with the rest of its gene by a negative
 likelihood-ratio test. It also makes the counting bins from a gene annotation, reads count
 files, and gives DEXSeq's fold changes, gene q-values and gene figure. It needs no R.
 
-**Everything on this page needs 0.2.0rc1**, which is not on PyPI yet. PyPI has 0.1.0rc2, an older
-version with [its own page](https://pypi.org/project/exonara/0.1.0rc2/). It has only two
-conditions, leaves out exons without reads in one group, and has no fold changes, file readers
+**Everything on this page needs 0.2.0rc1.** The older version, 0.1.0rc2, has
+[its own page](https://pypi.org/project/exonara/0.1.0rc2/). It has only two conditions, leaves out exons without reads in one group, and has no fold changes, file readers
 or figures.
 
 ## Read this before using it on a small study
@@ -47,7 +46,7 @@ their fold change is infinite or missing, where DEXSeq gives an arbitrary number
 ## Install
 
 ```sh
-python -m pip install "exonara[plot] @ git+https://github.com/PyRverse/exonara"
+python -m pip install "exonara[plot]==0.2.0rc1"
 ```
 
 The `plot` extra adds matplotlib, which only the figures need.

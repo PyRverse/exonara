@@ -6,11 +6,11 @@ fold changes, gene q-values and figure. It uses the small **simulated** files in
 4 control and 4 treated samples, and a sample table. In genes 1 to 10 one exon is used less
 after treatment. No other gene changes its exon usage between the groups.
 
-This tutorial needs 0.2.0rc1, which is not on PyPI yet. Install Exonara with its plotting extra, get the repository and start Python in the
-tutorial folder:
+This tutorial needs 0.2.0rc1. Install Exonara with its plotting extra, get the repository and
+start Python in the tutorial folder:
 
 ```sh
-python -m pip install "exonara[plot] @ git+https://github.com/PyRverse/exonara"
+python -m pip install "exonara[plot]==0.2.0rc1"
 git clone https://github.com/PyRverse/exonara
 cd exonara/examples/tutorial
 ```
