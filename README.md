@@ -20,9 +20,15 @@ or figures.
 
 **With five samples per group or fewer, an adjusted p-value below 0.05 is not a reliable 5%
 false discovery rate.** We split normal human skin samples into two random groups, where every call
-is false. 83% of the splits with 3 against 3 samples had a false call, and 57% with 5 against 5,
-sometimes hundreds. In simulated data it was 30% and 23%, where at most 5% is expected.
-DEXSeq does the same. Treat calls from small studies as candidates to confirm. See
+is false and at most 5% of the splits should have one:
+
+| Tested | 3 against 3 samples | 5 against 5 samples |
+| --- | --- | --- |
+| 1,000 random genes, 100 splits each | 83% of the splits had a false call, up to 938 | 57%, up to 599 |
+| All 9,591 usable genes, 10 splits each | 10 of 10, up to 4,436 | 9 of 10, up to 2,383 |
+
+In simulated data it was 30% and 23%. DEXSeq does the same; it was not run on all genes.
+Treat calls from small studies as candidates to confirm. See
 [small studies](https://github.com/PyRverse/exonara/blob/main/docs/support-matrix.md#small-studies) for the numbers and for what
 helps.
 
@@ -106,7 +112,8 @@ Limits were written down before each comparison, and failed ones stay in the rep
   sets](https://github.com/PyRverse/exonara/blob/main/reference/real/report-2026-12-23.md), Exonara and DEXSeq 1.58.0 make the same
   exon and gene calls. The largest has 418,621 tested bins, where Exonara took 15 minutes and DEXSeq 115.
 - **DEXSeq 1.60.0** (Bioconductor 3.24) [gives the same
-  calls](https://github.com/PyRverse/exonara/blob/main/reference/bioc-3.24/report-2026-12-23.md).
+  calls](https://github.com/PyRverse/exonara/blob/main/reference/bioc-3.24/report-2026-12-23.md)
+  on Pasilla, the synthetic sets and one of the two others. It was not run on the largest set.
 - **Counting bins.** Identical to DEXSeq's script on the full human annotations of Ensembl 116 and
   GENCODE 50.
 - **Known failures.** Bins whose fit needs a second optimizer can get another statistic. Some

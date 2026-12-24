@@ -41,7 +41,7 @@ Compared with DEXSeq 1.58.0 and DESeq2 1.52.0 in R 4.6.1. Limits were written do
 | [Fold changes](acceptance.md#fold-changes) | Agree with DEXSeq's converged fits to 2e-6. Other limits fail, see below |
 | [Counting bins](validation.md#fold-changes-counting-bins-and-readers) | Identical on Ensembl 116, GENCODE 50 and four other files |
 | Readers | Identical on Pasilla, HNRNPC and parathyroid files and a run of featureCounts |
-| [DEXSeq 1.60.0 and DESeq2 1.54.2](../reference/bioc-3.24/report-2026-12-23.md) | The same calls. Only bins that need the second optimizer differ |
+| [DEXSeq 1.60.0 and DESeq2 1.54.2](../reference/bioc-3.24/report-2026-12-23.md) | The same calls on Pasilla, the synthetic sets and HNRNPC. Not run on parathyroid, the largest set. Bins that need the second optimizer can differ |
 
 ## Known failures
 
@@ -63,7 +63,8 @@ explains them.
 
 - **Small studies give too many false calls**, as in DEXSeq. At an adjusted p-value of 0.05,
   [83% of random splits of real skin samples](../reference/null-real/report-2026-12-23.md) had a false exon
-  call with 3 against 3 samples and 57% with 5 against 5. In [simulated
+  call with 3 against 3 samples and 57% with 5 against 5. That is with 1,000 random genes. With all 9,591
+  usable genes, 10 of 10 and 9 of 10 splits had false calls, up to 4,436 (Exonara only). In [simulated
   data](../reference/null/report-2026-12-23.md) it was 30% and 23%. No remedy we tried brings this to 5%.
 - Missing: read counting, the local dispersion trend, fold changes along a numeric variable,
   interactions, formulas, the MA plot, the dispersion plot and the HTML report.
@@ -74,6 +75,17 @@ explains them.
 CI must pass on the release commit: the test suite with the oldest and the newest supported
 versions, Ruff, and both archives in clean environments. The release workflow also tests
 Windows and macOS before anything is published.
+
+The README becomes the page on PyPI and cannot be changed there afterwards. No check looks at its
+text, so before the tag:
+
+- remove "not yet released" and "not on PyPI yet" from the README, this page, the changelog, the
+  [tutorial](tutorial.md), the [support matrix](support-matrix.md) and
+  [Coming from DEXSeq in R](coming-from-r.md), and update what they say about the version on PyPI;
+- replace the `git+https` install commands in the README and the tutorial by the one for PyPI;
+- add the date to the changelog.
+
+`git grep -nE "yet released|released yet|PyPI yet|PyPI has|git\+https" -- "*.md"` finds the places.
 
 ## Review
 
