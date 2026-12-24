@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0rc1 (not yet released)
+## 0.2.0rc1 (2026-12-23)
 
 See [the release page](docs/release-0.2.0rc1.md) for the evidence and the known failures.
 

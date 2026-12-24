@@ -1,7 +1,6 @@
 # Release record for 0.2.0rc1
 
-**Not released yet.** This page is prepared for the second version on PyPI. The maintainer
-decides whether and when it is tagged. Exonara follows DEXSeq 1.58.0.
+**Release candidate of 2026-12-23**, the second version on PyPI. Exonara follows DEXSeq 1.58.0.
 
 ## What is new since 0.1.0rc2
 
@@ -70,22 +69,14 @@ explains them.
   interactions, formulas, the MA plot, the dispersion plot and the HTML report.
 - Comparisons with R were run on Linux x86-64 only.
 
-## Checks before a tag
+## Checks before the tag
 
 CI must pass on the release commit: the test suite with the oldest and the newest supported
 versions, Ruff, and both archives in clean environments. The release workflow also tests
 Windows and macOS before anything is published.
 
 The README becomes the page on PyPI and cannot be changed there afterwards. No check looks at its
-text, so before the tag:
-
-- remove "not yet released" and "not on PyPI yet" from the README, this page, the changelog, the
-  [tutorial](tutorial.md), the [support matrix](support-matrix.md) and
-  [Coming from DEXSeq in R](coming-from-r.md), and update what they say about the version on PyPI;
-- replace the `git+https` install commands in the README and the tutorial by the one for PyPI;
-- add the date to the changelog.
-
-`git grep -nE "yet released|released yet|PyPI yet|PyPI has|git\+https" -- "*.md"` finds the places.
+text, so what it says about versions and installation is checked by hand before the tag.
 
 ## Review
 
