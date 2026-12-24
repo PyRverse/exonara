@@ -1,0 +1,29 @@
+size,measure,among tested,among calls
+3,share shorter than the read (79 bases),34.7%,16.8%
+3,share on chromosome X or Y,4.0%,3.8%
+3,share 76-sample raw dispersion above 4 times the trend,5.9%,11.4%
+3,share split raw dispersion above 4 times the split trend,6.4%,1.7%
+3,share lowest tenth of mean count in the split,10.0%,0.0%
+3,share highest tenth of mean count in the split,10.0%,37.9%
+3,"calls, all splits",,5526
+3,distinct genes called,,735
+3,genes holding half of the calls,,146
+3,distinct bins called,,3419
+3,bins called in 5 or more splits,,46
+3,splits holding half of the calls,,4
+3,most called genes,,ENSG00000142156.14 (68) ENSG00000151726.13 (49) ENSG00000173801.16 (46) ENSG00000198830.10 (43) ENSG00000168453.14 (38)
+5,share shorter than the read (79 bases),35.0%,18.4%
+5,share on chromosome X or Y,3.9%,3.7%
+5,share 76-sample raw dispersion above 4 times the trend,6.0%,14.3%
+5,share split raw dispersion above 4 times the split trend,6.5%,2.9%
+5,share lowest tenth of mean count in the split,10.0%,0.0%
+5,share highest tenth of mean count in the split,10.0%,33.1%
+5,"calls, all splits",,1957
+5,distinct genes called,,593
+5,genes holding half of the calls,,125
+5,distinct bins called,,1655
+5,bins called in 5 or more splits,,0
+5,splits holding half of the calls,,3
+5,most called genes,,ENSG00000178209.14 (47) ENSG00000047849.21 (21) ENSG00000142156.14 (18) ENSG00000168453.14 (15) ENSG00000181222.15 (15)
+3,calls driven by one sample (first 20 splits),,803 of 1041
+5,calls driven by one sample (first 20 splits),,238 of 327

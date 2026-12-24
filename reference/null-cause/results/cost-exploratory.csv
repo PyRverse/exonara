@@ -1,0 +1,7 @@
+data,setting,trend,warnings,tested,p_below_05,p_below_1e3,p_below_1e4,p_below_1e5,calls_05,calls_10,genes_05,shared
+pasilla,default,parametric,0,52319,1709,267,164,108,198,233,130,198
+pasilla,trend as floor,supplied,0,52319,971,140,91,63,91,109,55,91
+pasilla,prior variance 0.25,parametric,0,52319,1284,183,108,80,114,142,74,107
+hnrnpc,default,parametric,0,13107,2173,478,242,139,686,1023,168,686
+hnrnpc,trend as floor,supplied,0,13107,1507,249,129,77,292,429,99,292
+hnrnpc,prior variance 0.25,parametric,0,13107,1844,390,199,115,534,796,151,383

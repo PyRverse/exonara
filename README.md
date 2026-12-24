@@ -26,7 +26,10 @@ is false and at most 5% of the splits should have one:
 | 1,000 random genes, 100 splits each | 83% of the splits had a false call, up to 938 | 57%, up to 599 |
 | All 9,591 usable genes, 10 splits each | 10 of 10, up to 4,436 | 9 of 10, up to 2,383 |
 
-In simulated data it was 30% and 23%. DEXSeq does the same; it was not run on all genes.
+In simulated data with 600 bins it was 30% and 23%; the skin data give the same with 600 bins.
+The main cause is the test itself: each bin's dispersion is estimated from a few samples and
+then used as if it were known ([study](https://github.com/PyRverse/exonara/blob/main/reference/null-cause/report-2026-12-24.md)).
+DEXSeq does the same; it was not run on all genes.
 Treat calls from small studies as candidates to confirm. See
 [small studies](https://github.com/PyRverse/exonara/blob/main/docs/support-matrix.md#small-studies) for the numbers and for what
 helps.

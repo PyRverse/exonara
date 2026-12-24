@@ -105,6 +105,12 @@ largest difference was 0.13%. **More calls are not more truth**: in the swapped 
 
 ## Small studies
 
+Why this happens, and what was tried, is in the
+[study of causes](../reference/null-cause/report-2026-12-24.md). In short: each bin's dispersion
+is estimated from a few samples and used as if known, and the more bins are tested, the more
+splits get a false call. Do not add factors estimated from the same samples as covariates;
+they made it worse. Known batch variables help.
+
 **With five samples per group or fewer, do not read an adjusted p-value below 0.05 as a 5%
 false discovery rate.** We tested the current code on 500 simulated data sets of each
 size, with 600 bins and no change in exon usage. At most 5% of them should have a
