@@ -50,7 +50,7 @@ def write_featurecounts(path, bins, counts):
     )
     table["/runs/a.sorted.bam"], table["/runs/b.bam"] = counts.a, counts.b
     text = '# Program:featureCounts v2.0.6; Command:"featureCounts" "-f"\n'
-    path.write_text(text + table.to_csv(sep="\t", index=False))
+    path.write_text(text + table.to_csv(sep="\t", index=False, lineterminator="\n"))
     return table
 
 
@@ -174,10 +174,10 @@ def test_unusable_featurecounts_tables_are_errors(tmp_path, bins, expected):
     renamed = bins.replace({"gene_id": {"gT": "other"}})
     rejects(text, "'gT' to other genes", renamed)
     rejects("a\tb\n1\t2\n", "not a featureCounts table")
-    header, *rows = table.to_csv(sep="\t", index=False).splitlines()
+    header, *rows = table.to_csv(sep="\t", index=False, lineterminator="\n").splitlines()
     longer = "\n".join([header, *(f"{row}\t1" for row in rows)])
     rejects(longer, "more columns than its header names")
-    whole = table.assign(Start="1;5", End="3;9").to_csv(sep="\t", index=False)
+    whole = table.assign(Start="1;5", End="3;9").to_csv(sep="\t", index=False, lineterminator="\n")
     rejects(whole, "with -f")
-    twice = pd.concat([table, table.iloc[[0]]]).to_csv(sep="\t", index=False)
+    twice = pd.concat([table, table.iloc[[0]]]).to_csv(sep="\t", index=False, lineterminator="\n")
     rejects(twice, "overlapping exons in 'gA'")
