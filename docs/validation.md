@@ -79,7 +79,8 @@ eight BAM files ([script](../reference/real/featurecounts.py)).
 - [Two more real data sets](../reference/real/report-2026-12-23.md), from count files to fold changes.
   Every call agrees with DEXSeq; some limits for fold changes fail.
 - [Bioconductor 3.24](../reference/bioc-3.24/report-2026-12-23.md). DEXSeq 1.60.0 gives the results of
-  1.58.0, except for bins that need the second optimizer.
+  1.58.0 on Pasilla, the synthetic sets and HNRNPC, except for bins that need the second optimizer.
+  Parathyroid was not run with it.
 - [False calls in real data](../reference/null-real/report-2026-12-23.md), with 200 random splits of normal
   skin samples and what common remedies change.
 
